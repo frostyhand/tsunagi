@@ -1706,6 +1706,16 @@
           "parse": "batch_canonical_referee",
           "total": 38
         }
+      ],
+      "own_ci": [
+        {
+          "corpus": "erc8404-rvr-canonical-json-v0",
+          "workflow": "https://github.com/pipavlo82/recomputable-verification-receipts/blob/main/.github/workflows/tsunagi.yml",
+          "board_commit": "e29cfc8afc78e77b6b7c88dcd5465e0848c78c78",
+          "run": "https://github.com/pipavlo82/recomputable-verification-receipts/actions/runs/51976020249",
+          "result": "38/38",
+          "named": "2026-12-26"
+        }
       ]
     },
     {
@@ -1736,6 +1746,16 @@
           ],
           "parse": "batch_canonical_referee",
           "total": 38
+        }
+      ],
+      "own_ci": [
+        {
+          "corpus": "erc8404-rvr-canonical-json-v0",
+          "workflow": "https://github.com/pipavlo82/recomputable-verification-receipts/blob/main/.github/workflows/tsunagi.yml",
+          "board_commit": "e29cfc8afc78e77b6b7c88dcd5465e0848c78c78",
+          "run": "https://github.com/pipavlo82/recomputable-verification-receipts/actions/runs/51976020249",
+          "result": "38/38",
+          "named": "2026-12-26"
         }
       ]
     },
@@ -3244,6 +3264,16 @@
           ],
           "parse": "batch_avow_referee",
           "total": 6
+        }
+      ],
+      "own_ci": [
+        {
+          "corpus": "nosai-agentavow-2026-12-reveal",
+          "workflow": "https://github.com/AgentAvow/nosai-attestation-fixtures/blob/main/.github/workflows/tsunagi.yml",
+          "board_commit": "e29cfc8afc78e77b6b7c88dcd5465e0848c78c78",
+          "run": "https://github.com/AgentAvow/nosai-attestation-fixtures/actions/runs/51987152065",
+          "result": "6/6",
+          "named": "2026-12-26"
         }
       ]
     },
