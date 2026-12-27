@@ -539,6 +539,39 @@ try:
 finally:
     shutil.rmtree(td)
 
+# ---- a file that cannot be read: exit 4, one line, nothing compared
+td = tempfile.mkdtemp(prefix="rederive-read-")
+try:
+    good = json.dumps(board).encode()
+    bp, op = os.path.join(td, "board.json"), os.path.join(td, "out.json")
+    open(bp, "wb").write(good)
+
+    def cli(*args):
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "rederive.py")] + list(args), capture_output=True, text=True)
+        return r.returncode, r.stdout, r.stderr
+    rc, out, err = cli("verdict", "--board", bp, "--rederived", bp, "--out", op)
+    t("read: the same board twice is a verdict, exit 0", rc == 0 and out.rstrip().endswith(" same") and err == "", (rc, out, err))
+    damaged = {"empty": b"", "cut short": good[:len(good) // 2], "UTF-8 with a byte order mark": b"\xef\xbb\xbf" + good,
+               "UTF-16LE as PowerShell 5.1 writes it": b"\xff\xfe" + good.decode().encode("utf-16-le"), "UTF-16BE": b"\xfe\xff" + good.decode().encode("utf-16-be"),
+               "UTF-16LE without a mark": good.decode().encode("utf-16-le"), "a byte that is not UTF-8": good.replace(b'"schema"', b'"sch\xe9ma"', 1),
+               "two JSON texts": good + good, "nested too deep": b"[" * 200000}
+    for name, b in damaged.items():
+        dp = os.path.join(td, "damaged.json")
+        open(dp, "wb").write(b)
+        for args in (("verdict", "--board", dp, "--rederived", bp), ("verdict", "--board", bp, "--rederived", dp), ("plan", "--board", dp, "--out", os.path.join(td, "p")),
+                     ("plan", "--board", bp, "--implementations", dp, "--out", os.path.join(td, "p"))):
+            if os.path.exists(op):
+                os.remove(op)
+            rc, out, err = cli(*(args + (("--out", op) if args[0] == "verdict" else ())))
+            t("read: %s, %s %s: exit 4, one line, no verdict, nothing written" % (name, args[0], "board" if args[2] == dp else "other file"),
+              rc == 4 and out == "" and err.startswith("rederive: could not read ") and err.count("\n") == 1 and "Nothing was compared." in err
+              and not os.path.exists(op) and not os.path.exists(os.path.join(td, "p")), (rc, out[:200], err[-300:]))
+    for missing in (os.path.join(td, "no-such.json"), td):
+        rc, out, err = cli("verdict", "--board", missing, "--rederived", bp)
+        t("read: %s: exit 4" % ("a directory" if missing == td else "no such file"), rc == 4 and out == "" and "could not read" in err, (rc, out, err))
+finally:
+    shutil.rmtree(td)
+
 if FAILED:
     print("\nFAILED: %d" % len(FAILED))
     sys.exit(1)

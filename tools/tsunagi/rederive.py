@@ -26,6 +26,11 @@ hour: newer_tag (a tag of a newer draft was there) and tag_check (the tags could
 next day is not a reason to call the night different. So R takes these two from the night before the comparison, and the
 ones that were otherwise when R was made are listed apart (notes_differ). They change no verdict.
 Standard library only. No implementation's code runs here: this reads two board.json files and a registry.
+
+A file is read when its bytes are one JSON text in UTF-8 with no byte order mark. Anything else (a file that is not there,
+is empty or was cut short, UTF-16 as Windows PowerShell 5.1 writes it with >, a byte that is not UTF-8) stops the run
+before anything is compared, with one line that says what was seen and exit code 4. No verdict was reached then: 4 is
+neither "same" nor "differs". Exit 0 is a verdict, whichever it is; 2 is a wrong command line.
 """
 import argparse, copy, importlib.util, json, os, re, sys
 
@@ -45,6 +50,42 @@ def _load(name):
 
 
 BC = _load("board_core")
+
+
+UNREADABLE = 4
+
+
+class Unreadable(Exception):
+    """The file is not there, or its bytes are not one JSON text in UTF-8 without a byte order mark."""
+
+
+def read_json(path):
+    """The value in a JSON file. The bytes are looked at first, so that a damaged file is never taken for a board that
+    differs, and never ends in the exit code of something else."""
+    try:
+        with open(path, "rb") as f:
+            b = f.read()
+    except OSError as e:
+        raise Unreadable("could not read %s: %s. Nothing was compared." % (path, "it is a directory" if os.path.isdir(path) else (e.strerror or "it could not be opened")))
+    seen = None
+    if not b:
+        seen = "it is empty"
+    elif b.startswith(b"\xef\xbb\xbf"):
+        seen = "it is UTF-8 with a byte order mark (EF BB BF)"
+    elif b[:2] in (b"\xff\xfe", b"\xfe\xff") or b.startswith(b"\x00\x00\xfe\xff"):
+        seen = "it is UTF-16 or UTF-32 with a byte order mark (%s), not UTF-8" % b[:2].hex(" ").upper()
+    elif b"\x00" in b:
+        seen = "it holds a NUL byte at offset %d, so it is not JSON in UTF-8 (UTF-16 without a byte order mark looks like this)" % b.index(b"\x00")
+    else:
+        try:
+            return json.loads(b.decode("utf-8"))
+        except UnicodeDecodeError as e:
+            seen = "it is not UTF-8: byte 0x%02X at offset %d" % (b[e.start], e.start)
+        except RecursionError:
+            seen = "it is nested deeper than this Python reads"
+        except ValueError:
+            seen = "it is UTF-8 text but not one JSON text; it may be cut short"
+    raise Unreadable("could not read %s: %s. Nothing was compared." % (path, seen))
 
 
 def night(board):
@@ -254,9 +295,17 @@ def main(argv=None):
     v.add_argument("--tools-commit")
     v.add_argument("--result", help="write the result here as the bytes the attestation names (canonical JSON)")
     a = ap.parse_args(argv)
-    board = json.load(open(a.board, encoding="utf-8"))
+    try:
+        return run(a, ap)
+    except Unreadable as e:
+        print("rederive: %s" % e, file=sys.stderr)
+        return UNREADABLE
+
+
+def run(a, ap):
+    board = read_json(a.board)
     if a.cmd == "plan":
-        ids, heads = plan(board, json.load(open(a.implementations, encoding="utf-8")))
+        ids, heads = plan(board, read_json(a.implementations))
         os.makedirs(a.out, exist_ok=True)
         for name, obj in (("ids.json", ids), ("heads.json", heads)):
             with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
@@ -266,7 +315,7 @@ def main(argv=None):
     for x in (a.board_commit, a.tools_commit):
         if x is not None and not HEX40.fullmatch(x):
             ap.error("--board-commit and --tools-commit are 40 hex")
-    res = verdict(board, json.load(open(a.rederived, encoding="utf-8")), a.board_commit, a.tools_commit)
+    res = verdict(board, read_json(a.rederived), a.board_commit, a.tools_commit)
     if a.result:
         with open(a.result, "wb") as f:
             f.write(result_bytes(res))
