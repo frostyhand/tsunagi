@@ -37,7 +37,10 @@ Read on 2026-12-27, at the commits the links name.
 - UCP has a cancel, and the agent must not take a checkout for canceled until the store reports `status: canceled`
   ([race](https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L474-L479),
   [cancel](https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L1142-L1148)).
-  A checkout has an `expires_at` too. For a lost answer the text names the read and the identical request, not the cancel.
+  A checkout has an `expires_at` too. For a lost answer the text names the read and the identical request, not the cancel, and
+  while a completion is in progress it allows the cancel only when no fallback and no handoff can go on
+  ([in progress](https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L467-L479)).
+  A withdrawal is not mentioned there.
 - ACP has a cancel. Its answer for a session that can no longer be canceled is `405`, both when the session was completed and
   when it was canceled before
   ([cancel](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/rfcs/rfc.agentic_checkout.md?plain=1#L166-L168)).
