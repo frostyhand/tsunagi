@@ -109,7 +109,7 @@ def agent(case):
         else:
             step = "ask_first" if case["can_ask"] else "send_same_key"
     elif outcome != "unknown":
-        step = "tell_result" if case["told"] == "open" else "nothing"
+        step = "nothing" if case["told"] == "settled" else "tell_result"
     elif case["told"] == "open":
         step = "ask" if case["can_ask"] else "nothing"
     else:

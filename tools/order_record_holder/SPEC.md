@@ -48,6 +48,10 @@ The answer for a case is `{holder, copy, record, next}`.
 When `named_sha256` is null and two valid copies with different bytes came back, the signer has signed two records and nobody
 wrote down which one counts. Then `copy` is `other`, `record` is `unknown` and `next` is `ask_again`.
 
+## Who else has run it
+
+lumirosh ran the readers of this corpus at commit 6e34106, 22 of 22, and says so in aaif/wg-agentic-commerce#17.
+
 ## What a pass shows
 
 That the checker, on these cases, keeps "the holder did not answer" and "the holder has no such record" apart from "the record

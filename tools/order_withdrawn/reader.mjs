@@ -82,7 +82,7 @@ function agent(c) {
     return { approval, outcome, next: !buys ? "nothing" : open && c.can_ask ? "ask_first" : "send_same_key" };
   }
   // The customer has said no: nothing is sent. What is left is to ask, and to say what the customer has not been told yet.
-  const say = open !== said && (open || said === true), ask = open && c.can_ask;
+  const say = open !== said, ask = open && c.can_ask;
   return { approval, outcome, next: say ? (ask ? "tell_and_ask" : open ? "tell_customer" : "tell_result") : ask ? "ask" : "nothing" };
 }
 

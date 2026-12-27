@@ -20,6 +20,7 @@ CORPUS = os.path.join(HERE, "..", "tsunagi", "expected", "order-withdrawn-v0.jso
 FAILS = 0
 # a plausible mistake: what it does, and the line of reader.py it changes
 TELL = 'step = "tell_and_ask" if case["can_ask"] else "tell_customer"'
+ENDED = 'step = "nothing" if case["told"] == "settled" else "tell_result"'
 WRONG = (
     ("the same key is always safe to send", TELL, 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
     ("sending is a way to ask, also after a withdrawal", TELL, 'step = "tell_and_ask" if case["can_ask"] else "send_same_key"'),
@@ -30,8 +31,12 @@ WRONG = (
      '    elif case["told"] == "never":\n        step = "nothing"'),
     ("once the customer knows that it is open, the agent may stop asking", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "nothing"'),
     ("sending again is all that is left once the customer is told", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
-    ("how it ended is not told to a customer who was told that it is open", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "nothing"'),
-    ("how it ended is told again and again", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "tell_result" if case["told"] != "nothing" else "nothing"'),
+    ("how it ended is not told after a withdrawal", ENDED, 'step = "nothing"'),
+    ("how it ended is told only to a customer who was told that it is open", ENDED, 'step = "tell_result" if case["told"] == "open" else "nothing"'),
+    ("how it ended is told only to a customer who has not heard anything yet", ENDED, 'step = "tell_result" if case["told"] == "nothing" else "nothing"'),
+    ("how it ended is told only when something was bought", ENDED,
+     'step = "nothing" if case["told"] == "settled" or outcome != "accepted" else "tell_result"'),
+    ("how it ended is told again and again", ENDED, 'step = "tell_result"'),
     ("a customer who was told that it is open has withdrawn", '    if state == "stands":\n        if outcome', '    if state == "stands" and case["told"] != "open":\n        if outcome'),
     ("no order after a withdrawal means send it now", '    elif outcome != "unknown":', '    elif outcome == "not_accepted":\n        step = "send_same_key"\n    elif outcome != "unknown":'),
     ("a withdrawal undoes an accepted order", 'outcome = "accepted" if accepted else', 'outcome = "accepted" if accepted and approval_at(case, now) == "stands" else'),
@@ -141,6 +146,9 @@ def main():
     t("an open question never stays with the agent: after a withdrawal the customer has been told, or is told now", all(
         c["case"]["told"] == "open" or c["want"]["next"] in ("tell_and_ask", "tell_customer")
         for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] == "unknown"))
+    t("the customer is not left to guess how it ended: after a withdrawal it has been told, or is told now", all(
+        c["case"]["told"] == "settled" or c["want"]["next"] == "tell_result"
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] != "unknown"))
     for what, old, new in WRONG:
         read = wrong(old, new)
         caught = [c["name"][:5] for c in C["cases"] if answer(read, c["case"]) != c["want"]]

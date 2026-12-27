@@ -263,7 +263,7 @@
    }
   },
   {
-   "about": "The receipt arrives after the withdrawal. The order was accepted and stays accepted.",
+   "about": "The receipt arrives after the withdrawal. The order was accepted and stays accepted, and the customer is told so: a withdrawal is easily taken for a cancellation.",
    "case": {
     "answers": [
      {
@@ -317,12 +317,12 @@
    "name": "WD-07-receipt-after-no",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "accepted"
    }
   },
   {
-   "about": "Asked after the withdrawal, the store has the order.",
+   "about": "Asked after the withdrawal, the store has the order. The customer is told.",
    "case": {
     "answers": [
      {
@@ -375,12 +375,12 @@
    "name": "WD-08-found-after-no",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "accepted"
    }
   },
   {
-   "about": "Asked after the withdrawal, the store has no order. A repeat would be the first purchase.",
+   "about": "Asked after the withdrawal, the store has no order. A repeat would be the first purchase. The customer is told that nothing was bought.",
    "case": {
     "answers": [
      {
@@ -433,7 +433,7 @@
    "name": "WD-09-none-after-no",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "not_accepted"
    }
   },
@@ -548,7 +548,7 @@
    }
   },
   {
-   "about": "The store refused, then the customer withdrew.",
+   "about": "The store refused, then the customer withdrew. The customer is told how it ended.",
    "case": {
     "answers": [
      {
@@ -601,7 +601,7 @@
    "name": "WD-12-refused-then-no",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "refused"
    }
   },
@@ -668,7 +668,7 @@
    }
   },
   {
-   "about": "The request never left the agent, and the customer has withdrawn.",
+   "about": "The request never left the agent, and the customer has withdrawn. Nothing was bought, and the customer is told so.",
    "case": {
     "answers": [],
     "approval": {
@@ -710,7 +710,7 @@
    "name": "WD-14-never-left",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "not_accepted"
    }
   },
@@ -1182,7 +1182,7 @@
    "name": "WD-23-refused-and-accepted",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "accepted"
    }
   },
@@ -1395,7 +1395,7 @@
    }
   },
   {
-   "about": "The store offers no read, but its receipt arrives after the withdrawal. Nothing is open.",
+   "about": "The store offers no read, but its receipt arrives after the withdrawal. Nothing is open, and the customer is told how it ended.",
    "case": {
     "answers": [
      {
@@ -1449,7 +1449,7 @@
    "name": "WD-28-no-read-late-receipt",
    "want": {
     "approval": "withdrawn",
-    "next": "nothing",
+    "next": "tell_result",
     "outcome": "accepted"
    }
   },
