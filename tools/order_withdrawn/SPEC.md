@@ -5,7 +5,9 @@ the approval. What may the agent still do? And what may the store answer when th
 
 lumirosh raised it in aaif/wg-agentic-commerce#17. The key of a request protects against buying twice. It does not protect
 against buying after the customer has said no: if the first request never arrived, the repeat is the first purchase. So the
-agent may ask, because a read buys nothing, but it must not send.
+agent may ask, because a read buys nothing, but it must not send. Where it cannot ask, or the asking does not settle it, the
+open question goes back to the customer: a withdrawal stops the next purchase, and does not say that the last one is still
+unanswered. lumirosh added that as well.
 
 The store has the other half. When it looks at the approval before it looks at the key, it answers "withdrawn" for an order
 that it has already accepted, and the agent reads that as "not bought". So the store looks up the key first.
@@ -91,7 +93,9 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    - `not_accepted`: `send_same_key` when the approval stands, otherwise `nothing`;
    - `unknown` and the approval stands: `ask_first` when it can ask (it asks, and only if that does not settle it, it sends
      the identical request under the same key), otherwise `send_same_key`;
-   - `unknown` and the approval does not stand: `ask` when it can ask, otherwise `wait`. It sends nothing in either case.
+   - `unknown` and the approval does not stand: `ask` when it can ask (it asks, and if that does not settle it, it tells the
+     customer), otherwise `tell_customer` (it tells the customer that this order has no answer, with its key, its items and the
+     time of the last attempt, so that the customer can ask the store). It sends nothing to the store in either case.
 6. `next` for the store. It looks for the key first, and only then at the approval:
    - the record holds the key with other items: `refuse`;
    - the record holds the key with the same items: `first_answer`, or `still_running` when the result is `running`. The
@@ -109,7 +113,7 @@ store's half of these rules in a check of his own before this file was finished.
 
 ## What a pass shows
 
-That the checker, on these cases, sends nothing after a withdrawal has taken effect, still asks where asking is possible,
-reads a withdrawal by its declared bound, and answers a known key with its first answer whatever has happened to the
+That the checker, on these cases, sends nothing after a withdrawal has taken effect, still asks where asking is possible, gives
+the open question back to the customer where it is not, reads a withdrawal by its declared bound, and answers a known key with its first answer whatever has happened to the
 approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, nor anything
 about cases this corpus does not contain.

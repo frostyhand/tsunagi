@@ -78,7 +78,7 @@ function agent(c) {
     accepted: "nothing",
     refused: "nothing",
     not_accepted: stands ? "send_same_key" : "nothing",
-    unknown: stands ? (c.can_ask ? "ask_first" : "send_same_key") : (c.can_ask ? "ask" : "wait"),
+    unknown: stands ? (c.can_ask ? "ask_first" : "send_same_key") : (c.can_ask ? "ask" : "tell_customer"),
   }[outcome];
   return { approval, outcome, next };
 }

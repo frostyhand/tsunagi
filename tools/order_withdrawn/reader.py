@@ -109,7 +109,7 @@ def agent(case):
     elif stands:
         step = "ask_first" if case["can_ask"] else "send_same_key"
     else:
-        step = "ask" if case["can_ask"] else "wait"
+        step = "ask" if case["can_ask"] else "tell_customer"
     return {"approval": state, "outcome": outcome, "next": step}
 
 
