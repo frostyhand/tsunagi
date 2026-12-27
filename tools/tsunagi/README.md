@@ -78,6 +78,15 @@ answer (`result`) beside the expected value (`want`).
   an order that somebody else keeps, who returns it, returns something else or does not answer
   (`tools/order_record_holder/SPEC.md`; the answer is `{"holder", "copy", "record", "next"}`). Five of its cases are
   fed8eb-arch's, with his own key and signature.
+- **Refereed by the board, AI Catalog trust manifests** (`"parse": "batch_ai_catalog_referee"`): `ai-catalog-trust-v0`, 153
+  cases of when a signed trust manifest counts for a catalog entry, from the AI Catalog specification 0.9 (release candidate for
+  1.0, `Agent-Card/ai-catalog` at 579333fa), in three groups: `/endorsement` (129), `/extensions` (12) and `/catalog` (12). The
+  file is in `tools/tsunagi/expected/` (sha256 pinned in `ai_catalog_corpus.py`), built by `tools/ai_catalog_trust/build_corpus.py`.
+  The board writes `[{"name", "case"}]`, where a case holds the catalog as text, the time, and what each URL returns. Your command
+  writes `{"<name>": {"manifests": ["publisher" | "contributor" | "none", ...]}}`, for `/extensions` with
+  `"extensions": {"<key>": "match" | "failed" | "not_selected"}`, and for `/catalog` `{"<name>": {"catalog": "operator" | "none"}}`.
+  `tools/ai_catalog_trust/SPEC.md` says which section decides what, and lists seven points the specification leaves open. Two
+  readers of this project run on it (`reader.py`, `reader.mjs`); a reader by anyone else is welcome as a row.
 - **Refereed by the board, receipts** (`"parse": "batch_receipt_referee"`): `x402-delivered-resource-v0`, the
   delivered-resource x402 payment receipt of babyblueviper1/invinoveritas as recorded, and eleven copies of it changed one
   way each, and `x402-delivered-resource-v1`, the same and two more copies the receipt's author asked for, pinned in

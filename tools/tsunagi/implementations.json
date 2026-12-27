@@ -2233,6 +2233,107 @@
       ]
     },
     {
+      "id": "hs-ai-catalog-trust-python",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "Python",
+      "note": "This project's Python reader of ai-catalog-trust-v0 (tools/ai_catalog_trust/reader.py): when a signed trust manifest counts for an entry of an AI Catalog, from the specification 0.9 (release candidate) at 579333fa. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "ai-catalog-trust-v0/endorsement",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 129
+        },
+        {
+          "corpus": "ai-catalog-trust-v0/extensions",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 12
+        },
+        {
+          "corpus": "ai-catalog-trust-v0/catalog",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 12
+        }
+      ]
+    },
+    {
+      "id": "hs-ai-catalog-trust-js",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "JavaScript",
+      "note": "This project's JavaScript reader of ai-catalog-trust-v0 (tools/ai_catalog_trust/reader.mjs): when a signed trust manifest counts for an entry of an AI Catalog, from the specification 0.9 (release candidate) at 579333fa. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "ai-catalog-trust-v0/endorsement",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 129
+        },
+        {
+          "corpus": "ai-catalog-trust-v0/extensions",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 12
+        },
+        {
+          "corpus": "ai-catalog-trust-v0/catalog",
+          "cwd": "@hs/tools/ai_catalog_trust",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_ai_catalog_referee",
+          "total": 12
+        }
+      ]
+    },
+    {
       "id": "babyblueviper1-invinoveritas-receipt-check",
       "ours": false,
       "author": "babyblueviper1",

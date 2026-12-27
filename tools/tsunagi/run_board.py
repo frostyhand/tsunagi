@@ -40,6 +40,12 @@ agent and for the store (tools/order_withdrawn/SPEC.md), answered with {approval
 cases of a signed record of an order that somebody else keeps, who returns it, returns something else or does not answer
 (tools/order_record_holder/SPEC.md), answered with {holder, copy, record, next}.
 
+AI Catalog trust manifests (parse "batch_ai_catalog_referee"): ai-catalog-trust-v0, 153 cases of when a signed trust manifest
+counts for a catalog entry, from the AI Catalog specification 0.9 at 579333fa (tools/ai_catalog_trust/SPEC.md), in three
+groups: /endorsement, /extensions and /catalog. The board writes each case's catalog text, the time, and what each URL returns
+(@in), the implementation answers for every manifest, extension or catalog whether it counts and for whom (@out), and the board
+compares every answer with the corpus pinned in expected/ (ai_catalog_corpus.py).
+
 Payments (parse "batch_payment_referee"): check-payment-v1 and -v0, seven EIP-3009 payments on Base from
 babyblueviper1/invinoveritas (b2f7257 and d860b8dc; v1 reviews a verdict checked without bound args as UNSCOPED, and adds
 two refuse cases derived from one of them: a settlement at the bound valid_before, and a receipt with two authorizations),
@@ -702,6 +708,18 @@ def _lostack():
 
 
 LOSTACK = _lostack()
+
+
+def _ai_catalog():
+    """ai_catalog_corpus.py beside this file: the AI Catalog trust manifest cases, pinned here and refereed by the board (parse
+    "batch_ai_catalog_referee"). Loaded by path like the referee, before any outside code runs."""
+    spec = importlib.util.spec_from_file_location("tsunagi_ai_catalog_corpus", os.path.join(HERE, "ai_catalog_corpus.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+AICATALOG = _ai_catalog()
 
 
 def _payment():
@@ -1631,6 +1649,7 @@ def run_board(spec, ext_dir, local=None, providers=None):
     canon = {n: load_canonical_corpus(n) for n in CANONICAL_CORPORA}
     receipt = {n: RECEIPT.load(n) for n in RECEIPT.CORPORA}
     lostack = {n: LOSTACK.load(n) for n in LOSTACK.CORPORA}
+    aicatalog = {n: AICATALOG.load(n) for n in AICATALOG.CORPORA}
     payment = {n: PAYMENT.load(n) for n in PAYMENT.CORPORA}
     trace = {n: TRACE.load(n) for n in TRACE.CORPORA}
     cll = {n: CLL.load(n) for n in CLL.CORPORA}
@@ -1774,7 +1793,8 @@ def run_board(spec, ext_dir, local=None, providers=None):
                 if run["parse"] in ("batch_referee", "batch_approval_referee", "batch_canonical_referee",
                                     "batch_receipt_referee", "batch_lostack_referee", "batch_payment_referee", "batch_v4lab_referee",
                                     "batch_trace_referee", "batch_cll_referee", "batch_mhw_referee", "batch_receiptos_referee",
-                                    "batch_avow_referee", "batch_vr_referee", "batch_kvrm_reference_referee"):
+                                    "batch_avow_referee", "batch_vr_referee", "batch_kvrm_reference_referee",
+                                    "batch_ai_catalog_referee"):
                     if run["parse"] == "batch_referee":
                         cases, _ = corpora[run["corpus"]]
                         step = "batch|%d|%s" % (ri, run["corpus"])
@@ -1791,6 +1811,9 @@ def run_board(spec, ext_dir, local=None, providers=None):
                         elif run["parse"] == "batch_lostack_referee":
                             cases, batch = lostack[run["corpus"]]
                             score = lambda c, r, t, name=run["corpus"]: LOSTACK.score(name, c, r, t)  # noqa: E731
+                        elif run["parse"] == "batch_ai_catalog_referee":
+                            cases, batch = aicatalog[run["corpus"]]
+                            score = lambda c, r, t, name=run["corpus"]: AICATALOG.score(name, c, r, t)  # noqa: E731
                         elif run["parse"] == "batch_payment_referee":
                             cases, batch = payment[run["corpus"]]
                             score = lambda c, r, t, name=run["corpus"]: PAYMENT.score(name, c, r, t)  # noqa: E731
@@ -2026,7 +2049,7 @@ def differential(spec, heads, dirs, vectors, snap=None):
 BOARD_SCORED = ("batch_referee", "batch_approval_referee", "crosswalk_findings", "batch_canonical_referee",
                 "batch_receipt_referee", "batch_lostack_referee", "batch_payment_referee", "batch_v4lab_referee", "batch_trace_referee",
                 "batch_cll_referee", "batch_mhw_referee", "a2a_card_readings", "batch_receiptos_referee", "batch_avow_referee",
-                "batch_vr_referee", "batch_kvrm_reference_referee")
+                "batch_vr_referee", "batch_kvrm_reference_referee", "batch_ai_catalog_referee")
 
 
 def cell_key(r):
