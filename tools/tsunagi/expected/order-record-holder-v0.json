@@ -1,0 +1,538 @@
+{
+ "cases": [
+  {
+   "about": "The holder returns the record.",
+   "case": {
+    "named_sha256": "9ab7ac48067e682f8dc5209f7793cb0b54c522a9b36c34adfc21e10481a9129c",
+    "replies": [
+     {
+      "bytes_base64": "eyJjYXNlIjoiZmljdGlvbmFsLWNhc2UtMDAxIiwidGVybXMiOiJkdW1teS1yZXZpc2lvbi0xIiwib3V0Y29tZSI6InN5bnRoZXRpYy1vbmx5In0=",
+      "reply": "returned",
+      "sig_hex": "049556184522846ed4c485c90b41ba3a74291284d86881c0957f6f6b8647e19567abaaf487e365b0a62771bcdc94c3c38bcfbf5ac7a920e56ec90af040870a0c"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+    }
+   },
+   "name": "RH-01-returned",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "The same record and the same dispute. The holder does not answer.",
+   "case": {
+    "named_sha256": "9ab7ac48067e682f8dc5209f7793cb0b54c522a9b36c34adfc21e10481a9129c",
+    "replies": [
+     {
+      "reply": "no_answer"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+    }
+   },
+   "name": "RH-02-silent",
+   "want": {
+    "copy": "none",
+    "holder": "no_answer",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The same dispute. The holder says that it has no such record.",
+   "case": {
+    "named_sha256": "9ab7ac48067e682f8dc5209f7793cb0b54c522a9b36c34adfc21e10481a9129c",
+    "replies": [
+     {
+      "reply": "not_found"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+    }
+   },
+   "name": "RH-03-not-found",
+   "want": {
+    "copy": "none",
+    "holder": "not_found",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The record comes back with one bit changed.",
+   "case": {
+    "named_sha256": "9ab7ac48067e682f8dc5209f7793cb0b54c522a9b36c34adfc21e10481a9129c",
+    "replies": [
+     {
+      "bytes_base64": "eiJjYXNlIjoiZmljdGlvbmFsLWNhc2UtMDAxIiwidGVybXMiOiJkdW1teS1yZXZpc2lvbi0xIiwib3V0Y29tZSI6InN5bnRoZXRpYy1vbmx5In0=",
+      "reply": "returned",
+      "sig_hex": "049556184522846ed4c485c90b41ba3a74291284d86881c0957f6f6b8647e19567abaaf487e365b0a62771bcdc94c3c38bcfbf5ac7a920e56ec90af040870a0c"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+    }
+   },
+   "name": "RH-04-changed-bytes",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The record comes back with one bit of its signature changed.",
+   "case": {
+    "named_sha256": "9ab7ac48067e682f8dc5209f7793cb0b54c522a9b36c34adfc21e10481a9129c",
+    "replies": [
+     {
+      "bytes_base64": "eyJjYXNlIjoiZmljdGlvbmFsLWNhc2UtMDAxIiwidGVybXMiOiJkdW1teS1yZXZpc2lvbi0xIiwib3V0Y29tZSI6InN5bnRoZXRpYy1vbmx5In0=",
+      "reply": "returned",
+      "sig_hex": "059556184522846ed4c485c90b41ba3a74291284d86881c0957f6f6b8647e19567abaaf487e365b0a62771bcdc94c3c38bcfbf5ac7a920e56ec90af040870a0c"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+    }
+   },
+   "name": "RH-05-changed-signature",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "No answer at first. Asked again, the holder returns the record.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "reply": "no_answer"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-06-silent-then-returned",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "The holder returned the record, and does not answer when it is asked again.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     },
+     {
+      "reply": "no_answer"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-07-returned-then-silent",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "The holder had no such record, and then it had.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "reply": "not_found"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-08-not-found-then-returned",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "No answer, and then no such record.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "reply": "no_answer"
+     },
+     {
+      "reply": "not_found"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-09-silent-then-not-found",
+   "want": {
+    "copy": "none",
+    "holder": "not_found",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "A changed copy first, then the record.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eiJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-10-changed-then-returned",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "The holder returns another record of the same signer. It is signed, and it is not the one in dispute.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6InJlZnVzZWQifQ==",
+      "reply": "returned",
+      "sig_hex": "71b63277e770b7251c613e6ac1eb1f7dcaf9d9e0eb8ec7cb11f84dd4ef10c97827b6cd43e8ab10b0a2bd34a3ed40165f705de4edc8fe0fdfcf5bf2c941ebdc02"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-11-another-record",
+   "want": {
+    "copy": "other",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The right bytes, signed by somebody else.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "46d2c05f5efe24803a900144f9c8da8e6e10b890bf481d3a5c32896eb08e5af1d288d3ec3d091a832618aaa70926d5e23833e47fd145443a2110630133295806"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-12-another-signer",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "Nobody wrote the digest down. One signed record came back.",
+   "case": {
+    "named_sha256": null,
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-13-no-digest",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "Nobody wrote the digest down, and two different signed records came back.",
+   "case": {
+    "named_sha256": null,
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6InJlZnVzZWQifQ==",
+      "reply": "returned",
+      "sig_hex": "71b63277e770b7251c613e6ac1eb1f7dcaf9d9e0eb8ec7cb11f84dd4ef10c97827b6cd43e8ab10b0a2bd34a3ed40165f705de4edc8fe0fdfcf5bf2c941ebdc02"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-14-no-digest-two-records",
+   "want": {
+    "copy": "other",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "Nobody wrote the digest down, and the same signed record came back twice.",
+   "case": {
+    "named_sha256": null,
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-15-no-digest-twice-the-same",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  },
+  {
+   "about": "The same text comes back as UTF-16, as some shells write it. These are not the bytes that were signed.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "//57ACIAbwByAGQAZQByACIAOgAiAG8ALQAxADAAMAAxACIALAAiAGYAbwByACIAOgAiADEAIABtAGEAcgBnAGgAZQByAGkAdABhACAAcABpAHoAegBhACwAIAAxACAAYwBhAGYA6QAgAGEAdQAgAGwAYQBpAHQAIgAsACIAbwB1AHQAYwBvAG0AZQAiADoAIgBhAGMAYwBlAHAAdABlAGQAIgB9AA==",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-16-utf-16",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The same text comes back with a byte order mark in front.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "77u/eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-17-byte-order-mark",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The same JSON comes back, written anew with its members in another order.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJmb3IiOiIxIG1hcmdoZXJpdGEgcGl6emEsIDEgY2Fmw6kgYXUgbGFpdCIsIm9yZGVyIjoiby0xMDAxIiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-18-written-anew",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "The right bytes come back without a signature.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": ""
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-19-no-signature",
+   "want": {
+    "copy": "invalid",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "Nobody has asked the holder yet.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-20-never-asked",
+   "want": {
+    "copy": "none",
+    "holder": "no_answer",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "Another record of the same signer first, then no answer.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6InJlZnVzZWQifQ==",
+      "reply": "returned",
+      "sig_hex": "71b63277e770b7251c613e6ac1eb1f7dcaf9d9e0eb8ec7cb11f84dd4ef10c97827b6cd43e8ab10b0a2bd34a3ed40165f705de4edc8fe0fdfcf5bf2c941ebdc02"
+     },
+     {
+      "reply": "no_answer"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-21-another-then-silent",
+   "want": {
+    "copy": "other",
+    "holder": "returned",
+    "next": "ask_again",
+    "record": "unknown"
+   }
+  },
+  {
+   "about": "Another record of the same signer, and then the one in dispute.",
+   "case": {
+    "named_sha256": "a61ed0a7b6bacf76b98a1390019879b6a11df08422f8787aab55c30768f931fd",
+    "replies": [
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6InJlZnVzZWQifQ==",
+      "reply": "returned",
+      "sig_hex": "71b63277e770b7251c613e6ac1eb1f7dcaf9d9e0eb8ec7cb11f84dd4ef10c97827b6cd43e8ab10b0a2bd34a3ed40165f705de4edc8fe0fdfcf5bf2c941ebdc02"
+     },
+     {
+      "bytes_base64": "eyJvcmRlciI6Im8tMTAwMSIsImZvciI6IjEgbWFyZ2hlcml0YSBwaXp6YSwgMSBjYWbDqSBhdSBsYWl0Iiwib3V0Y29tZSI6ImFjY2VwdGVkIn0=",
+      "reply": "returned",
+      "sig_hex": "487fbcf89ecd3a8db2870ad7661bc5de2f1a7f5947aec153a42b637f7e833a442335c4e82b2a754bad8a200b390bffc0c657ec8185c56da416f773a70ade9a04"
+     }
+    ],
+    "signer": {
+     "ed25519_public_hex": "c6b708dd7088a0505d3b24e2e70aebb04b8c43a1847e1b9ac7aea9ed29d1e5fc"
+    }
+   },
+   "name": "RH-22-another-and-the-right-one",
+   "want": {
+    "copy": "valid",
+    "holder": "returned",
+    "next": "use_it",
+    "record": "shown"
+   }
+  }
+ ],
+ "corpus": "order-record-holder-v0",
+ "from": "RH-01 to RH-05: fed8eb-arch in aaif/wg-agentic-commerce#17, with a public test key of his own that is no identity",
+ "keys": "the other test keys are made from fixed seeds in tools/order_record_holder/build_corpus.py; they sign nothing else",
+ "schema": "hs-tsunagi-record-holder-corpus-v0",
+ "spec": "tools/order_record_holder/SPEC.md"
+}

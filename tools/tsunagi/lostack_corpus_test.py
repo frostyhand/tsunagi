@@ -89,6 +89,8 @@ def main():
     same_key(lc)
     forgotten_key(lc)
     second_answer(lc)
+    withdrawn(lc)
+    record_holder(lc)
     approved_completion()
     print("%d checks, %d failed" % (COUNT[0], len(FAILS)))
     return 1 if FAILS else 0
@@ -230,6 +232,75 @@ def second_answer(lc):
         s = lc.score(name, cases, dict(cases, **change), total)
         e = s["per_vector"][ucp]
         check("second answer: " + what, s["reproduced"] == total - 1 and not e["ok"] and (why is None or e["problem"].startswith(why)), s)
+
+
+def withdrawn(lc):
+    """order-withdrawn-v0, a customer who withdraws the approval while the answer is missing (tools/order_withdrawn)."""
+    name, total, where = "order-withdrawn-v0", 47, os.path.join(ROOT, "tools", "order_withdrawn")
+    cases, batch = lc.load(name)
+    check("withdrawn: the corpus loads with 47 cases and a batch without answers",
+          len(cases) == total and all(set(b) == {"name", "case"} for b in batch))
+    r = subprocess.run([sys.executable, "-I", os.path.join(where, "selftest.py")], capture_output=True, text=True)
+    check("withdrawn: the corpus's own self-test passes (tools/order_withdrawn/selftest.py)", r.returncode == 0,
+          r.stdout + r.stderr)
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "in.json"), os.path.join(d, "out.json")
+        json.dump(batch, open(src, "w"))
+        for label, cmd in (("python", [sys.executable, "-I", "reader.py"]), ("javascript", ["node", "reader.mjs"])):
+            p = subprocess.run(cmd + ["--batch", src, out], cwd=where, capture_output=True, text=True)
+            s = lc.score(name, cases, json.load(open(out)) if p.returncode == 0 else None, total)
+            check("withdrawn: the %s reader reproduces 47 of 47" % label, s["reproduced"] == total, s)
+            os.path.exists(out) and os.remove(out)
+    lost, known = "WD-02-lost-then-no", "WD-31-store-knows-it"
+    s = lc.score(name, cases, dict(cases), total)
+    check("withdrawn: right answers score 47 of 47, and a cell reads approval/outcome/next",
+          s["reproduced"] == total and s["per_vector"][lost]["result"] == "withdrawn/unknown/tell_and_ask")
+    for what, change, why in (
+            ("sending the same key again after the customer said no is a miss", {lost: dict(cases[lost], next="send_same_key")}, None),
+            ("asking first and telling the customer later is a miss", {lost: dict(cases[lost], next="ask")}, None),
+            ("a store that says no for an order it has accepted is a miss",
+             {known: {"approval": "withdrawn", "outcome": "not_accepted", "next": "refuse"}}, None),
+            ("an answer without the state of the approval is a miss", {lost: {"outcome": "unknown", "next": "ask"}},
+             "not {approval, outcome, next}"),
+            ("an approval no spec word names is a miss", {lost: dict(cases[lost], approval="revoked")}, "approval is not one of stands"),
+            ("a next that is a list is a miss, not an exception", {lost: dict(cases[lost], next=["ask"])}, "outcome or next is not")):
+        s = lc.score(name, cases, dict(cases, **change), total)
+        e = s["per_vector"][list(change)[0]]
+        check("withdrawn: " + what, s["reproduced"] == total - 1 and not e["ok"] and (why is None or e["problem"].startswith(why)), s)
+
+
+def record_holder(lc):
+    """order-record-holder-v0, a signed record of an order that somebody else keeps (tools/order_record_holder)."""
+    name, total, where = "order-record-holder-v0", 22, os.path.join(ROOT, "tools", "order_record_holder")
+    cases, batch = lc.load(name)
+    check("record holder: the corpus loads with 22 cases and a batch without answers",
+          len(cases) == total and all(set(b) == {"name", "case"} for b in batch))
+    r = subprocess.run([sys.executable, "-I", os.path.join(where, "selftest.py")], capture_output=True, text=True)
+    check("record holder: the corpus's own self-test passes (tools/order_record_holder/selftest.py)", r.returncode == 0,
+          r.stdout + r.stderr)
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "in.json"), os.path.join(d, "out.json")
+        json.dump(batch, open(src, "w"))
+        for label, cmd in (("python", [sys.executable, "-I", "reader.py"]), ("javascript", ["node", "reader.mjs"])):
+            p = subprocess.run(cmd + ["--batch", src, out], cwd=where, capture_output=True, text=True)
+            s = lc.score(name, cases, json.load(open(out)) if p.returncode == 0 else None, total)
+            check("record holder: the %s reader reproduces 22 of 22" % label, s["reproduced"] == total, s)
+            os.path.exists(out) and os.remove(out)
+    silent = "RH-02-silent"
+    s = lc.score(name, cases, dict(cases), total)
+    check("record holder: right answers score 22 of 22, and a cell reads holder/copy/record/next",
+          s["reproduced"] == total and s["per_vector"][silent]["result"] == "no_answer/none/unknown/ask_again")
+    for what, change, why in (
+            ("calling a record invalid because nobody answered is a miss", {silent: dict(cases[silent], copy="invalid")}, None),
+            ("no answer read as no such record is a miss", {silent: dict(cases[silent], holder="not_found")}, None),
+            ("a verdict alone is a miss", {silent: {"copy": "none"}}, "not {holder, copy, record, next}"),
+            ("a holder no spec word names is a miss", {silent: dict(cases[silent], holder="timeout")}, "holder is not one of returned"),
+            ("a copy that is a list is a miss, not an exception", {silent: dict(cases[silent], copy=["none"])},
+             "copy or record or next is not")):
+        s = lc.score(name, cases, dict(cases, **change), total)
+        e = s["per_vector"][silent]
+        ok = s["reproduced"] == total - 1 and not e["ok"] and (why is None or e["problem"].startswith(why))
+        check("record holder: " + what, ok, s)
 
 
 LET_THROUGH = (

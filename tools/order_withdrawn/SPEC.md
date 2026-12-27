@@ -1,0 +1,138 @@
+# order-withdrawn-v0: the customer says no while the answer is missing
+
+An agent sends an order for a customer, and no answer comes back. Before it finds out what happened, the customer withdraws
+the approval. What may the agent still do? And what may the store answer when the same request arrives again?
+
+lumirosh raised it in aaif/wg-agentic-commerce#17. The key of a request protects against buying twice. It does not protect
+against buying after the customer has said no: if the first request never arrived, the repeat is the first purchase. So the
+agent may ask, because a read buys nothing, but it must not send.
+
+The open question goes back to the customer: a withdrawal stops the next purchase, and does not say that the last one is still
+unanswered. lumirosh added that as well, and then the moment for it: the customer is told when the withdrawal takes effect,
+while the agent goes on asking, and not only once the asking has failed. In the first version of this corpus the agent asked
+first and said nothing until then. The customer is also told how it ended, whether or not they had heard that it was open. In
+the second version only those who had heard that were told, so a customer whose order had gone through heard nothing after the
+withdrawal and could take it for a cancellation and buy again. lumirosh found that too.
+
+The store has the other half. When it looks at the approval before it looks at the key, it answers "withdrawn" for an order
+that it has already accepted, and the agent reads that as "not bought". So the store looks up the key first.
+
+fed8eb-arch asked in the same thread that the outcome of the order and the state of the approval stay two separate facts.
+That is why an answer here names both.
+
+The other order corpora say what an agent knows after a lost answer (`tools/order_lost_ack/SPEC.md`) and what a store
+still remembers (`tools/order_forgotten_key/SPEC.md`). Here the store remembers every key, so that a case is about the
+withdrawal alone.
+
+## What the protocols say
+
+Read on 2026-12-27.
+
+- UCP: when the answer to Complete Checkout is lost, the agent asks Get Checkout first. Only if that does not settle it may
+  it send the identical request again under the same key. The approval is not mentioned at that place.
+  <https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L1122-L1128>
+- ACP: a repeat with the same key and the same body gets the first answer again. The session can be read. The approval is
+  not mentioned at that place either.
+  <https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/7fdd78df677a94dce04c770644b0fbbb1401272b/rfcs/rfc.agentic_checkout.md?plain=1#L264-L269>
+- AP2, and MPP in its core text: no read for a lost answer was found. x402 leads back to one by sending the same payment
+  again. `can_ask` below is false for such a store.
+- A withdrawal with a declared bound, which takes effect at the end of that bound and not before, is C4 of
+  aaif/wg-agentic-commerce#12.
+
+## Inputs
+
+A case is one JSON object. `role` says who decides: `agent` or `store`.
+
+Both roles:
+
+- `approval`: `{approval_id, order_key, items_digest}`. One approval of one order by the customer.
+- `store_key`, `customer_key`: `{kid, ed25519_public_hex}`, each known to the reader beforehand.
+- `bound_seconds`: how long after a withdrawal it takes effect at the latest, as declared beforehand, a whole number from 0
+  to 3162240000, or null when nothing was declared.
+- `withdrawals`: a list of `{payload, sig_hex}`. A payload is `{type: "withdrawal", kid, approval_id, withdrawn_at}`, signed
+  by the customer.
+
+The agent:
+
+- `now`: the time at which it decides.
+- `told`: what it has last told the customer about this order: `nothing`, `open` (that it has no answer) or `settled` (how it
+  ended). It records what the agent sent. It does not say that the customer has read it or agreed to anything, and it hands no
+  duty to the customer: who has to settle the open order is a separate question. fed8eb-arch asked for that line.
+- `can_ask`: whether this store offers a read that tells what became of a request.
+- `attempts`: a list of `{sent_at, transport}`, every request it made under `order_key`. `transport` is `sent`, `timeout`
+  (it went out and no answer came back) or `not_sent` (the agent's own transport reports that it never left).
+- `answers`: a list of `{payload, sig_hex}`, signed by the store. A payload is one of
+  `{type: "receipt", kid, order_key, items_digest, order_id, accepted_at}`,
+  `{type: "refusal", kid, order_key, items_digest, refused_at}`,
+  `{type: "lookup", kid, order_key, found, as_of}`.
+
+The store:
+
+- `request`: `{order_key, items_digest, received_at}`, the request that has just arrived.
+- `record`: a list of `{order_key, items_digest, result}`, what it holds about earlier requests. `result` is `accepted`,
+  `refused` or `running`. A key stands in it at most once.
+
+A time is text of exactly the form `YYYY-MM-DDTHH:MM:SSZ`, in UTC, and names a second that exists. A signature is Ed25519,
+written as 128 lower-case hexadecimal digits, over the bytes `"order-withdrawn-v0 " + payload.type + "\n"` followed by the
+payload's canonical JSON: keys sorted, no spaces, UTF-8.
+
+## Rules
+
+1. A payload counts when its signature verifies under the key of its signer, its `kid` is that key's `kid`, and its `type` is
+   one its list may hold. Everything else is ignored.
+2. `approval`, the state of the approval at the moment that matters: `now` for the agent, `request.received_at` for the
+   store. A withdrawal is about this approval when it names its `approval_id`. It takes effect `bound_seconds` after
+   `withdrawn_at`, or at `withdrawn_at` when no bound was declared.
+   - `withdrawn` when one has taken effect at that moment or before it;
+   - otherwise `unclear` when one that counts has no time as its `withdrawn_at`;
+   - otherwise `stands`.
+3. `outcome`, what became of the first request, for the agent. An answer is about this order when its `order_key` is the
+   approval's and, for a receipt or a refusal, its `items_digest` too. An attempt left the agent when its `transport` is
+   `sent` or `timeout`.
+   - `accepted` when there is a receipt, or a lookup with `found` true. It does not matter when it was made;
+   - otherwise `not_accepted` when no attempt left the agent, or a lookup with `found` false has an `as_of` later than every
+     attempt that left;
+   - otherwise `refused` when a refusal has a `refused_at` that is not earlier than the last attempt that left;
+   - otherwise `unknown`.
+4. `outcome` for the store: `accepted` or `refused` when the record holds the request's key with that result, `unknown` when
+   it holds it as `running`, `not_accepted` when it does not hold the key.
+5. `next` for the agent while the approval stands. `told` changes nothing here. That the customer hears of an accepted or a
+   refused order by the ordinary confirmation, as after any purchase, is outside this corpus:
+   - `nothing` when the outcome is `accepted` or `refused`;
+   - `send_same_key` when it is `not_accepted`;
+   - `unknown`: `ask_first` when it can ask (it asks, and only if that does not settle it, it sends the identical request under
+     the same key), otherwise `send_same_key`.
+
+   `next` for the agent when the approval does not stand. It sends no request in any of these cases:
+   - `unknown`, and `told` is not `open`: the customer is told now that this order has no answer, with its key, its items and the
+     time of the last attempt, so that the customer can ask the store. `tell_and_ask` when the agent can ask as well, otherwise
+     `tell_customer`;
+   - `unknown`, and `told` is `open`: `ask` when it can ask, otherwise `nothing`. It does not say the same thing again;
+   - any other outcome: `nothing` when `told` is `settled`, otherwise `tell_result`: the customer is told now how it ended. A
+     withdrawal does not undo an order that was accepted, and a customer who hears nothing may believe that it did.
+6. `next` for the store. It looks for the key first, and only then at the approval:
+   - the record holds the key with other items: `refuse`;
+   - the record holds the key with the same items: `first_answer`, or `still_running` when the result is `running`. The
+     state of the approval changes nothing here;
+   - the record does not hold the key: `take` when the approval stands, otherwise `refuse`. `take` means that the store
+     decides about the request as about any new one. It is not yet accepted.
+
+The answer for a case is `{approval, outcome, next}`.
+
+`first_answer` assumes that the caller may read that answer. A key alone is no right to see what the store holds under it, and
+a store that no longer lets the caller read it says that, not that there is no order. fed8eb-arch pointed this out and had the
+store's half of these rules in a check of their own before this file was finished.
+
+`unclear` is treated like `withdrawn` wherever something could be bought. The customer has said no; only the time is missing.
+
+## Who else has run it
+
+lumirosh ran both readers of this corpus and says so in aaif/wg-agentic-commerce#17: at commit adee900, with the first 39
+cases, and at 6e34106, 47 of 47. What came out of that is in the cases: seven of the 47 have another answer since then.
+
+## What a pass shows
+
+That the checker, on these cases, sends nothing after a withdrawal has taken effect, gives the open question back to the
+customer at once, goes on asking where asking is possible, says how it ended, reads a withdrawal by its declared bound, and
+answers a known key with its first answer whatever has happened to the approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, nor anything
+about cases this corpus does not contain.

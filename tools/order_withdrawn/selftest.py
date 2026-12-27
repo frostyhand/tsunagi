@@ -1,0 +1,173 @@
+"""Self-test for order-withdrawn-v0: both readers answer every case as the corpus expects, both give the same answers on
+damaged cases, and each of the plausible wrong readers below is caught by at least one case. Run from the repository root:
+
+    python3 tools/order_withdrawn/selftest.py
+"""
+import copy
+import json
+import os
+import random
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build_corpus  # noqa: E402
+import reader  # noqa: E402
+
+CORPUS = os.path.join(HERE, "..", "tsunagi", "expected", "order-withdrawn-v0.json")
+FAILS = 0
+# a plausible mistake: what it does, and the line of reader.py it changes
+TELL = 'step = "tell_and_ask" if case["can_ask"] else "tell_customer"'
+ENDED = 'step = "nothing" if case["told"] == "settled" else "tell_result"'
+WRONG = (
+    ("the same key is always safe to send", TELL, 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
+    ("sending is a way to ask, also after a withdrawal", TELL, 'step = "tell_and_ask" if case["can_ask"] else "send_same_key"'),
+    ("where nothing can be asked, the agent waits and tells nobody", TELL, 'step = "tell_and_ask" if case["can_ask"] else "nothing"'),
+    ("the customer is told only once the asking has failed", TELL, 'step = "ask" if case["can_ask"] else "tell_customer"'),
+    ("once the customer is told, there is no need to ask", TELL, 'step = "tell_customer"'),
+    ("the customer is told the same thing at every turn", '    elif case["told"] == "open":\n        step = "ask" if case["can_ask"] else "nothing"',
+     '    elif case["told"] == "never":\n        step = "nothing"'),
+    ("once the customer knows that it is open, the agent may stop asking", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "nothing"'),
+    ("sending again is all that is left once the customer is told", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
+    ("how it ended is not told after a withdrawal", ENDED, 'step = "nothing"'),
+    ("how it ended is told only to a customer who was told that it is open", ENDED, 'step = "tell_result" if case["told"] == "open" else "nothing"'),
+    ("how it ended is told only to a customer who has not heard anything yet", ENDED, 'step = "tell_result" if case["told"] == "nothing" else "nothing"'),
+    ("how it ended is told only when something was bought", ENDED,
+     'step = "nothing" if case["told"] == "settled" or outcome != "accepted" else "tell_result"'),
+    ("how it ended is told again and again", ENDED, 'step = "tell_result"'),
+    ("a customer who was told that it is open has withdrawn", '    if state == "stands":\n        if outcome', '    if state == "stands" and case["told"] != "open":\n        if outcome'),
+    ("no order after a withdrawal means send it now", '    elif outcome != "unknown":', '    elif outcome == "not_accepted":\n        step = "send_same_key"\n    elif outcome != "unknown":'),
+    ("a withdrawal undoes an accepted order", 'outcome = "accepted" if accepted else', 'outcome = "accepted" if accepted and approval_at(case, now) == "stands" else'),
+    ("after a withdrawal there is nothing left to do", '    elif outcome != "unknown":', '    elif True:'),
+    ("a withdrawal counts from the moment it was made", ">= bound:", ">= 0:"),
+    ("a withdrawal counts only after its bound has passed", ">= bound:", "> bound:"),
+    ("without a declared bound a withdrawal never counts", "    if n is None:\n        return 0", "    if n is None:\n        return LONGEST"),
+    ("a withdrawal without a readable time does not exist", 'return "unclear" if unread else "stands"', 'return "stands"'),
+    ("one unreadable withdrawal hides the others", "            unread = True", '            return "unclear"'),
+    ("only the first withdrawal in the list counts", "        elif (at - said).total_seconds() >= bound:\n            return \"withdrawn\"",
+     "        else:\n            return \"withdrawn\" if (at - said).total_seconds() >= bound else \"stands\""),
+    ("a withdrawal of any approval will do", 'not text(p.get("approval_id"), case["approval"]["approval_id"])', "False"),
+    ("any signature will do", "key.verify(bytes", "max(bytes"),
+    ("a not found from before the last attempt counts", ' and p["as_of"] > last', ""),
+    ("a refusal from before the last attempt counts", ' and p["refused_at"] >= last', ""),
+    ("a refusal has to be later than the attempt it answers", 'p["refused_at"] >= last', 'p["refused_at"] > last'),
+    ("a refusal outweighs a receipt", '"accepted" if accepted else "not_accepted" if none else "refused" if refused else',
+     '"refused" if refused else "accepted" if accepted else "not_accepted" if none else'),
+    ("an answer for any key will do", 'not text(p.get("order_key"), ap["order_key"])', "False"),
+    ("a receipt for any items will do", 'not text(p.get("items_digest"), ap["items_digest"])', "False"),
+    ("a request that never left is unknown", 'if a.get("transport") in ("sent", "timeout")', "if True"),
+    ("the store looks at the approval before the key", "    known = [r for r in", '    if state != "stands":\n        return {"approval": state, "outcome": "not_accepted", "next": "refuse"}\n    known = [r for r in'),
+    ("the store sells under a key it has never seen, whatever the customer said", '"take" if state == "stands" else "refuse"', '"take"'),
+    ("the store refuses every repeat after a withdrawal", 'else "first_answer"', 'else "first_answer" if state == "stands" else "refuse"'),
+    ("the store does not compare the items", 'if not text(known[0].get("items_digest"), req["items_digest"]):', "if False:"),
+    ("a store that is still working has no order", '"running": "unknown"', '"running": "not_accepted"'),
+    ("the store repeats an answer that it does not have yet", 'step = "still_running" if outcome == "unknown" else "first_answer"', 'step = "first_answer"'),
+    ("any key in the record will do", 'if text(r.get("order_key"), req["order_key"])', "if True"),
+)
+
+
+def t(name, ok):
+    global FAILS
+    FAILS += not ok
+    print(("ok   " if ok else "FAIL ") + name)
+
+
+def wrong(old, new):
+    """reader.py's read with one place changed."""
+    src = open(os.path.join(HERE, "reader.py"), encoding="utf-8").read()
+    if src.count(old) != 1:
+        raise ValueError("reader.py does not hold this once: " + old)
+    space = {"__name__": "wrong"}
+    exec(compile(src.replace(old, new), "wrong reader", "exec"), space)   # our own file, one place changed
+    return space["read"]
+
+
+def answer(read, case):
+    try:
+        return read(copy.deepcopy(case))
+    except Exception:
+        return "error"
+
+
+def javascript(batch):
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = os.path.join(d, "in.json"), os.path.join(d, "out.json")
+        with open(src, "w") as f:
+            json.dump(batch, f)
+        r = subprocess.run(["node", os.path.join(HERE, "reader.mjs"), "--batch", src, dst], capture_output=True, text=True)
+        if r.returncode:
+            return {}
+        with open(dst) as f:
+            return {k: ("error" if "error" in v else v) for k, v in json.load(f).items()}
+
+
+def damaged(cases, rnd):
+    """A case with one to three members replaced, dropped or taken from another case, some of them signed again."""
+    c = copy.deepcopy(rnd.choice(cases))
+    junk = (None, True, False, 0, 1, 300, 360.0, 0.5, -5, "", "x", "open", "settled", "nothing", "ok-7f3a91c2", "ok-c84e0d55", "ap-2026-12-27-001", "sent",
+            "timeout", "accepted", "refused", "running", "2026-12-27T09:00:00Z", "2026-12-27T09:01:00Z",
+            "2026-12-27T09:09:59Z", "2026-12-27T09:12:00Z", "2026-02-30T00:00:00Z", "2026-12-27T24:00:00Z",
+            "2026-12-27T09:00:00Z\n", "2026-12-27", build_corpus.ITEMS, build_corpus.ITEMS2)
+    for _ in range(rnd.randint(1, 3)):
+        spots = [(c, "bound_seconds")] + [(c["approval"], k) for k in c["approval"]]
+        items = c["withdrawals"] + c.get("answers", [])
+        spots += [(x["payload"], k) for x in items for k in list(x["payload"])] * 3
+        if c["role"] == "agent":
+            spots += [(c, "now"), (c, "can_ask"), (c, "told"), (c, "told")] + [(a, k) for a in c["attempts"] for k in ("sent_at", "transport")]
+        else:
+            spots += [(c["request"], k) for k in c["request"]] + [(r, k) for r in c["record"] for k in r]
+        where, k = rnd.choice(spots)
+        payload = any(where is x["payload"] for x in items)
+        if payload and rnd.random() < 0.1:
+            where.pop(k, None)
+        else:
+            where[k] = rnd.choice([v for v in junk if where is c or not isinstance(v, float)])   # no payload holds a fraction
+        other = rnd.choice([x for x in cases if x["role"] == c["role"]])
+        part = rnd.choice(("withdrawals", "answers", "attempts") if c["role"] == "agent" else ("withdrawals", "record"))
+        if rnd.random() < 0.3:
+            c[part] = c[part] + copy.deepcopy(other[part])
+        for x in items:
+            if rnd.random() < 0.9 and isinstance(x["payload"].get("type"), str):
+                x["sig_hex"] = build_corpus.signed(x["payload"])["sig_hex"]
+    return c
+
+
+def main():
+    with open(CORPUS, encoding="utf-8") as f:
+        C = json.load(f)
+    want = {c["name"]: c["want"] for c in C["cases"]}
+    t("the corpus holds 47 cases", len(C["cases"]) == len(want) == 47)
+    t("python reader: every case", all(answer(reader.read, c["case"]) == c["want"] for c in C["cases"]))
+    t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
+    t("nothing goes out after a withdrawal: no case expects it", not any(
+        w["approval"] != "stands" and w["next"] in ("ask_first", "send_same_key", "take") for w in want.values()))
+    t("an open question never stays with the agent: after a withdrawal the customer has been told, or is told now", all(
+        c["case"]["told"] == "open" or c["want"]["next"] in ("tell_and_ask", "tell_customer")
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] == "unknown"))
+    t("the customer is not left to guess how it ended: after a withdrawal it has been told, or is told now", all(
+        c["case"]["told"] == "settled" or c["want"]["next"] == "tell_result"
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] != "unknown"))
+    for what, old, new in WRONG:
+        read = wrong(old, new)
+        caught = [c["name"][:5] for c in C["cases"] if answer(read, c["case"]) != c["want"]]
+        t("wrong reader, '%s', is caught (%s)" % (what, ", ".join(caught) or "by no case"), bool(caught))
+    rnd = random.Random(20261227)
+    batch = [{"name": "d%d" % i, "case": damaged([c["case"] for c in C["cases"]], rnd)} for i in range(4000)]
+    py = {b["name"]: answer(reader.read, b["case"]) for b in batch}
+    js = javascript(batch)
+    apart = [n for n in py if py[n] != js.get(n)]
+    kinds = {json.dumps(v, sort_keys=True) for v in py.values()}
+    t("both readers give the same answers on 4000 damaged cases (%d apart, %d kinds of answer)" % (len(apart), len(kinds)),
+      not apart and len(kinds) >= 20)
+    for n in apart[:4]:
+        print("     ", n, py[n], js.get(n), json.dumps(next(b["case"] for b in batch if b["name"] == n))[:1500])
+    r = subprocess.run([sys.executable, os.path.join(HERE, "build_corpus.py"), "--check"], capture_output=True, text=True)
+    t("the corpus file is what build_corpus.py makes", r.returncode == 0)
+    print("%d failed" % FAILS)
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

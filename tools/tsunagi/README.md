@@ -71,7 +71,13 @@ answer (`result`) beside the expected value (`want`).
   key (`tools/order_forgotten_key/SPEC.md`; the answer is `{"state", "orders", "resend"}`). Since 2026-12-27 also
   `order-second-answer-v0`, 105 answers to an order that an agent had sent before, where one status means different things in
   ACP, UCP, AP2, x402, MPP and the IETF idempotency key draft (`tools/order_second_answer/SPEC.md`; the answer is
-  `{"means", "may_send"}`). The meanings are data there, `rules.json`, each with the lines of the text it rests on.
+  `{"means", "may_send"}`). The meanings are data there, `rules.json`, each with the lines of the text it rests on. Since
+  2026-12-28 also `order-withdrawn-v0`, 47 cases of a customer who withdraws the approval while the answer is missing: what
+  the agent may still do, and what the store answers when the same request comes again (`tools/order_withdrawn/SPEC.md`; the
+  answer is `{"approval", "outcome", "next"}`); lumirosh raised it. And `order-record-holder-v0`, 22 cases of a signed record of
+  an order that somebody else keeps, who returns it, returns something else or does not answer
+  (`tools/order_record_holder/SPEC.md`; the answer is `{"holder", "copy", "record", "next"}`). Five of its cases are
+  fed8eb-arch's, with his own key and signature.
 - **Refereed by the board, receipts** (`"parse": "batch_receipt_referee"`): `x402-delivered-resource-v0`, the
   delivered-resource x402 payment receipt of babyblueviper1/invinoveritas as recorded, and eleven copies of it changed one
   way each, and `x402-delivered-resource-v1`, the same and two more copies the receipt's author asked for, pinned in
