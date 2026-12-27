@@ -20,8 +20,10 @@ CORPUS = os.path.join(HERE, "..", "tsunagi", "expected", "order-withdrawn-v0.jso
 FAILS = 0
 # a plausible mistake: what it does, and the line of reader.py it changes
 WRONG = (
-    ("the same key is always safe to send", 'step = "ask" if case["can_ask"] else "wait"', 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
-    ("sending is a way to ask, also after a withdrawal", 'step = "ask" if case["can_ask"] else "wait"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
+    ("the same key is always safe to send", 'step = "ask" if case["can_ask"] else "tell_customer"', 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
+    ("sending is a way to ask, also after a withdrawal", 'step = "ask" if case["can_ask"] else "tell_customer"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
+    ("where nothing can be asked, the agent waits and tells nobody", 'step = "ask" if case["can_ask"] else "tell_customer"',
+     'step = "ask" if case["can_ask"] else "wait"'),
     ("no order after a withdrawal means send it now", 'step = "send_same_key" if stands else "nothing"', 'step = "send_same_key"'),
     ("a withdrawal undoes an accepted order", 'outcome = "accepted" if accepted else', 'outcome = "accepted" if accepted and approval_at(case, now) == "stands" else'),
     ("after a withdrawal there is nothing left to ask", '    elif stands:\n        step = "ask_first"', '    elif not stands:\n        step = "nothing"\n    elif stands:\n        step = "ask_first"'),
@@ -122,7 +124,7 @@ def main():
     with open(CORPUS, encoding="utf-8") as f:
         C = json.load(f)
     want = {c["name"]: c["want"] for c in C["cases"]}
-    t("the corpus holds 36 cases", len(C["cases"]) == len(want) == 36)
+    t("the corpus holds 39 cases", len(C["cases"]) == len(want) == 39)
     t("python reader: every case", all(answer(reader.read, c["case"]) == c["want"] for c in C["cases"]))
     t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
     t("nothing goes out after a withdrawal: no case expects it", not any(
