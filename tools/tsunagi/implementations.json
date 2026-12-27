@@ -2186,6 +2186,53 @@
       ]
     },
     {
+      "id": "hs-order-late-arrival-python",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "Python",
+      "note": "This project's Python reader of order-late-arrival-v0 (tools/order_late_arrival/reader.py): the store has no order yet, and the request can still arrive. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-late-arrival-v0",
+          "cwd": "@hs/tools/order_late_arrival",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 41
+        }
+      ]
+    },
+    {
+      "id": "hs-order-late-arrival-js",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "JavaScript",
+      "note": "This project's JavaScript reader of order-late-arrival-v0 (tools/order_late_arrival/reader.mjs): the store has no order yet, and the request can still arrive. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-late-arrival-v0",
+          "cwd": "@hs/tools/order_late_arrival",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 41
+        }
+      ]
+    },
+    {
       "id": "hs-order-record-holder-python",
       "ours": true,
       "author": "ogasurfproject-jpg",

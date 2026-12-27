@@ -74,7 +74,10 @@ answer (`result`) beside the expected value (`want`).
   `{"means", "may_send"}`). The meanings are data there, `rules.json`, each with the lines of the text it rests on. Since
   2026-12-28 also `order-withdrawn-v0`, 47 cases of a customer who withdraws the approval while the answer is missing: what
   the agent may still do, and what the store answers when the same request comes again (`tools/order_withdrawn/SPEC.md`; the
-  answer is `{"approval", "outcome", "next"}`); lumirosh raised it. And `order-record-holder-v0`, 22 cases of a signed record of
+  answer is `{"approval", "outcome", "next"}`); lumirosh raised it. `order-late-arrival-v0`, 41 cases of a store that has no
+  order yet and gets one later: when a "no" is final, and what may be said and sent before that
+  (`tools/order_late_arrival/SPEC.md`; the answer is `{"outcome", "final_after", "next"}`), with a model in `model.py` that goes
+  through every order of events. And `order-record-holder-v0`, 22 cases of a signed record of
   an order that somebody else keeps, who returns it, returns something else or does not answer
   (`tools/order_record_holder/SPEC.md`; the answer is `{"holder", "copy", "record", "next"}`). Five of its cases are
   fed8eb-arch's, with his own key and signature.

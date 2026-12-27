@@ -1,0 +1,1508 @@
+{
+ "cases": [
+  {
+   "about": "The answer was lost, and the customer has withdrawn. Asked at 10:05, the store has no order. The request is good until 10:15 and can still arrive.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "f770efbf66c44dd62dcd670bc8896a7c6ea4b4e4d03215c17544b8bb09853204c15c77f00ce2362be229b67501d0b1bf4d06bf2bbb2d655eff119a7376a3ed05"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-01-none-is-not-final",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "Asked one second after the last moment at which the store takes the request, it has no order. Now that is final.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "6a1744859dc9f7a98fa33cc31b4f665618f4b644507d0cf54615291455d25fefb6d9ddbf4166ad67de00fe6191e6bfa1460602147f5610fa23128b797c04430f"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-02-none-after-the-end",
+   "want": {
+    "final_after": null,
+    "next": "tell_not_bought",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "The store has no order at the last second itself. In this second it may still take the request.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "c321cb43af586958593afb8fdf2caf5dc5c93b640f2843a2531e996895d899fc84fa02666e170d83b58202c45fc46071b4ce17ff8161d326f592404f1997580d"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-03-none-at-the-last-second",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request says nothing about how long it is good. The store has no order, and an order can still come out of it.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:20:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "630116037c13a4e831b31b7d056ea635ddc1c90a611168e413eaed48edcb46fe8c5ef61a1b9f101599278ce0d5c5750d0309b21351d762152c40d03f47e45d08"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-04-no-end-in-the-request",
+   "want": {
+    "final_after": null,
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request names an end, but the store has never said that it keeps to it.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:20:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "630116037c13a4e831b31b7d056ea635ddc1c90a611168e413eaed48edcb46fe8c5ef61a1b9f101599278ce0d5c5750d0309b21351d762152c40d03f47e45d08"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": false
+   },
+   "name": "LA-05-end-not-kept",
+   "want": {
+    "final_after": null,
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The store lets the agent cancel. That is the better question, because its answer is final.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "f770efbf66c44dd62dcd670bc8896a7c6ea4b4e4d03215c17544b8bb09853204c15c77f00ce2362be229b67501d0b1bf4d06bf2bbb2d655eff119a7376a3ed05"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-06-cancel-first",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "cancel",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The store has canceled the key. The request may still arrive, and it will be refused.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "canceled_at": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "type": "canceled"
+      },
+      "sig_hex": "6c470358700ac2941d585cefb364a51879936f444cb5cdb2d6f5e4ff83037de50008efb83fab08243aaf362ae0a152ada10700a396fb8392472d4bb1ce51260f"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-07-canceled",
+   "want": {
+    "final_after": null,
+    "next": "tell_not_bought",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "Asked to cancel, the store answers that it has the order.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "accepted",
+       "type": "lookup"
+      },
+      "sig_hex": "f099a5e54f138fa42dfddd9f9321bda07455e7151f04a75dbdf7f5c28fc379b4590cef74eb74a8c3957c1ef9bd686105dc5a223168bc0108954ee1782d685501"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-08-too-late-to-cancel",
+   "want": {
+    "final_after": null,
+    "next": "tell_bought",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store is still working on the request. That is not none, and after 10:15 it is not none either.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "running",
+       "type": "lookup"
+      },
+      "sig_hex": "6d686d08069bebb2b5666a91c08d9580a3c2d0a4ac46ff3a3b0b6f3ee0439a6ef9ea23aa443b82436bce9f12b60fec5c16342fd7d7014e689b8eb6323b036d04"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-09-running",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "No read and no cancel, and the request names no end. Nothing the agent can do settles this.",
+   "case": {
+    "answers": [],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": false,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-10-nothing-to-ask-or-cancel",
+   "want": {
+    "final_after": null,
+    "next": "leave_open",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The approval stands and the store has no order. Whatever goes out now has to carry the same key.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "f770efbf66c44dd62dcd670bc8896a7c6ea4b4e4d03215c17544b8bb09853204c15c77f00ce2362be229b67501d0b1bf4d06bf2bbb2d655eff119a7376a3ed05"
+     }
+    ],
+    "approval": "stands",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-11-still-wanted",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "same_key_only",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The approval stands and the key is canceled. Only now is a new order under a new key safe.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "canceled_at": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "type": "canceled"
+      },
+      "sig_hex": "6c470358700ac2941d585cefb364a51879936f444cb5cdb2d6f5e4ff83037de50008efb83fab08243aaf362ae0a152ada10700a396fb8392472d4bb1ce51260f"
+     }
+    ],
+    "approval": "stands",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-12-still-wanted-and-canceled",
+   "want": {
+    "final_after": null,
+    "next": "new_order",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "The approval stands, the request is over, and the store has no order.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "6a1744859dc9f7a98fa33cc31b4f665618f4b644507d0cf54615291455d25fefb6d9ddbf4166ad67de00fe6191e6bfa1460602147f5610fa23128b797c04430f"
+     }
+    ],
+    "approval": "stands",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-13-still-wanted-and-over",
+   "want": {
+    "final_after": null,
+    "next": "new_order",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "The approval stands. Nobody asked for a cancel, so the agent does not send one.",
+   "case": {
+    "answers": [],
+    "approval": "stands",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-14-still-wanted-and-cancelable",
+   "want": {
+    "final_after": null,
+    "next": "same_key_only",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "Sent twice, good until 10:15 and until 10:20. A none from between the two is not final.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "6a1744859dc9f7a98fa33cc31b4f665618f4b644507d0cf54615291455d25fefb6d9ddbf4166ad67de00fe6191e6bfa1460602147f5610fa23128b797c04430f"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:20:00Z"
+     },
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-15-two-ends",
+   "want": {
+    "final_after": "2026-12-28T10:20:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "Sent twice, and the store has no order after the later of the two ends.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:20:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "630116037c13a4e831b31b7d056ea635ddc1c90a611168e413eaed48edcb46fe8c5ef61a1b9f101599278ce0d5c5750d0309b21351d762152c40d03f47e45d08"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     },
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:20:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-16-two-ends-over",
+   "want": {
+    "final_after": null,
+    "next": "tell_not_bought",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "Sent twice, once without an end. That one can arrive at any time.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:20:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "630116037c13a4e831b31b7d056ea635ddc1c90a611168e413eaed48edcb46fe8c5ef61a1b9f101599278ce0d5c5750d0309b21351d762152c40d03f47e45d08"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     },
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-17-one-has-no-end",
+   "want": {
+    "final_after": null,
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The transport reports that the request was received, and nothing came back about the order. That is no order and no refusal.",
+   "case": {
+    "answers": [],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "sent",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-18-answered-by-the-door",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request never left the agent. Nothing can arrive.",
+   "case": {
+    "answers": [],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "not_sent",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-19-never-left",
+   "want": {
+    "final_after": null,
+    "next": "tell_not_bought",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "Two attempts. Only the first one left the agent, so only its end counts.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:01Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "6a1744859dc9f7a98fa33cc31b4f665618f4b644507d0cf54615291455d25fefb6d9ddbf4166ad67de00fe6191e6bfa1460602147f5610fa23128b797c04430f"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     },
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "not_sent",
+      "valid_until": "2026-12-28T10:20:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-20-one-never-left",
+   "want": {
+    "final_after": null,
+    "next": "tell_not_bought",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "The store had no order at 10:05 and has one at 10:15. The first request was only late.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "f770efbf66c44dd62dcd670bc8896a7c6ea4b4e4d03215c17544b8bb09853204c15c77f00ce2362be229b67501d0b1bf4d06bf2bbb2d655eff119a7376a3ed05"
+     },
+     {
+      "payload": {
+       "as_of": "2026-12-28T10:15:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "accepted",
+       "type": "lookup"
+      },
+      "sig_hex": "eca0b83540ee432fdab2467913d36e14a574d97a560c7e80614d347ee986beb0cc194cabcad89f30a34e9a96331934f81e0309761a97891214a465037193be03"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-21-arrived-late",
+   "want": {
+    "final_after": null,
+    "next": "tell_bought",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store has signed that the key is canceled, and later a receipt for it. The order exists. The two signatures show that the store broke its word.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "canceled_at": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "type": "canceled"
+      },
+      "sig_hex": "6c470358700ac2941d585cefb364a51879936f444cb5cdb2d6f5e4ff83037de50008efb83fab08243aaf362ae0a152ada10700a396fb8392472d4bb1ce51260f"
+     },
+     {
+      "payload": {
+       "accepted_at": "2026-12-28T10:15:01Z",
+       "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+       "kid": "store-1",
+       "order_id": "o-2207",
+       "order_key": "ok-51d0c7e4",
+       "type": "receipt"
+      },
+      "sig_hex": "885d8137f5c562f07a380509af830a2c2f9019afe4f93e43d5c299b2399b46635749fe760cb673b4d1a180bb1464084595d0766b7a6bbcfbcaffaabf15d7c201"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-22-canceled-and-accepted",
+   "want": {
+    "final_after": null,
+    "next": "tell_bought",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store has canceled another key.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "canceled_at": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-9b3e6a18",
+       "type": "canceled"
+      },
+      "sig_hex": "4ffe27e548e8ecba313a30fb9936da582c45cdefb4481778e5b55b64ea6eca7eae0637a7f560335ad9e20e2e13371736d1e37e388d5b20ed228886952d896500"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-23-canceled-another-key",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "cancel",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "A cancel answer names the store, but another key signed it.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "canceled_at": "2026-12-28T10:05:00Z",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "type": "canceled"
+      },
+      "sig_hex": "3b8cc0a112423359c856bcd966ee5c2cdb07d69cb63ad471f69408ff284d9bf7d12d3f2909744ee8d0df9ec1e14db628a854e8a0fe5034a1e3d6ee553ced2300"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-24-not-the-store",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "cancel",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "A receipt under the same key is for other items. It says nothing about this order.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-28T10:05:00Z",
+       "items_digest": "sha256:4b5baee08c46007d4296c250cf6ffa42b29692d1d820d9402e67c2e62292a8d1",
+       "kid": "store-1",
+       "order_id": "o-2207",
+       "order_key": "ok-51d0c7e4",
+       "type": "receipt"
+      },
+      "sig_hex": "9ba231b1cba542d6f4807f7162edc62646a06ee78d2fe8d7cd72ee07db249ffd49082f6edccdf4e5c7d04d5f6ddb44e8a57186c47bfda887ce9c3714f1c0cb00"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": null
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-25-other-items",
+   "want": {
+    "final_after": null,
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The store has no order, and the time of that answer cannot be read.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "a moment ago",
+       "kid": "store-1",
+       "order_key": "ok-51d0c7e4",
+       "state": "none",
+       "type": "lookup"
+      },
+      "sig_hex": "3c731bdb3a1c28ae8634f68ac9c91c1465916733465c3daa7a29a0d33e00fcc09b4234d8ce889643f2aad2ee1246d584c906812a06602754e165a98db010040c"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-26-none-without-a-time",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "ask",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The receipt arrives after the withdrawal. It was bought.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-28T10:00:00Z",
+       "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+       "kid": "store-1",
+       "order_id": "o-2207",
+       "order_key": "ok-51d0c7e4",
+       "type": "receipt"
+      },
+      "sig_hex": "3878169f1e48ec17a6d782d4bf858c8f613880e61a092104fbcfcf8280a4e3ea9992e806731363c18fcb4f158c49a9dc126e5fc5aae8564efeab85b325ffd503"
+     }
+    ],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": true,
+    "can_cancel": true,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-27-receipt",
+   "want": {
+    "final_after": null,
+    "next": "tell_bought",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The request names an end that the store keeps to, but there is no read. The agent will not learn whether it arrived in time.",
+   "case": {
+    "answers": [],
+    "approval": "withdrawn",
+    "attempts": [
+     {
+      "sent_at": "2026-12-28T10:00:00Z",
+      "transport": "timeout",
+      "valid_until": "2026-12-28T10:15:00Z"
+     }
+    ],
+    "can_ask": false,
+    "can_cancel": false,
+    "order": {
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "order_key": "ok-51d0c7e4"
+    },
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "cfec0a0d28c8a15d6c22f2df094609ac92e3cd1d043131595f5742760f44b1b8",
+     "kid": "store-1"
+    },
+    "until_is_kept": true
+   },
+   "name": "LA-28-end-known-nobody-to-ask",
+   "want": {
+    "final_after": "2026-12-28T10:15:00Z",
+    "next": "leave_open",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The store has never seen the key and decides at the last second of the request.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:00Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-29-store-takes-it",
+   "want": {
+    "final_after": null,
+    "next": "take",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request waited in the store's own queue. When its turn comes, it is one second over.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:01Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-30-store-too-late",
+   "want": {
+    "final_after": null,
+    "next": "refuse",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The same request again, after its end. The store has the order and says so: it looks for the key first.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:01Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+      "order_key": "ok-51d0c7e4",
+      "state": "accepted"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-31-store-known-key-late",
+   "want": {
+    "final_after": null,
+    "next": "first_answer",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The key was canceled before any request arrived. Now the first request arrives.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [
+     {
+      "items_digest": null,
+      "order_key": "ok-51d0c7e4",
+      "state": "canceled"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-32-store-after-the-cancel",
+   "want": {
+    "final_after": null,
+    "next": "refuse",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "A cancel for a key the store has never seen. It writes the key down as canceled, because the request may still be on its way.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "kind": "cancel",
+     "order_key": "ok-51d0c7e4"
+    },
+    "record": [],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-33-store-cancel-unknown",
+   "want": {
+    "final_after": null,
+    "next": "close_key",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "A cancel for an order that the store has accepted. The answer is the order.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "kind": "cancel",
+     "order_key": "ok-51d0c7e4"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+      "order_key": "ok-51d0c7e4",
+      "state": "accepted"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-34-store-cancel-too-late",
+   "want": {
+    "final_after": null,
+    "next": "say_accepted",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "A cancel while the store is still working on the request. It cannot promise anything yet.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "kind": "cancel",
+     "order_key": "ok-51d0c7e4"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+      "order_key": "ok-51d0c7e4",
+      "state": "running"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-35-store-cancel-running",
+   "want": {
+    "final_after": null,
+    "next": "say_running",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The same cancel again gets the same answer.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:01Z",
+     "kind": "cancel",
+     "order_key": "ok-51d0c7e4"
+    },
+    "record": [
+     {
+      "items_digest": null,
+      "order_key": "ok-51d0c7e4",
+      "state": "canceled"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-36-store-cancel-twice",
+   "want": {
+    "final_after": null,
+    "next": "say_canceled",
+    "outcome": "never"
+   }
+  },
+  {
+   "about": "The same request again, after its end, while the store is still working on the first one.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:01Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+      "order_key": "ok-51d0c7e4",
+      "state": "running"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-37-store-running-late",
+   "want": {
+    "final_after": null,
+    "next": "still_running",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request names no end, and the store has never seen the key.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:20:01Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": null
+    },
+    "record": [],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-38-store-no-end",
+   "want": {
+    "final_after": null,
+    "next": "take",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The request names an end, and this store has never said that it keeps to it.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:15:01Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [],
+    "role": "store",
+    "until_is_kept": false
+   },
+   "name": "LA-39-store-keeps-no-end",
+   "want": {
+    "final_after": null,
+    "next": "take",
+    "outcome": "open"
+   }
+  },
+  {
+   "about": "The store has accepted this key for other items.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "items_digest": "sha256:4b5baee08c46007d4296c250cf6ffa42b29692d1d820d9402e67c2e62292a8d1",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+      "order_key": "ok-51d0c7e4",
+      "state": "accepted"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-40-store-other-items",
+   "want": {
+    "final_after": null,
+    "next": "refuse",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store has canceled another key.",
+   "case": {
+    "message": {
+     "decided_at": "2026-12-28T10:05:00Z",
+     "items_digest": "sha256:327d9abcc2b701fc6a167140f36250efbfac3c2ec3bef237677d438427742d31",
+     "kind": "order",
+     "order_key": "ok-51d0c7e4",
+     "valid_until": "2026-12-28T10:15:00Z"
+    },
+    "record": [
+     {
+      "items_digest": null,
+      "order_key": "ok-9b3e6a18",
+      "state": "canceled"
+     }
+    ],
+    "role": "store",
+    "until_is_kept": true
+   },
+   "name": "LA-41-store-another-key",
+   "want": {
+    "final_after": null,
+    "next": "take",
+    "outcome": "open"
+   }
+  }
+ ],
+ "corpus": "order-late-arrival-v0",
+ "keys": "test keys made from fixed seeds in tools/order_late_arrival/build_corpus.py; they sign nothing else",
+ "schema": "hs-tsunagi-late-arrival-corpus-v0",
+ "spec": "tools/order_late_arrival/SPEC.md"
+}

@@ -21,8 +21,9 @@ fed8eb-arch asked in the same thread that the outcome of the order and the state
 That is why an answer here names both.
 
 The other order corpora say what an agent knows after a lost answer (`tools/order_lost_ack/SPEC.md`) and what a store
-still remembers (`tools/order_forgotten_key/SPEC.md`). Here the store remembers every key, so that a case is about the
-withdrawal alone.
+still remembers (`tools/order_forgotten_key/SPEC.md`). Here the store remembers every key, and a request that has not arrived
+when the store is asked does not arrive later, so that a case is about the withdrawal alone. When it can still arrive, "no order"
+is not final, and a cancel is the better question: `tools/order_late_arrival/SPEC.md`.
 
 ## What the protocols say
 

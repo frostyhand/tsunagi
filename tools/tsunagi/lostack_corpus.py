@@ -1,5 +1,5 @@
 """The order corpora on the TSUNAGI board (parse "batch_lostack_referee"): order-lost-ack-v0, order-second-approval-v0,
-order-second-answer-v0, order-withdrawn-v0, order-record-holder-v0, order-same-key-v0 and
+order-second-answer-v0, order-withdrawn-v0, order-record-holder-v0, order-late-arrival-v0, order-same-key-v0 and
 order-forgotten-key-v0.
 
 The board scores it itself. It reads the corpus pinned beside this file (expected/order-lost-ack-v0.json, sha256 pinned
@@ -47,6 +47,11 @@ order-record-holder-v0 (since 2026-12-28, tools/order_record_holder/SPEC.md) is 
 else keeps, who returns it, returns something else, or does not answer. The same batch, the same comparison, and an answer of
 {"holder", "copy", "record", "next"}. A pass shows that the checker, on these cases, does not call a record invalid because
 nobody returned it, reads the bytes as they came, and does not take another signed record for the one in dispute.
+
+order-late-arrival-v0 (since 2026-12-28, tools/order_late_arrival/SPEC.md) is about a request that is still on its way when the
+store says that it has no order, for the agent and for the store. The same batch, the same comparison, and an answer of
+{"outcome", "final_after", "next"}. A pass shows that the checker, on these cases, takes a "no" for final only when the key is
+canceled, the request was over before the store was asked, or nothing ever left the agent.
 """
 import hashlib
 import json
@@ -55,7 +60,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPORA = {"order-lost-ack-v0": 10, "order-second-approval-v0": 8, "order-same-key-v0": 56,
            "order-forgotten-key-v0": 26, "order-second-answer-v0": 105,
-           "order-withdrawn-v0": 47, "order-record-holder-v0": 22}
+           "order-withdrawn-v0": 47, "order-record-holder-v0": 22, "order-late-arrival-v0": 41}
 FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
                                "613ea6c350eb62599369b12c92025fc09029a4e268be1c3872d7ee7243c19835"),
          "order-second-approval-v0": ("order-second-approval-v0.json",
@@ -69,7 +74,9 @@ FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
          "order-withdrawn-v0": ("order-withdrawn-v0.json",
                                 "a7ef691a85640838aa9b363a5326d31a7e65fa933edf1fde8d0d21005f5b3d52"),
          "order-record-holder-v0": ("order-record-holder-v0.json",
-                                    "a53e4f716a158ef7f12c7c521f7718432bb5bbebee8b3e7fd5de353ebb426a2f")}
+                                    "a53e4f716a158ef7f12c7c521f7718432bb5bbebee8b3e7fd5de353ebb426a2f"),
+         "order-late-arrival-v0": ("order-late-arrival-v0.json",
+                                   "06c980533fc7d89865b436f2d32debd8875b6ee5e4adf5b9322a929d6969ca1e")}
 # order-lost-ack-v0 has the schema hs-tsunagi-lost-ack-corpus-v0, and so on
 SCHEMA = {n: "hs-tsunagi-%s-corpus-v0" % n[len("order-"):-len("-v0")] for n in CORPORA}
 # the answer's fields, in the order a cell shows them; the first one is the state of the order the case is about
@@ -79,7 +86,8 @@ FIELDS = {"order-lost-ack-v0": ("state", "orders", "may_send", "tell_customer"),
           "order-forgotten-key-v0": ("state", "orders", "resend"),
           "order-second-answer-v0": ("means", "may_send"),
           "order-withdrawn-v0": ("approval", "outcome", "next"),
-          "order-record-holder-v0": ("holder", "copy", "record", "next")}
+          "order-record-holder-v0": ("holder", "copy", "record", "next"),
+          "order-late-arrival-v0": ("outcome", "final_after", "next")}
 STATES = {"placed", "duplicate", "not_placed", "unknown"}
 # what the first field of each corpus's answer may be, in the order a problem names them
 STATE_WORDS = ("placed", "duplicate", "not_placed", "unknown")
@@ -89,9 +97,11 @@ MEANS_WORDS = ("answered", "first_answer", "still_running", "key_used_elsewhere"
                "attempt_failed", "rejected", "not_taken", "unconfirmed", "spent_or_unknown", "no_answer", "unclear")
 APPROVAL_WORDS = ("stands", "withdrawn", "unclear")
 HOLDER_WORDS = ("returned", "not_found", "no_answer")
+OUTCOME_WORDS = ("accepted", "never", "open")
 FIRST = {"order-lost-ack-v0": STATE_WORDS, "order-second-approval-v0": STATE_WORDS, "order-same-key-v0": VERDICT_WORDS,
          "order-forgotten-key-v0": STATE_WORDS, "order-second-answer-v0": MEANS_WORDS,
-         "order-withdrawn-v0": APPROVAL_WORDS, "order-record-holder-v0": HOLDER_WORDS}
+         "order-withdrawn-v0": APPROVAL_WORDS, "order-record-holder-v0": HOLDER_WORDS,
+         "order-late-arrival-v0": OUTCOME_WORDS}
 
 
 def read_pinned(name):
