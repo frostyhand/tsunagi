@@ -5,6 +5,25 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
 
 ## Unreleased
 
+## v0.3.0
+
+This release fixes the corpora, the reusable workflow and the registry as the board ran them on 2026-12-27 (board commit
+`0bd072a`, the sha256 of `ops/tsunagi/board.json` at that commit
+`3d081b5512c806e5f1ae8d6eae8e603682c4e3ff53f5076e292977af1b311c49`, measured on repository commit `564f6e0`): 155 runs
+of 61 implementations, 154 reproducing every expected answer, 143 of them scored by the board itself, 82 of them by
+outside authors and organizations, and 46 pairs of implementations compared vector by vector. The other one,
+`hs-vr03-reader` on `verdict-record-03-a867a23`, reproduces 90 of the 91 expected answers; the only difference is
+`c03-entry-uppercase-hex`, a known difference whose reason is kept on the board in `board.json`.
+
+- 56 corpora a single row can be scored on, each with its referee, its number of cases and the sha256 of its cases (or,
+  for a corpus built during a run, the commit in its name) in [`releases/v0.3.0.json`](releases/v0.3.0.json). Compared
+  with v0.2.0 by `release_manifest.py compare`: added `nosai-kvrm-reference-v1-5a0ac2b2`, `order-forgotten-key-v0`,
+  `order-same-key-v0`, `order-second-answer-v0`, `verdict-record-05-blind-61c4828`; removed none; changed under the
+  same name none. The manifest also names `tools/tsunagi/requirements/kvrm.txt`.
+- Rows added to `tools/tsunagi/implementations.json`: `hs-order-same-key-python`, `hs-order-same-key-js`,
+  `hs-order-forgotten-key-python`, `hs-order-forgotten-key-js`, `hs-order-second-answer-python`,
+  `hs-order-second-answer-js`, `hs-vr05-reader`, `diggertydog-vrcheck-05`, `robertcprice-kvrm-receiptos-v1-control`,
+  `robertcprice-kvrm-receiptos-v1-current`. Removed: none.
 - New corpus `order-same-key-v0` (56 cases, refereed by the board with the order corpora): what a store answers and
   records when a key it has used comes back with the same or other terms. `tools/order_same_key/run_store.py` puts a
   running store to the same question, with a small SQLite example store and its wrong versions.
@@ -50,15 +69,15 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
   of the first answer. The example store gains `--raw-bytes`. `SPEC.md` says what ACP, UCP and x402 take for the same
   request, and that 409 means "still being processed" in the first and "this key is used up" in the other two.
 - `tools/vr05`: a reader of draft-wright-verdict-record-04 and -05 written from the text, and its answers to 223 cases of
-  the author's test vectors, published before the reveal of the 72 cases whose answers were never public. No row of the
-  board uses it yet. `tsunagi-preview` runs its self-test and makes the answers again.
+  the author's test vectors, published before the reveal of the 72 cases whose answers were never public. Its row
+  on the board is `hs-vr05-reader`. `tsunagi-preview` runs its self-test and makes the answers again.
 - The board core is `hs-tsunagi-board-core-v2`: it no longer holds the sha256 of the raw text a run printed or the raw
   report it wrote (`stdout_sha256`, `report_sha256`), because a program may print a clock. The first re-derivation of a
   night gave every answer and every grade again and differed only by four such digests. A re-derivation now lists them
   apart, and they change no verdict. The core an older board names is still checked, by `board_core.py --named`.
 - `implementation_report.py` and `rederive.py` name a board run by its `board_sha256`, the value written inside
   `board.json`, instead of calling it the sha256 of `board.json`.
-- An author whose repository has a row on the board can run the same cells in his own CI with one workflow file and
+- An author whose repository has a row on the board can run the same cells in their own CI with one workflow file and
   nothing in it to fill in: `tsunagi-conformance.yml` called without inputs finds the rows that name the calling
   repository and runs every cell of them on the commit under test, with the board's commands, corpora, readings and
   toolchains. `row` names one row instead, `repository` and `ref` name another repository to test. `corpus` and `command`
@@ -69,6 +88,17 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
 - The project has its first two reviewers from outside the organization that started it, listed in `MAINTAINERS.md`
   with the areas they review. `GOVERNANCE.md`: a reviewer may name areas, and a change outside every named area does
   not wait.
+- The first whole night made again by somebody outside this project: pipavlo82 made the board of 2026-12-26 again in a
+  repository of their own, from the commits that board names, and every answer and every grade was the same. The board
+  lists such runs under "Re-derived by". pipavlo82 has rows on the board, so this is an outside hand, not one without
+  an interest.
+
+Other changes since v0.2.0 are in the git log.
+
+Known limits: one maintainer; some reference rows and corpora are fetched from the founding repository at a pinned
+commit (ogasurfproject-jpg/horizon-shield `8399831b`, in `tools/tsunagi/hs_pin.json`); the MHW-0 corpus and the
+two verdict record corpora are built during a run, so the manifest fixes them by the commit in their names, not by a
+digest; the 82 passing runs of outside authors are their implementations, run by this project's board.
 
 ## v0.2.0
 
