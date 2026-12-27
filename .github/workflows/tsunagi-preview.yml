@@ -18,6 +18,7 @@ on:
       - "tools/order_same_key/**"
       - "tools/order_withdrawn/**"
       - "tools/order_record_holder/**"
+      - "tools/order_late_arrival/**"
       - ".github/workflows/tsunagi-preview.yml"
 
 permissions:
@@ -88,7 +89,7 @@ jobs:
       - name: How the board referees the receipt corpus, offline
         run: python3 -I tools/tsunagi/receipt_corpus_test.py
       - name: How the board referees the order corpora (a confirmation that did not come back, the order after it, and a key used again), offline
-        run: python3 -I tools/tsunagi/lostack_corpus_test.py && python3 -I tools/order_lost_ack/selftest.py && python3 -I tools/order_second_approval/selftest.py && python3 -I tools/order_same_key/selftest.py && python3 -I tools/order_withdrawn/selftest.py && python3 -I tools/order_record_holder/selftest.py
+        run: python3 -I tools/tsunagi/lostack_corpus_test.py && python3 -I tools/order_lost_ack/selftest.py && python3 -I tools/order_second_approval/selftest.py && python3 -I tools/order_same_key/selftest.py && python3 -I tools/order_withdrawn/selftest.py && python3 -I tools/order_record_holder/selftest.py && python3 -I tools/order_late_arrival/selftest.py
       - name: Requests under one key at once (run_race.py on the example store and its wrong stores), offline
         run: python3 -I tools/order_same_key/race_selftest.py
       - name: How the board referees the payment corpus, offline

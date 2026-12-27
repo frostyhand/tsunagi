@@ -91,6 +91,7 @@ def main():
     second_answer(lc)
     withdrawn(lc)
     record_holder(lc)
+    late_arrival(lc)
     approved_completion()
     print("%d checks, %d failed" % (COUNT[0], len(FAILS)))
     return 1 if FAILS else 0
@@ -301,6 +302,41 @@ def record_holder(lc):
         e = s["per_vector"][silent]
         ok = s["reproduced"] == total - 1 and not e["ok"] and (why is None or e["problem"].startswith(why))
         check("record holder: " + what, ok, s)
+
+
+def late_arrival(lc):
+    """order-late-arrival-v0, a store that has no order yet and gets one later (tools/order_late_arrival)."""
+    name, total, where = "order-late-arrival-v0", 41, os.path.join(ROOT, "tools", "order_late_arrival")
+    cases, batch = lc.load(name)
+    check("late arrival: the corpus loads with 41 cases and a batch without answers",
+          len(cases) == total and all(set(b) == {"name", "case"} for b in batch))
+    r = subprocess.run([sys.executable, "-I", os.path.join(where, "selftest.py")], capture_output=True, text=True)
+    check("late arrival: the corpus's own self-test passes (tools/order_late_arrival/selftest.py)", r.returncode == 0,
+          r.stdout + r.stderr)
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "in.json"), os.path.join(d, "out.json")
+        json.dump(batch, open(src, "w"))
+        for label, cmd in (("python", [sys.executable, "-I", "reader.py"]), ("javascript", ["node", "reader.mjs"])):
+            p = subprocess.run(cmd + ["--batch", src, out], cwd=where, capture_output=True, text=True)
+            s = lc.score(name, cases, json.load(open(out)) if p.returncode == 0 else None, total)
+            check("late arrival: the %s reader reproduces 41 of 41" % label, s["reproduced"] == total, s)
+            os.path.exists(out) and os.remove(out)
+    none, shut = "LA-01-none-is-not-final", "LA-33-store-cancel-unknown"
+    s = lc.score(name, cases, dict(cases), total)
+    check("late arrival: right answers score 41 of 41, and a cell reads outcome/final_after/next",
+          s["reproduced"] == total and s["per_vector"][none]["result"] == "open/2026-12-28T10:15:00Z/ask"
+          and s["per_vector"][shut]["result"] == "never/null/close_key")
+    for what, change, why in (
+            ("no order now read as no order is a miss", {none: {"outcome": "never", "final_after": None, "next": "tell_not_bought"}}, None),
+            ("open without the time from which a no is final is a miss", {none: dict(cases[none], final_after=None)}, None),
+            ("a store with nothing to cancel is a miss", {shut: dict(cases[shut], next="refuse")}, None),
+            ("an answer without that time is a miss", {none: {"outcome": "open", "next": "ask"}}, "not {outcome, final_after, next}"),
+            ("an outcome no spec word names is a miss", {none: dict(cases[none], outcome="unknown")}, "outcome is not one of accepted"),
+            ("a time that is a number is a miss, not an exception", {none: dict(cases[none], final_after=1798452900)},
+             "final_after or next is not")):
+        s = lc.score(name, cases, dict(cases, **change), total)
+        e = s["per_vector"][list(change)[0]]
+        check("late arrival: " + what, s["reproduced"] == total - 1 and not e["ok"] and (why is None or e["problem"].startswith(why)), s)
 
 
 LET_THROUGH = (

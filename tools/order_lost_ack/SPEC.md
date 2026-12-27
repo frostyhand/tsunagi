@@ -69,4 +69,6 @@ or is older than the attempt it would speak for, and counts an order placed twic
 not show that any store keeps such a record, nor anything about cases this corpus does not contain.
 
 Every case takes it that the store still remembers the key. A store that has forgotten it says "not found" too, although it
-may hold the order: `order-forgotten-key-v0` (`tools/order_forgotten_key/SPEC.md`) is about that.
+may hold the order: `order-forgotten-key-v0` (`tools/order_forgotten_key/SPEC.md`) is about that. Every case also takes it that a
+request which has not arrived when the store is asked will not arrive later. `order-late-arrival-v0`
+(`tools/order_late_arrival/SPEC.md`) is about the one that does: there "not found" is not yet "not placed".

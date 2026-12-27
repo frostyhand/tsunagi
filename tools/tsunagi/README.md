@@ -77,7 +77,9 @@ answer (`result`) beside the expected value (`want`).
   answer is `{"approval", "outcome", "next"}`); lumirosh raised it. And `order-record-holder-v0`, 22 cases of a signed record of
   an order that somebody else keeps, who returns it, returns something else or does not answer
   (`tools/order_record_holder/SPEC.md`; the answer is `{"holder", "copy", "record", "next"}`). Five of its cases are
-  fed8eb-arch's, with his own key and signature.
+  fed8eb-arch's, with their own key and signature. And `order-late-arrival-v0`, 41 cases of a store that has no order yet and
+  gets one later: when a "no" is final, and what may be said and sent before that (`tools/order_late_arrival/SPEC.md`; the
+  answer is `{"outcome", "final_after", "next"}`). `tools/order_late_arrival/model.py` goes through every order of events.
 - **Refereed by the board, receipts** (`"parse": "batch_receipt_referee"`): `x402-delivered-resource-v0`, the
   delivered-resource x402 payment receipt of babyblueviper1/invinoveritas as recorded, and eleven copies of it changed one
   way each, and `x402-delivered-resource-v1`, the same and two more copies the receipt's author asked for, pinned in
