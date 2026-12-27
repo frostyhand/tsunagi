@@ -74,7 +74,7 @@ FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
          "order-withdrawn-v0": ("order-withdrawn-v0.json",
                                 "a7ef691a85640838aa9b363a5326d31a7e65fa933edf1fde8d0d21005f5b3d52"),
          "order-record-holder-v0": ("order-record-holder-v0.json",
-                                    "a53e4f716a158ef7f12c7c521f7718432bb5bbebee8b3e7fd5de353ebb426a2f"),
+                                    "4eec05b2da04b3ec497b164696186bd0f346b31a9c81040984eb2fabeca35822"),
          "order-late-arrival-v0": ("order-late-arrival-v0.json",
                                    "06c980533fc7d89865b436f2d32debd8875b6ee5e4adf5b9322a929d6969ca1e")}
 # order-lost-ack-v0 has the schema hs-tsunagi-lost-ack-corpus-v0, and so on

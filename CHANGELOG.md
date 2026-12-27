@@ -5,6 +5,13 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
 
 ## Unreleased
 
+- The reusable workflow `tsunagi-conformance.yml` takes `report-only` (boolean, default `false`, which changes nothing).
+  When it is `true`, a cell that is not a pass does not fail the job: the summary and the outputs say what ran, and one
+  artifact keeps it cell by cell. A run that could not be made still fails. `tsunagi-conformance-outside.yml` at
+  `at: head` runs the outside repositories this way and ends with one table of those that are not a pass at their
+  default branch (`tools/tsunagi/selftest/head_report.py`, artifact `tsunagi-head-report`); `outside-passed` then looks at
+  this repository's seven jobs only. At `at: board` and on a pull request every job must still pass. `tsunagi-preview`
+  runs `head_report_test.py`.
 - New corpus `order-late-arrival-v0` (41 cases, refereed by the board with the order corpora): the store says that it has no
   order, and the request, which was still waiting in line, is accepted afterwards. A "no" is final only when the store has
   canceled the key, when the request named its own end, the store keeps to it and says "none" later than that, or when no

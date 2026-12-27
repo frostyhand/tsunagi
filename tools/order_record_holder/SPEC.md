@@ -6,8 +6,8 @@ back changed, and when nothing comes back at all?
 
 fed8eb-arch made the first pair for aaif/wg-agentic-commerce#17: the same bytes, the same signature and the same dispute, once
 with a holder who returns the record and once with a holder who stays silent. A reader that calls the second one invalid is
-wrong. Nothing was read, so nothing was found to be wrong. Cases RH-01 to RH-05 are his, with his bytes, his public key and his
-signature as he published them.
+wrong. Nothing was read, so nothing was found to be wrong. Cases RH-01 to RH-05 are fed8eb-arch's, with their bytes, their public
+key and their signature as published.
 
 A record that nobody returns does not show that the order failed, and it is no permission to order again.
 

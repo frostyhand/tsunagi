@@ -531,7 +531,7 @@
   }
  ],
  "corpus": "order-record-holder-v0",
- "from": "RH-01 to RH-05: fed8eb-arch in aaif/wg-agentic-commerce#17, with a public test key of his own that is no identity",
+ "from": "RH-01 to RH-05: fed8eb-arch in aaif/wg-agentic-commerce#17, with a public test key of their own that is no identity",
  "keys": "the other test keys are made from fixed seeds in tools/order_record_holder/build_corpus.py; they sign nothing else",
  "schema": "hs-tsunagi-record-holder-corpus-v0",
  "spec": "tools/order_record_holder/SPEC.md"
