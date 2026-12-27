@@ -21,8 +21,10 @@ implementations. Registering an implementation is a pull request that adds one r
 Most decisions are made in pull requests. A maintainer may merge a pull request once the checks pass and no open
 objection from a contributor remains unanswered. While the project has reviewers, a change to the board's code, a
 corpus, an adapter or a workflow waits for one reviewer's approval for up to seven days; when none comes, the maintainer
-may merge and says so in the pull request. Changes that only record a nightly board, or only change documents, do not
-wait. Changes that alter how an existing corpus is scored, or that change
+may merge and says so in the pull request. A reviewer may name the areas they review, and MAINTAINERS.md lists them; a
+change that touches no area named by a current reviewer does not wait, and the maintainer says so in the pull request.
+Changes that only record a nightly board, or only change documents, do not wait. Changes that alter how an existing
+corpus is scored, or that change
 an expected answer, also need the agreement of the authors of the implementations scored on it, asked for in the pull
 request or in a linked issue, because a change of that kind can turn their cell red.
 

@@ -66,6 +66,9 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
   `tsunagi-conformance-outside` calls it this way on every outside repository of the board.
 - The summary of a conformance run names the repository its corpora and referee come from. It still said
   ogasurfproject-jpg/horizon-shield, where the board was until 2026-12-19, beside a commit of this repository.
+- The project has its first reviewer from outside the organization that started it, listed in `MAINTAINERS.md` with
+  the areas they review. `GOVERNANCE.md`: a reviewer may name areas, and a change outside every named area does not
+  wait.
 
 ## v0.2.0
 
