@@ -39,8 +39,9 @@ it.
 
 order-withdrawn-v0 (since 2026-12-28, tools/order_withdrawn/SPEC.md) is about a customer who withdraws the approval while the
 answer is missing, for the agent and for the store. The same batch, the same comparison, and an answer of {"approval",
-"outcome", "next"}. A pass shows that the checker, on these cases, sends nothing after a withdrawal has taken effect, still
-asks where it can, reads a withdrawal by its declared bound, and gives a key the store knows its first answer.
+"outcome", "next"}. A pass shows that the checker, on these cases, sends nothing after a withdrawal has taken effect, tells
+the customer at once that an order is still open and once more how it ended, goes on asking where it can, reads a withdrawal
+by its declared bound, and gives a key the store knows its first answer.
 
 order-record-holder-v0 (since 2026-12-28, tools/order_record_holder/SPEC.md) is about a signed record of an order that somebody
 else keeps, who returns it, returns something else, or does not answer. The same batch, the same comparison, and an answer of
@@ -54,7 +55,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPORA = {"order-lost-ack-v0": 10, "order-second-approval-v0": 8, "order-same-key-v0": 56,
            "order-forgotten-key-v0": 26, "order-second-answer-v0": 105,
-           "order-withdrawn-v0": 39, "order-record-holder-v0": 22}
+           "order-withdrawn-v0": 47, "order-record-holder-v0": 22}
 FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
                                "613ea6c350eb62599369b12c92025fc09029a4e268be1c3872d7ee7243c19835"),
          "order-second-approval-v0": ("order-second-approval-v0.json",
@@ -66,7 +67,7 @@ FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
          "order-second-answer-v0": ("order-second-answer-v0.json",
                                     "24d75b7e5a21a7b307a1596514c373dec9585160c7e914d85a72b87e17305a79"),
          "order-withdrawn-v0": ("order-withdrawn-v0.json",
-                                "e425e94412612fb9816a67759936a2de1ef84300db484caeb7c4bde6113d6245"),
+                                "1b81b77236b2123062717637fd0f7b89052401bed2057fb608fc3443553927cc"),
          "order-record-holder-v0": ("order-record-holder-v0.json",
                                     "a53e4f716a158ef7f12c7c521f7718432bb5bbebee8b3e7fd5de353ebb426a2f")}
 # order-lost-ack-v0 has the schema hs-tsunagi-lost-ack-corpus-v0, and so on

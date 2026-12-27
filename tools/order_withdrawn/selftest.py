@@ -19,14 +19,23 @@ import reader  # noqa: E402
 CORPUS = os.path.join(HERE, "..", "tsunagi", "expected", "order-withdrawn-v0.json")
 FAILS = 0
 # a plausible mistake: what it does, and the line of reader.py it changes
+TELL = 'step = "tell_and_ask" if case["can_ask"] else "tell_customer"'
 WRONG = (
-    ("the same key is always safe to send", 'step = "ask" if case["can_ask"] else "tell_customer"', 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
-    ("sending is a way to ask, also after a withdrawal", 'step = "ask" if case["can_ask"] else "tell_customer"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
-    ("where nothing can be asked, the agent waits and tells nobody", 'step = "ask" if case["can_ask"] else "tell_customer"',
-     'step = "ask" if case["can_ask"] else "wait"'),
-    ("no order after a withdrawal means send it now", 'step = "send_same_key" if stands else "nothing"', 'step = "send_same_key"'),
+    ("the same key is always safe to send", TELL, 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
+    ("sending is a way to ask, also after a withdrawal", TELL, 'step = "tell_and_ask" if case["can_ask"] else "send_same_key"'),
+    ("where nothing can be asked, the agent waits and tells nobody", TELL, 'step = "tell_and_ask" if case["can_ask"] else "nothing"'),
+    ("the customer hears only once the asking has failed", TELL, 'step = "ask" if case["can_ask"] else "tell_customer"'),
+    ("once the customer is told, there is no need to ask", TELL, 'step = "tell_customer"'),
+    ("the customer is told the same thing at every turn", '    elif case["told"] == "open":\n        step = "ask" if case["can_ask"] else "nothing"',
+     '    elif case["told"] == "never":\n        step = "nothing"'),
+    ("a customer who has heard that it is open has heard enough", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "nothing"'),
+    ("sending again is all that is left once the customer is told", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
+    ("how it ended is not told to a customer who heard that it was open", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "nothing"'),
+    ("how it ended is told again and again", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "tell_result" if case["told"] != "nothing" else "nothing"'),
+    ("a customer who has heard that it is open has withdrawn", '    if state == "stands":\n        if outcome', '    if state == "stands" and case["told"] != "open":\n        if outcome'),
+    ("no order after a withdrawal means send it now", '    elif outcome != "unknown":', '    elif outcome == "not_accepted":\n        step = "send_same_key"\n    elif outcome != "unknown":'),
     ("a withdrawal undoes an accepted order", 'outcome = "accepted" if accepted else', 'outcome = "accepted" if accepted and approval_at(case, now) == "stands" else'),
-    ("after a withdrawal there is nothing left to ask", '    elif stands:\n        step = "ask_first"', '    elif not stands:\n        step = "nothing"\n    elif stands:\n        step = "ask_first"'),
+    ("after a withdrawal there is nothing left to do", '    elif outcome != "unknown":', '    elif True:'),
     ("a withdrawal counts from the moment it was made", ">= bound:", ">= 0:"),
     ("a withdrawal counts only after its bound has passed", ">= bound:", "> bound:"),
     ("without a declared bound a withdrawal never counts", "    if n is None:\n        return 0", "    if n is None:\n        return LONGEST"),
@@ -92,7 +101,7 @@ def javascript(batch):
 def damaged(cases, rnd):
     """A case with one to three members replaced, dropped or taken from another case, some of them signed again."""
     c = copy.deepcopy(rnd.choice(cases))
-    junk = (None, True, False, 0, 1, 300, 360.0, 0.5, -5, "", "x", "ok-7f3a91c2", "ok-c84e0d55", "ap-2026-12-27-001", "sent",
+    junk = (None, True, False, 0, 1, 300, 360.0, 0.5, -5, "", "x", "open", "settled", "nothing", "ok-7f3a91c2", "ok-c84e0d55", "ap-2026-12-27-001", "sent",
             "timeout", "accepted", "refused", "running", "2026-12-27T09:00:00Z", "2026-12-27T09:01:00Z",
             "2026-12-27T09:09:59Z", "2026-12-27T09:12:00Z", "2026-02-30T00:00:00Z", "2026-12-27T24:00:00Z",
             "2026-12-27T09:00:00Z\n", "2026-12-27", build_corpus.ITEMS, build_corpus.ITEMS2)
@@ -101,7 +110,7 @@ def damaged(cases, rnd):
         items = c["withdrawals"] + c.get("answers", [])
         spots += [(x["payload"], k) for x in items for k in list(x["payload"])] * 3
         if c["role"] == "agent":
-            spots += [(c, "now"), (c, "can_ask")] + [(a, k) for a in c["attempts"] for k in ("sent_at", "transport")]
+            spots += [(c, "now"), (c, "can_ask"), (c, "told"), (c, "told")] + [(a, k) for a in c["attempts"] for k in ("sent_at", "transport")]
         else:
             spots += [(c["request"], k) for k in c["request"]] + [(r, k) for r in c["record"] for k in r]
         where, k = rnd.choice(spots)
@@ -124,11 +133,14 @@ def main():
     with open(CORPUS, encoding="utf-8") as f:
         C = json.load(f)
     want = {c["name"]: c["want"] for c in C["cases"]}
-    t("the corpus holds 39 cases", len(C["cases"]) == len(want) == 39)
+    t("the corpus holds 47 cases", len(C["cases"]) == len(want) == 47)
     t("python reader: every case", all(answer(reader.read, c["case"]) == c["want"] for c in C["cases"]))
     t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
     t("nothing goes out after a withdrawal: no case expects it", not any(
         w["approval"] != "stands" and w["next"] in ("ask_first", "send_same_key", "take") for w in want.values()))
+    t("an open question never stays with the agent: after a withdrawal the customer has heard of it, or hears now", all(
+        c["case"]["told"] == "open" or c["want"]["next"] in ("tell_and_ask", "tell_customer")
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] == "unknown"))
     for what, old, new in WRONG:
         read = wrong(old, new)
         caught = [c["name"][:5] for c in C["cases"] if answer(read, c["case"]) != c["want"]]

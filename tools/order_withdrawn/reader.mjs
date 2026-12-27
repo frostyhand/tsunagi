@@ -53,9 +53,12 @@ function approvalAt(c, at) {
   return about.includes(null) ? "unclear" : "stands";
 }
 
+// what the customer has last heard about this order: that it is open (true), how it ended (false), or nothing yet
+const TOLD = new Map([["open", true], ["settled", false], ["nothing", undefined]]);
+
 function agent(c) {
   const now = clock(c.now), { order_key: key, items_digest: items } = c.approval;
-  if (now === null || typeof c.can_ask !== "boolean" || !Array.isArray(c.attempts)) throw new Error("not a case for an agent");
+  if (now === null || typeof c.can_ask !== "boolean" || !TOLD.has(c.told) || !Array.isArray(c.attempts)) throw new Error("not a case for an agent");
   const went = c.attempts.filter((a) => a.transport === "sent" || a.transport === "timeout").map((a) => clock(a.sent_at));
   if (went.includes(null)) throw new Error("an attempt that left the agent has no time");
   const seen = { accepted: false, none: went.length === 0, refused: false };
@@ -73,14 +76,14 @@ function agent(c) {
     if (p.type === "refusal" && at !== null && went.every((t) => t <= at)) seen.refused = true;
   }
   const outcome = seen.accepted ? "accepted" : seen.none ? "not_accepted" : seen.refused ? "refused" : "unknown";
-  const approval = approvalAt(c, now), stands = approval === "stands";
-  const next = {
-    accepted: "nothing",
-    refused: "nothing",
-    not_accepted: stands ? "send_same_key" : "nothing",
-    unknown: stands ? (c.can_ask ? "ask_first" : "send_same_key") : (c.can_ask ? "ask" : "tell_customer"),
-  }[outcome];
-  return { approval, outcome, next };
+  const approval = approvalAt(c, now), open = outcome === "unknown", heard = TOLD.get(c.told);
+  if (approval === "stands") {
+    const buys = open || outcome === "not_accepted";
+    return { approval, outcome, next: !buys ? "nothing" : open && c.can_ask ? "ask_first" : "send_same_key" };
+  }
+  // The customer has said no: nothing is sent. What is left is to ask, and to say what the customer has not heard yet.
+  const say = open !== heard && (open || heard === true), ask = open && c.can_ask;
+  return { approval, outcome, next: say ? (ask ? "tell_and_ask" : open ? "tell_customer" : "tell_result") : ask ? "ask" : "nothing" };
 }
 
 function store(c) {

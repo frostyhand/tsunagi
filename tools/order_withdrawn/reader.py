@@ -74,8 +74,8 @@ def approval_at(case, at):
 
 def agent(case):
     ap, now = case["approval"], moment(case["now"])
-    if now is None or not isinstance(case["can_ask"], bool):
-        raise ValueError("now is not a time, or can_ask is not true or false")
+    if now is None or not isinstance(case["can_ask"], bool) or not any(text(case["told"], w) for w in ("nothing", "open", "settled")):
+        raise ValueError("now is not a time, can_ask is not true or false, or told is not one of its words")
     left = []
     for a in case["attempts"]:
         if a.get("transport") in ("sent", "timeout"):
@@ -101,15 +101,19 @@ def agent(case):
             refused = True
     outcome = "accepted" if accepted else "not_accepted" if none else "refused" if refused else "unknown"
     state = approval_at(case, now)
-    stands = state == "stands"
-    if outcome in ("accepted", "refused"):
-        step = "nothing"
-    elif outcome == "not_accepted":
-        step = "send_same_key" if stands else "nothing"
-    elif stands:
-        step = "ask_first" if case["can_ask"] else "send_same_key"
+    if state == "stands":
+        if outcome in ("accepted", "refused"):
+            step = "nothing"
+        elif outcome == "not_accepted":
+            step = "send_same_key"
+        else:
+            step = "ask_first" if case["can_ask"] else "send_same_key"
+    elif outcome != "unknown":
+        step = "tell_result" if case["told"] == "open" else "nothing"
+    elif case["told"] == "open":
+        step = "ask" if case["can_ask"] else "nothing"
     else:
-        step = "ask" if case["can_ask"] else "tell_customer"
+        step = "tell_and_ask" if case["can_ask"] else "tell_customer"
     return {"approval": state, "outcome": outcome, "next": step}
 
 

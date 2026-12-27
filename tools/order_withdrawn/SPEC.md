@@ -5,9 +5,12 @@ the approval. What may the agent still do? And what may the store answer when th
 
 lumirosh raised it in aaif/wg-agentic-commerce#17. The key of a request protects against buying twice. It does not protect
 against buying after the customer has said no: if the first request never arrived, the repeat is the first purchase. So the
-agent may ask, because a read buys nothing, but it must not send. Where it cannot ask, or the asking does not settle it, the
-open question goes back to the customer: a withdrawal stops the next purchase, and does not say that the last one is still
-unanswered. lumirosh added that as well.
+agent may ask, because a read buys nothing, but it must not send.
+
+The open question goes back to the customer: a withdrawal stops the next purchase, and does not say that the last one is still
+unanswered. lumirosh added that as well, and then the moment for it: the customer hears it when the withdrawal takes effect,
+while the agent goes on asking, and not only once the asking has failed. In the first version of this corpus the agent asked
+first and said nothing until then. Whoever was told that a question is open also has to hear how it ended.
 
 The store has the other half. When it looks at the approval before it looks at the key, it answers "withdrawn" for an order
 that it has already accepted, and the agent reads that as "not bought". So the store looks up the key first.
@@ -50,6 +53,8 @@ Both roles:
 The agent:
 
 - `now`: the time at which it decides.
+- `told`: what it has last told the customer about this order: `nothing`, `open` (that it has no answer) or `settled` (how it
+  ended).
 - `can_ask`: whether this store offers a read that tells what became of a request.
 - `attempts`: a list of `{sent_at, transport}`, every request it made under `order_key`. `transport` is `sent`, `timeout`
   (it went out and no answer came back) or `not_sent` (the agent's own transport reports that it never left).
@@ -88,14 +93,19 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    - otherwise `unknown`.
 4. `outcome` for the store: `accepted` or `refused` when the record holds the request's key with that result, `unknown` when
    it holds it as `running`, `not_accepted` when it does not hold the key.
-5. `next` for the agent:
-   - `nothing` when the outcome is `accepted` or `refused`. A withdrawal does not undo an order that was accepted;
-   - `not_accepted`: `send_same_key` when the approval stands, otherwise `nothing`;
-   - `unknown` and the approval stands: `ask_first` when it can ask (it asks, and only if that does not settle it, it sends
-     the identical request under the same key), otherwise `send_same_key`;
-   - `unknown` and the approval does not stand: `ask` when it can ask (it asks, and if that does not settle it, it tells the
-     customer), otherwise `tell_customer` (it tells the customer that this order has no answer, with its key, its items and the
-     time of the last attempt, so that the customer can ask the store). It sends nothing to the store in either case.
+5. `next` for the agent while the approval stands. `told` changes nothing here:
+   - `nothing` when the outcome is `accepted` or `refused`;
+   - `send_same_key` when it is `not_accepted`;
+   - `unknown`: `ask_first` when it can ask (it asks, and only if that does not settle it, it sends the identical request under
+     the same key), otherwise `send_same_key`.
+
+   `next` for the agent when the approval does not stand. It sends no request in any of these cases:
+   - `unknown`, and `told` is not `open`: the customer hears now that this order has no answer, with its key, its items and the
+     time of the last attempt, so that the customer can ask the store. `tell_and_ask` when the agent can ask as well, otherwise
+     `tell_customer`;
+   - `unknown`, and `told` is `open`: `ask` when it can ask, otherwise `nothing`. It does not say the same thing again;
+   - any other outcome: `tell_result` when `told` is `open` (the customer was told that it is open, and hears now how it ended),
+     otherwise `nothing`. A withdrawal does not undo an order that was accepted.
 6. `next` for the store. It looks for the key first, and only then at the approval:
    - the record holds the key with other items: `refuse`;
    - the record holds the key with the same items: `first_answer`, or `still_running` when the result is `running`. The
@@ -107,13 +117,13 @@ The answer for a case is `{approval, outcome, next}`.
 
 `first_answer` assumes that the caller may read that answer. A key alone is no right to see what the store holds under it, and
 a store that no longer lets the caller read it says that, not that there is no order. fed8eb-arch pointed this out and had the
-store's half of these rules in a check of his own before this file was finished.
+store's half of these rules in a check of their own before this file was finished.
 
 `unclear` is treated like `withdrawn` wherever something could be bought. The customer has said no; only the time is missing.
 
 ## What a pass shows
 
-That the checker, on these cases, sends nothing after a withdrawal has taken effect, still asks where asking is possible, gives
-the open question back to the customer where it is not, reads a withdrawal by its declared bound, and answers a known key with its first answer whatever has happened to the
-approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, nor anything
+That the checker, on these cases, sends nothing after a withdrawal has taken effect, gives the open question back to the
+customer at once, goes on asking where asking is possible, says how it ended, reads a withdrawal by its declared bound, and
+answers a known key with its first answer whatever has happened to the approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, nor anything
 about cases this corpus does not contain.
