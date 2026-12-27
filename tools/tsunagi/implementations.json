@@ -2139,6 +2139,100 @@
       ]
     },
     {
+      "id": "hs-order-withdrawn-python",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "Python",
+      "note": "This project's Python reader of order-withdrawn-v0 (tools/order_withdrawn/reader.py): the customer withdraws the approval while the answer to an order is missing. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-withdrawn-v0",
+          "cwd": "@hs/tools/order_withdrawn",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 36
+        }
+      ]
+    },
+    {
+      "id": "hs-order-withdrawn-js",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "JavaScript",
+      "note": "This project's JavaScript reader of order-withdrawn-v0 (tools/order_withdrawn/reader.mjs): the customer withdraws the approval while the answer to an order is missing. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-withdrawn-v0",
+          "cwd": "@hs/tools/order_withdrawn",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 36
+        }
+      ]
+    },
+    {
+      "id": "hs-order-record-holder-python",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "Python",
+      "note": "This project's Python reader of order-record-holder-v0 (tools/order_record_holder/reader.py): the one who keeps the signed record of an order returns it, returns something else or does not answer. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-record-holder-v0",
+          "cwd": "@hs/tools/order_record_holder",
+          "cmd": [
+            "python3",
+            "-I",
+            "reader.py",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 22
+        }
+      ]
+    },
+    {
+      "id": "hs-order-record-holder-js",
+      "ours": true,
+      "author": "ogasurfproject-jpg",
+      "repo": null,
+      "language": "JavaScript",
+      "note": "This project's JavaScript reader of order-record-holder-v0 (tools/order_record_holder/reader.mjs): the one who keeps the signed record of an order returns it, returns something else or does not answer. Both readers of this corpus are this project's, so they are not counted as independent of each other or of the corpus; a reader by anyone else is welcome as a row.",
+      "runs": [
+        {
+          "corpus": "order-record-holder-v0",
+          "cwd": "@hs/tools/order_record_holder",
+          "cmd": [
+            "node",
+            "reader.mjs",
+            "--batch",
+            "@in",
+            "@out"
+          ],
+          "parse": "batch_lostack_referee",
+          "total": 22
+        }
+      ]
+    },
+    {
       "id": "babyblueviper1-invinoveritas-receipt-check",
       "ours": false,
       "author": "babyblueviper1",
