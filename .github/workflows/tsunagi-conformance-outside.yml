@@ -8,13 +8,17 @@
 # setup there (tools/tsunagi/selftest/fetch_at.py, which fetches a commit the way run_board.py does). The corpus, the
 # command and the scoring are the ones that repository's CI would use, with the directory named in the command.
 #
-# Then the file an author copies when his repository already has a row (tools/tsunagi/README.md): row calls the reusable
+# Then the file an author copies when their repository already has a row (tools/tsunagi/README.md): row calls the reusable
 # workflow without a corpus or a command on every outside repository of the board, at the commit the last nightly board
 # ran, so that no author is the first to try it (tools/tsunagi/selftest/outside_rows.py). By hand it can take each
 # repository's default branch instead (at: head), which shows what its author would see today.
 #
-# All must pass. ci_run_test.py covers this repository's own readers; this workflow runs when the reusable workflow,
-# ci_run.py, these adapters or this file change, and by hand.
+# At: head is a report, not a check. A repository whose default branch moved can stop passing there while the board, which
+# runs the commits it pins or keeps, is untouched; so the row jobs run with report-only: true and fail only when a run
+# could not be made, the last job puts the repositories that are not a pass into one table in the summary and into the
+# artifact tsunagi-head-report (tools/tsunagi/selftest/head_report.py), and outside-passed looks at this repository's own
+# seven jobs. At: board and on a pull request all must pass. ci_run_test.py covers this repository's own readers; this
+# workflow runs when the reusable workflow, ci_run.py, these adapters or this file change, and by hand.
 name: tsunagi-conformance-outside
 
 on:
@@ -153,6 +157,37 @@ jobs:
       row: ${{ matrix.row }}
       repository: ${{ matrix.repository }}
       ref: ${{ matrix.ref }}
+      report-only: ${{ inputs.at == 'head' }}
+
+  # At: head only: one table of the repositories that are not a pass at their default branch, from every row job's record.
+  head-report:
+    needs: [rows, row]
+    if: always() && inputs.at == 'head' && needs.rows.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/tsunagi/selftest/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: tsunagi-record-*
+          path: ${{ runner.temp }}/records
+      - name: The repositories that are not a pass at their default branch
+        env:
+          ROWS: ${{ needs.rows.outputs.rows }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/records" "$RUNNER_TEMP/report"
+          python3 -I tools/tsunagi/selftest/head_report.py table --dir "$RUNNER_TEMP/records" --rows "$ROWS" \
+            --out "$RUNNER_TEMP/report/head-report.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tsunagi-head-report
+          path: ${{ runner.temp }}/report/head-report.json
+          if-no-files-found: error
+          retention-days: 30
 
   outside-passed:
     needs: [a2a-python, a2a-python-s3, a2a-go, a2a-dotnet, vate-saved, trace-tests, trace-verify, row]
@@ -161,14 +196,16 @@ jobs:
       - name: The outputs say what the jobs did
         env:
           NEEDS: ${{ toJSON(needs) }}
+          AT: ${{ inputs.at || 'board' }}
         run: |
           python3 -I - <<'EOF'
           import json, os, sys
           want = {"a2a-python": 5, "a2a-python-s3": 13, "a2a-go": 5, "a2a-dotnet": 5, "vate-saved": 3,
                   "trace-tests": 27, "trace-verify": 27}
           needs = json.loads(os.environ["NEEDS"])
-          # every job of the matrix row passed, or this job would not run; one of them says here what a whole repository gave
-          bad = [] if (needs.get("row") or {}).get("result") == "success" else ["row"]
+          # every job of the matrix row passed, or this job would not run; one of them says here what a whole repository gave.
+          # At: head the row jobs are a report (head-report says which repositories are not a pass), so only the seven count.
+          bad = [] if os.environ["AT"] == "head" or (needs.get("row") or {}).get("result") == "success" else ["row"]
           for job, n in want.items():
               o = (needs.get(job) or {}).get("outputs") or {}
               print("%s: passed=%s %s/%s board %s" % (job, o.get("passed"), o.get("reproduced"), o.get("of"), o.get("board-sha256")))

@@ -493,6 +493,10 @@ Inputs: `corpus`, `command` (with `{in}` and `{out}` where the files go, and `{b
 `reproduced`, `of`, `board-sha256`. The job checks out your repository at the commit under test and, from this one,
 only the board's tools and corpora (about 2 MB) at the commit of the workflow you pinned. Its token is read only and it
 reads no secret. The result is in the job summary; the job fails unless every case reproduces and your command exits 0.
+With `report-only: true` it fails only when the run could not be made (ci_run.py exit 2, or an error it did not catch):
+a cell that is not a pass is then written to the summary and the outputs (`passed` is `false`) and kept as an artifact,
+which is how `tsunagi-conformance-outside.yml` runs every outside repository at its default branch (`at: head`) and puts
+the ones that are not a pass into one table. The default is `false`, and with it nothing changes.
 
 **Any CI, any runtime.** Check out this repository at a pinned commit and run:
 

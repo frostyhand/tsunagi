@@ -36,8 +36,8 @@
 # the commit pinned in tools/tsunagi/hs_pin.json (tools/tsunagi/fetch_hs.py). It runs tools/tsunagi/ci_run.py, which runs
 # run_board.py on your checkout. Your command gets the cases in {in} without their answers and writes its answers to
 # {out}. The result is in the job summary and in the outputs; the job fails unless every case reproduces and your command
-# exits 0 (for whole rows: unless every cell passes, as the board says it). Nothing is sent anywhere, no secret is read,
-# and the token is read only.
+# exits 0 (for whole rows: unless every cell passes, as the board says it); with report-only: true it fails only when the
+# run could not be made. Nothing is sent anywhere, no secret is read, and the token is read only.
 #
 # What a pass establishes and does not: tools/tsunagi/README.md. The rows of the board and the corpora a single run can
 # be scored on: python3 tools/tsunagi/ci_run.py rows, and python3 tools/tsunagi/ci_run.py list.
@@ -113,6 +113,10 @@ on:
         description: "the crosswalk: the NENRIN records your checkout compared, relative to your repository's root"
         type: string
         default: ""
+      report-only:
+        description: "true: a cell or case that is not a pass does not fail the job; the summary and the outputs still say what ran (passed is false). A run that could not be made still fails"
+        type: boolean
+        default: false
     outputs:
       passed:
         description: "true when every case reproduced and the command exited 0"
@@ -216,7 +220,42 @@ jobs:
           UPSTREAM: ${{ inputs.upstream }}
           MODE: ${{ inputs.mode }}
           RECORDS: ${{ inputs.records }}
+          REPORT_ONLY: ${{ inputs.report-only }}
         run: |
+          # ci_run.py exits 0 when every case reproduced, 1 when one did not and 2 when the run could not be made; Python
+          # itself exits 1 on an error it did not catch, which then writes no outputs. Report only lets through exit 1 with
+          # passed=false written, and nothing else.
+          set +e
           python3 board/tools/tsunagi/ci_run.py --row "$ROW" --corpus "$CORPUS" --command "$COMMAND" --setup "$SETUP" \
             --impl-dir impl --cwd "$WORKDIR" --repo "$REPO_URL" --author "$AUTHOR" --out "$RUNNER_TEMP/tsunagi" \
             --readings "$READINGS" --upstream "$UPSTREAM" --mode "$MODE" --records "$RECORDS"
+          rc=$?
+          set -e
+          if [ "$rc" = 1 ] && [ "$REPORT_ONLY" = "true" ] && grep -qx "passed=false" "$GITHUB_OUTPUT"; then
+            echo "Report only: not every cell passed, and this job does not fail on that." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$rc"
+      # Report only, for a caller that gathers several runs (tsunagi-conformance-outside.yml at: head): what ran, cell by
+      # cell, from the board.json above, as one artifact named after the repository and the row.
+      - name: Report only, what ran, cell by cell
+        if: inputs.report-only
+        id: record
+        env:
+          REPOSITORY: ${{ inputs.repository || github.repository }}
+          REF: ${{ inputs.ref }}
+          ROW: ${{ inputs.row }}
+          PASSED: ${{ steps.run.outputs.passed }}
+        run: |
+          name="tsunagi-record-$(printf '%s' "$REPOSITORY $ROW" | tr -c 'A-Za-z0-9._-' '_')"
+          mkdir -p "$RUNNER_TEMP/tsunagi-record"
+          python3 -I board/tools/tsunagi/selftest/head_report.py record --board "$RUNNER_TEMP/tsunagi/board.json" \
+            --repository "$REPOSITORY" --ref "$REF" --row "$ROW" --passed "$PASSED" --out "$RUNNER_TEMP/tsunagi-record/$name.json"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - if: inputs.report-only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.record.outputs.name }}
+          path: ${{ runner.temp }}/tsunagi-record/
+          if-no-files-found: error
+          retention-days: 7

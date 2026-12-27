@@ -1,7 +1,7 @@
 """Builds tools/tsunagi/expected/order-record-holder-v0.json, the corpus described in SPEC.md beside this file.
 
-RH-01 to RH-05 are fed8eb-arch's, from aaif/wg-agentic-commerce#17: his bytes, his public key and his signature, copied as
-published. This file cannot sign with his key and does not need to. The other cases use a test key made from a fixed seed,
+RH-01 to RH-05 are fed8eb-arch's, from aaif/wg-agentic-commerce#17: their bytes, their public key and their signature, copied as
+published. This file cannot sign with their key and does not need to. The other cases use a test key made from a fixed seed,
 so the file comes out byte for byte the same on every run. The expected answers are written here by hand from SPEC.md.
 
     python3 tools/order_record_holder/build_corpus.py          writes the corpus
@@ -20,9 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "order-record-holder-v0"
 OUT = os.path.join(HERE, "..", "tsunagi", "expected", NAME + ".json")
 
-HIS_BYTES = b'{"case":"fictional-case-001","terms":"dummy-revision-1","outcome":"synthetic-only"}'
-HIS_PUBLIC = "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
-HIS_SIGNATURE = ("049556184522846ed4c485c90b41ba3a74291284d86881c0957f6f6b8647e195"
+THEIR_BYTES = b'{"case":"fictional-case-001","terms":"dummy-revision-1","outcome":"synthetic-only"}'
+THEIR_PUBLIC = "2152f8d19b791d24453242e15f2eab6cb7cffa7b6a5ed30097960e069881db12"
+THEIR_SIGNATURE = ("049556184522846ed4c485c90b41ba3a74291284d86881c0957f6f6b8647e195"
                  "67abaaf487e365b0a62771bcdc94c3c38bcfbf5ac7a920e56ec90af040870a0c")
 
 OURS, STRANGER = (Ed25519PrivateKey.from_private_bytes(hashlib.sha256((NAME + " test " + w).encode()).digest())
@@ -42,8 +42,8 @@ def returned(raw, sig=None, key=OURS):
 NOT_FOUND, SILENT = {"reply": "not_found"}, {"reply": "no_answer"}
 
 
-def his(*replies):
-    return {"signer": {"ed25519_public_hex": HIS_PUBLIC}, "named_sha256": sha(HIS_BYTES), "replies": list(replies)}
+def theirs(*replies):
+    return {"signer": {"ed25519_public_hex": THEIR_PUBLIC}, "named_sha256": sha(THEIR_BYTES), "replies": list(replies)}
 
 
 def ours(*replies, named=sha(RECORD)):
@@ -63,13 +63,13 @@ def flipped(raw):
 def cases():
     good, sig = returned(RECORD), OURS.sign(RECORD).hex()
     return [
-        ("RH-01-returned", "The holder returns the record.", his(returned(HIS_BYTES, HIS_SIGNATURE)), want("returned", "valid")),
-        ("RH-02-silent", "The same record and the same dispute. The holder does not answer.", his(SILENT), want("no_answer", "none")),
-        ("RH-03-not-found", "The same dispute. The holder says that it has no such record.", his(NOT_FOUND), want("not_found", "none")),
+        ("RH-01-returned", "The holder returns the record.", theirs(returned(THEIR_BYTES, THEIR_SIGNATURE)), want("returned", "valid")),
+        ("RH-02-silent", "The same record and the same dispute. The holder does not answer.", theirs(SILENT), want("no_answer", "none")),
+        ("RH-03-not-found", "The same dispute. The holder says that it has no such record.", theirs(NOT_FOUND), want("not_found", "none")),
         ("RH-04-changed-bytes", "The record comes back with one bit changed.",
-         his(returned(flipped(HIS_BYTES), HIS_SIGNATURE)), want("returned", "invalid")),
+         theirs(returned(flipped(THEIR_BYTES), THEIR_SIGNATURE)), want("returned", "invalid")),
         ("RH-05-changed-signature", "The record comes back with one bit of its signature changed.",
-         his(returned(HIS_BYTES, flipped(bytes.fromhex(HIS_SIGNATURE)).hex())), want("returned", "invalid")),
+         theirs(returned(THEIR_BYTES, flipped(bytes.fromhex(THEIR_SIGNATURE)).hex())), want("returned", "invalid")),
         ("RH-06-silent-then-returned", "No answer at first. Asked again, the holder returns the record.",
          ours(SILENT, good), want("returned", "valid")),
         ("RH-07-returned-then-silent", "The holder returned the record, and does not answer when it is asked again.",
@@ -105,7 +105,7 @@ def cases():
 
 def build():
     out = {"schema": "hs-tsunagi-record-holder-corpus-v0", "corpus": NAME, "spec": "tools/order_record_holder/SPEC.md",
-           "from": "RH-01 to RH-05: fed8eb-arch in aaif/wg-agentic-commerce#17, with a public test key of his own that is no identity",
+           "from": "RH-01 to RH-05: fed8eb-arch in aaif/wg-agentic-commerce#17, with a public test key of their own that is no identity",
            "keys": "the other test keys are made from fixed seeds in tools/order_record_holder/build_corpus.py; they sign nothing else",
            "cases": [{"name": n, "about": a, "case": c, "want": w} for n, a, c, w in cases()]}
     return (json.dumps(out, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")

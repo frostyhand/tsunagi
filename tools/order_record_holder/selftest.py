@@ -83,8 +83,8 @@ def damaged(cases, rnd):
     c["replies"] = rnd.sample(c["replies"] + other["replies"], rnd.randint(0, len(c["replies"] + other["replies"])))
     b64 = build_corpus.returned(build_corpus.RECORD)["bytes_base64"]
     junk = (None, True, 0, "", "x", [], {}, "returned", "not_found", "no_answer", b64, b64 + "\n", b64[:-1], b64.replace("/", "_"), "QQ==", "QR==",
-            "QQ", build_corpus.HIS_PUBLIC, build_corpus.HIS_PUBLIC.upper(), build_corpus.HIS_PUBLIC + "\n", build_corpus.HIS_SIGNATURE,
-            build_corpus.HIS_SIGNATURE.upper(), "0" * 64, "f" * 64, "0" * 128, build_corpus.sha(build_corpus.RECORD), other["named_sha256"])
+            "QQ", build_corpus.THEIR_PUBLIC, build_corpus.THEIR_PUBLIC.upper(), build_corpus.THEIR_PUBLIC + "\n", build_corpus.THEIR_SIGNATURE,
+            build_corpus.THEIR_SIGNATURE.upper(), "0" * 64, "f" * 64, "0" * 128, build_corpus.sha(build_corpus.RECORD), other["named_sha256"])
     for _ in range(rnd.randint(0, 2)):
         spots = [(c, "named_sha256")] * 2 + [(c["signer"], "ed25519_public_hex")] + [(r, k) for r in c["replies"] for k in list(r)] * 2
         where, k = rnd.choice(spots)

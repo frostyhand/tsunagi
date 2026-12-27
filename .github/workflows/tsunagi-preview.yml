@@ -136,6 +136,8 @@ jobs:
           TSUNAGI_DRAND_REQUIRED=1 python3 -I tools/tsunagi/octa_beacon_test.py
       - name: How tsunagi-conformance-outside fetches an outside repository at one commit, offline
         run: python3 -I tools/tsunagi/selftest/fetch_at_test.py
+      - name: Report only and the table of tsunagi-conformance-outside at head (head_report_test.py), offline
+        run: python3 -I tools/tsunagi/selftest/head_report_test.py
       - name: How the Go adapter is built inside the SDK's checkout, offline
         run: python3 -I tools/tsunagi/adapters/a2a_go_card/build_test.py
       - name: How a commit of an official SDK is measured on the signed cards and compared with main (candidate.py), offline
