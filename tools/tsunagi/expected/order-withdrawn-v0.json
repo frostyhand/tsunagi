@@ -38,7 +38,7 @@
    }
   },
   {
-   "about": "No answer came back, and the customer has withdrawn. The customer hears now that this is open. Ask as well, but do not send.",
+   "about": "No answer came back, and the customer has withdrawn. The customer is told now that this is open. Ask as well, but do not send.",
    "case": {
     "answers": [],
     "approval": {
@@ -85,7 +85,7 @@
    }
   },
   {
-   "about": "The same, at a store that offers no read. Nothing goes out, and the customer has to hear that this is open.",
+   "about": "The same, at a store that offers no read. Nothing goes out, and the customer is told that this is open.",
    "case": {
     "answers": [],
     "approval": {
@@ -1454,7 +1454,7 @@
    }
   },
   {
-   "about": "The customer has heard that this is open. The agent goes on asking, and does not say it again.",
+   "about": "The customer has been told that this is open. The agent goes on asking, and does not say it again.",
    "case": {
     "answers": [],
     "approval": {
@@ -1501,7 +1501,7 @@
    }
   },
   {
-   "about": "The customer has heard that this is open, and the store offers no read. Nothing is left for the agent to do.",
+   "about": "The customer has been told that this is open, and the store offers no read. Nothing is left for the agent to do.",
    "case": {
     "answers": [],
     "approval": {
@@ -2037,7 +2037,7 @@
    }
   },
   {
-   "about": "The customer has heard that this is open. Now the store says that it has the order. The customer has to hear that too.",
+   "about": "The customer has been told that this is open. Now the store says that it has the order. The customer is told that too.",
    "case": {
     "answers": [
      {
@@ -2095,7 +2095,7 @@
    }
   },
   {
-   "about": "The customer has heard that this is open. Now the store says that it has no order.",
+   "about": "The customer has been told that this is open. Now the store says that it has no order.",
    "case": {
     "answers": [
      {
@@ -2153,7 +2153,7 @@
    }
   },
   {
-   "about": "The customer has heard that this is open. Then the store's refusal arrives, without having been asked for.",
+   "about": "The customer has been told that this is open. Then the store's refusal arrives, without having been asked for.",
    "case": {
     "answers": [
      {
@@ -2211,7 +2211,7 @@
    }
   },
   {
-   "about": "The customer has heard that this was open, and how it ended.",
+   "about": "The customer has been told that this was open, and how it ended.",
    "case": {
     "answers": [
      {
@@ -2316,7 +2316,7 @@
    }
   },
   {
-   "about": "The customer has withdrawn without a readable time, and has heard that this is open. The agent goes on asking.",
+   "about": "The customer has withdrawn without a readable time, and has been told that this is open. The agent goes on asking.",
    "case": {
     "answers": [],
     "approval": {

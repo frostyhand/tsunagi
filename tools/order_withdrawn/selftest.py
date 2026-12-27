@@ -24,15 +24,15 @@ WRONG = (
     ("the same key is always safe to send", TELL, 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
     ("sending is a way to ask, also after a withdrawal", TELL, 'step = "tell_and_ask" if case["can_ask"] else "send_same_key"'),
     ("where nothing can be asked, the agent waits and tells nobody", TELL, 'step = "tell_and_ask" if case["can_ask"] else "nothing"'),
-    ("the customer hears only once the asking has failed", TELL, 'step = "ask" if case["can_ask"] else "tell_customer"'),
+    ("the customer is told only once the asking has failed", TELL, 'step = "ask" if case["can_ask"] else "tell_customer"'),
     ("once the customer is told, there is no need to ask", TELL, 'step = "tell_customer"'),
     ("the customer is told the same thing at every turn", '    elif case["told"] == "open":\n        step = "ask" if case["can_ask"] else "nothing"',
      '    elif case["told"] == "never":\n        step = "nothing"'),
-    ("a customer who has heard that it is open has heard enough", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "nothing"'),
+    ("once the customer knows that it is open, the agent may stop asking", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "nothing"'),
     ("sending again is all that is left once the customer is told", 'step = "ask" if case["can_ask"] else "nothing"', 'step = "ask" if case["can_ask"] else "send_same_key"'),
-    ("how it ended is not told to a customer who heard that it was open", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "nothing"'),
+    ("how it ended is not told to a customer who was told that it is open", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "nothing"'),
     ("how it ended is told again and again", 'step = "tell_result" if case["told"] == "open" else "nothing"', 'step = "tell_result" if case["told"] != "nothing" else "nothing"'),
-    ("a customer who has heard that it is open has withdrawn", '    if state == "stands":\n        if outcome', '    if state == "stands" and case["told"] != "open":\n        if outcome'),
+    ("a customer who was told that it is open has withdrawn", '    if state == "stands":\n        if outcome', '    if state == "stands" and case["told"] != "open":\n        if outcome'),
     ("no order after a withdrawal means send it now", '    elif outcome != "unknown":', '    elif outcome == "not_accepted":\n        step = "send_same_key"\n    elif outcome != "unknown":'),
     ("a withdrawal undoes an accepted order", 'outcome = "accepted" if accepted else', 'outcome = "accepted" if accepted and approval_at(case, now) == "stands" else'),
     ("after a withdrawal there is nothing left to do", '    elif outcome != "unknown":', '    elif True:'),
@@ -138,7 +138,7 @@ def main():
     t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
     t("nothing goes out after a withdrawal: no case expects it", not any(
         w["approval"] != "stands" and w["next"] in ("ask_first", "send_same_key", "take") for w in want.values()))
-    t("an open question never stays with the agent: after a withdrawal the customer has heard of it, or hears now", all(
+    t("an open question never stays with the agent: after a withdrawal the customer has been told, or is told now", all(
         c["case"]["told"] == "open" or c["want"]["next"] in ("tell_and_ask", "tell_customer")
         for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] == "unknown"))
     for what, old, new in WRONG:

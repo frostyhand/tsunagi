@@ -53,7 +53,7 @@ function approvalAt(c, at) {
   return about.includes(null) ? "unclear" : "stands";
 }
 
-// what the customer has last heard about this order: that it is open (true), how it ended (false), or nothing yet
+// what the customer has last been told about this order: that it is open (true), how it ended (false), or nothing yet
 const TOLD = new Map([["open", true], ["settled", false], ["nothing", undefined]]);
 
 function agent(c) {
@@ -76,13 +76,13 @@ function agent(c) {
     if (p.type === "refusal" && at !== null && went.every((t) => t <= at)) seen.refused = true;
   }
   const outcome = seen.accepted ? "accepted" : seen.none ? "not_accepted" : seen.refused ? "refused" : "unknown";
-  const approval = approvalAt(c, now), open = outcome === "unknown", heard = TOLD.get(c.told);
+  const approval = approvalAt(c, now), open = outcome === "unknown", said = TOLD.get(c.told);
   if (approval === "stands") {
     const buys = open || outcome === "not_accepted";
     return { approval, outcome, next: !buys ? "nothing" : open && c.can_ask ? "ask_first" : "send_same_key" };
   }
-  // The customer has said no: nothing is sent. What is left is to ask, and to say what the customer has not heard yet.
-  const say = open !== heard && (open || heard === true), ask = open && c.can_ask;
+  // The customer has said no: nothing is sent. What is left is to ask, and to say what the customer has not been told yet.
+  const say = open !== said && (open || said === true), ask = open && c.can_ask;
   return { approval, outcome, next: say ? (ask ? "tell_and_ask" : open ? "tell_customer" : "tell_result") : ask ? "ask" : "nothing" };
 }
 
