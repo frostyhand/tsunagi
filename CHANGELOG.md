@@ -5,6 +5,42 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
 
 ## Unreleased
 
+- New corpus `order-late-arrival-v0` (41 cases, refereed by the board with the order corpora): the store says that it has no
+  order, and the request, which was still waiting in line, is accepted afterwards. A "no" is final only when the store has
+  canceled the key, when the request named its own end, the store keeps to it and says "none" later than that, or when no
+  request ever left the agent. `tools/order_late_arrival/model.py` goes through every order of events for one request at eight
+  kinds of store and finds that the reader does no damage and says "never" exactly where an agent can know it. At a store
+  with neither a cancel nor a kept end with a read, no reader can. `order-lost-ack-v0` and `order-withdrawn-v0` rested on
+  the opposite without saying so; their specifications say it now.
+- New corpus `order-withdrawn-v0` (47 cases, refereed by the board with the order corpora): the customer withdraws the approval
+  while the answer to an order is missing. After that nothing goes out, the customer is told at once that the order is open and
+  later how it ended, and a store looks for the key before it looks at the approval. lumirosh raised the question in
+  aaif/wg-agentic-commerce#17 and found two mistakes in earlier versions of it: the agent asked first and told the customer
+  only when the asking had failed, and a customer who had not heard that the order was open was never told how it ended.
+  fed8eb-arch asked that the outcome of the order and the state of the approval stay two facts, and that "told" is not
+  read as "agreed".
+- New corpus `order-record-holder-v0` (22 cases, refereed by the board with the order corpora): somebody else keeps the signed
+  record of an order and returns it, returns something else, says that it has none, or does not answer. A record is not
+  invalid because nobody answered. Five cases are fed8eb-arch's, with their own key and signature.
+- New corpus `ai-catalog-trust-v0` (153 cases in three groups, scored by the board): when a signed trust manifest counts for an
+  entry of an AI Catalog, from the specification 0.9 (release candidate for 1.0). Its `SPEC.md` lists seven points that the
+  specification leaves open.
+- The proposal of Agent Card signature tests for ACTS has a seventh test, `CLIENT-SIGN-007`: a card signed with an algorithm
+  the SDK does not have. "I cannot tell" is right there, and a green "verified" is wrong (`tools/tsunagi/acts/README.md`).
+  frostyhand raised it in a2aproject/A2A#2602.
+- `rederive.py` says in one line which file it could not read, and ends with 4, instead of a traceback or a wrong
+  "differs". 0 stays for a comparison that was made (`tools/tsunagi/REDERIVE.md`).
+- New: `tools/terms_frozen/`, a reader of whether a payment settled the terms whose digest left with the request when
+  the offer changed afterwards (`terms-frozen-4.cjs`, 33 cases), 28 wrong readers with one line changed each, all caught,
+  and `cross.py`, which runs it against the 17-case fixture fed8eb-arch posted on aaif/wg-agentic-commerce#17. That
+  fixture has no licence and is not in this repository: `cross.py` takes its path and runs nothing of it unless its
+  sha256 is the posted block's. An amount of zero or less never settles, and terms with an unpaired surrogate are
+  refused before any digest, as minia2auk asked on the same thread. The digest text is written member by member, so
+  names that look like numbers keep the key order of RFC 8785 section 3.2.3, as fed8eb-arch pointed out there; three
+  cases check it against digests written by a separate Python program. On 2026-12-27 their 17 cases gave the same
+  answer on "paid" here, and 24 of our 33 there. `tsunagi-preview` runs the self-test, which uses a stand-in instead of
+  their file.
+
 ## v0.3.0
 
 This release fixes the corpora, the reusable workflow and the registry as the board ran them on 2026-12-27 (board commit

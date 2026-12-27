@@ -208,6 +208,10 @@ The last job of the run is named `rederived <night> <board core made again> <ver
 A verdict other than `same` is a finding, not a failure: the run stays green. A red run means the tools could not make
 the board at all (for example, fewer than half of the row jobs left a readable record).
 
+By hand, `rederive.py verdict` ends with 0 whichever of the three verdicts it reached. If a file it was given cannot be
+read (it is not there, it was cut short, or it is not UTF-8 without a byte order mark, as with `>` in Windows PowerShell
+5.1), it says what it saw, compares nothing and ends with 4.
+
 Rows of the nights before 2026-12-08 (when each row got its own job and the plan named each commit) cannot be made
 again this way.
 

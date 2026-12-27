@@ -17,6 +17,7 @@ on:
       - "tools/order_late_arrival/**"
       - "tools/order_second_approval/**"
       - "tools/order_same_key/**"
+      - "tools/terms_frozen/**"
       - "tools/order_withdrawn/**"
       - "tools/order_record_holder/**"
       - "tools/ai_catalog_trust/**"
@@ -99,6 +100,8 @@ jobs:
           python3 -I tools/ai_catalog_trust/selftest.py
       - name: Requests under one key at once (run_race.py on the example store and its wrong stores), offline
         run: python3 -I tools/order_same_key/race_selftest.py
+      - name: Terms frozen at dispatch (terms-frozen-4.cjs on its 33 cases, its 28 wrong readers, and the cross-run harness on a stand-in for the other fixture), offline
+        run: python3 -I tools/terms_frozen/selftest.py
       - name: How the board referees the payment corpus, offline
         run: python3 -I tools/tsunagi/payment_corpus_test.py
       - name: How the board referees the MHW-0 corpus (built from the author's repository at the pinned commit, fetched from github.com) and this project's MHW-0 reader on it
