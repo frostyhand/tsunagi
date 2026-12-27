@@ -83,7 +83,7 @@
    }
   },
   {
-   "about": "The same, at a store that offers no read. Nothing can go out, and nothing can be asked.",
+   "about": "The same, at a store that offers no read. Nothing goes out, and the customer has to hear that this is open.",
    "case": {
     "answers": [],
     "approval": {
@@ -124,7 +124,7 @@
    "name": "WD-03-no-way-to-ask",
    "want": {
     "approval": "withdrawn",
-    "next": "wait",
+    "next": "tell_customer",
     "outcome": "unknown"
    }
   },
@@ -1273,6 +1273,156 @@
     "approval": "withdrawn",
     "next": "ask",
     "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store offers no read, and the time of the withdrawal cannot be read.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": false,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "this morning"
+      },
+      "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
+     }
+    ]
+   },
+   "name": "WD-26-no-read-no-time",
+   "want": {
+    "approval": "unclear",
+    "next": "tell_customer",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store offers no read, and the bound of the withdrawal is not over yet.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": false,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-27-no-read-inside-the-bound",
+   "want": {
+    "approval": "stands",
+    "next": "send_same_key",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store offers no read, but its receipt arrives after the withdrawal. Nothing is open.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-27T09:00:00Z",
+       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+       "kid": "store-1",
+       "order_id": "o-1001",
+       "order_key": "ok-7f3a91c2",
+       "type": "receipt"
+      },
+      "sig_hex": "4640a61fa5e34f99d573e952d513561ec74d2f586a4a507438bee2eada1b1a551e27476811798edc90395968fdf0c0bc0c870c9f73113f7231c178790a109401"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": false,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-28-no-read-late-receipt",
+   "want": {
+    "approval": "withdrawn",
+    "next": "nothing",
+    "outcome": "accepted"
    }
   },
   {
