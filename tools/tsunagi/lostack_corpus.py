@@ -54,7 +54,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPORA = {"order-lost-ack-v0": 10, "order-second-approval-v0": 8, "order-same-key-v0": 56,
            "order-forgotten-key-v0": 26, "order-second-answer-v0": 105,
-           "order-withdrawn-v0": 36, "order-record-holder-v0": 22}
+           "order-withdrawn-v0": 39, "order-record-holder-v0": 22}
 FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
                                "613ea6c350eb62599369b12c92025fc09029a4e268be1c3872d7ee7243c19835"),
          "order-second-approval-v0": ("order-second-approval-v0.json",
@@ -66,7 +66,7 @@ FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
          "order-second-answer-v0": ("order-second-answer-v0.json",
                                     "24d75b7e5a21a7b307a1596514c373dec9585160c7e914d85a72b87e17305a79"),
          "order-withdrawn-v0": ("order-withdrawn-v0.json",
-                                "1b85d6b35747f32be0485a545602faea1e54f055b8295eded6e354f4935dd127"),
+                                "e425e94412612fb9816a67759936a2de1ef84300db484caeb7c4bde6113d6245"),
          "order-record-holder-v0": ("order-record-holder-v0.json",
                                     "a53e4f716a158ef7f12c7c521f7718432bb5bbebee8b3e7fd5de353ebb426a2f")}
 # order-lost-ack-v0 has the schema hs-tsunagi-lost-ack-corpus-v0, and so on
