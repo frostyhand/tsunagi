@@ -66,7 +66,8 @@ beforehand that it takes no request after the `valid_until` written in it, by it
 The agent:
 
 - `approval`: `stands` or `withdrawn`. How that is found out is the subject of `tools/order_withdrawn/SPEC.md`; `unclear` and
-  `withdrawing` there are `withdrawn` here: an agent that holds a withdrawal acts on it at once.
+  `withdrawing` there are `withdrawn` here: an agent that holds a withdrawal acts on it at once. `unchecked` there does not occur
+  here: in these cases the agent has just looked.
 - `order`: `{order_key, items_digest}`.
 - `store_key`: `{kid, ed25519_public_hex}`, known to the agent beforehand.
 - `can_ask`, `can_cancel`: whether the store offers a read and a cancel.
@@ -99,7 +100,8 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    - `accepted` when there is a receipt or a lookup whose `state` is `accepted`. This outweighs a `canceled`: if the store has
      signed both, the order exists, and the two signatures together show that the store did not keep its word;
    - otherwise `never` when no attempt left the agent, or there is a `canceled`, or there is a last end and a lookup whose
-     `state` is `none` has an `as_of` later than it. In the second of the end itself the store may still take the request;
+     `state` is `none` has an `as_of` later than it. In the second of the end itself the store may still take the request.
+     An `as_of` that is not a time is later than nothing;
    - otherwise `open`. `running` is not `none`.
 4. `final_after`: the last end when the outcome is `open` and there is one, otherwise null. A "none" from later than this
    time will be final, so the agent can tell its customer when there will be certainty.
@@ -116,12 +118,17 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    - an order whose key is in the record: `refuse` when the key is `canceled` or holds other items, otherwise `first_answer`
      (`accepted`) or `still_running` (`running`), also after the end of the request;
    - an order whose key is not in the record: `refuse` when `until_is_kept` is true and `decided_at` is later than its
-     `valid_until`, otherwise `take`. Taking the order, and looking at the key and at the clock, is one step;
+     `valid_until`, otherwise `take`. An order whose `valid_until` is null is later than no end, so it is taken. Taking the
+     order, and looking at the key and at the clock, is one step. `take` means that the store decides about the order as
+     about any new one; it is not yet accepted, and accepting it comes after;
    - a cancel whose key is not in the record: `close_key`. The store writes the key down as `canceled` and then says so;
    - a cancel whose key is in the record: `say_accepted`, `say_running` or `say_canceled`. While it is still working on the
      request a store cannot promise that there will be no order.
-7. `outcome` for the store is what it may say about the key: `accepted`, `never` (the key is canceled, or has just been
-   closed) or `open`. Its `final_after` is null.
+7. `outcome` for the store is what it may say about the key, from its record after it has decided: `accepted` when the key
+   stands in it as `accepted`, also when this order is refused for other items; `never` when the key is canceled, or has
+   just been closed; otherwise `open`. So `take` is `open`, and so is a `refuse` by the clock: that refusal writes nothing
+   down, and the key is not canceled. Case 2 of "The answer" is how an agent reads a later "none"; the store itself says
+   `never` only about a key it has written down as canceled. Its `final_after` is null, and the answer still names it.
 
 The answer for a case is `{outcome, final_after, next}`.
 

@@ -50,7 +50,11 @@ function approvalAt(c, at) {
   const about = [...from(c.withdrawals, c.customer_key, ["withdrawal"])]
     .filter((p) => isText(p.approval_id) && p.approval_id === c.approval.approval_id).map((p) => clock(p.withdrawn_at));
   if (about.some((t) => t !== null && t + (n ?? 0) <= at)) return "withdrawn";
-  return about.includes(null) ? "unclear" : about.length ? "withdrawing" : "stands";
+  if (about.length) return about.includes(null) ? "unclear" : "withdrawing";
+  // An empty list speaks only for the time its source answered for. A withdrawal made right after that time, which nobody
+  // has told this reader of, is in effect one bound later.
+  const until = isObject(c.withdrawals_seen) ? clock(c.withdrawals_seen.as_of) : null;
+  return until !== null && until + (n ?? 0) >= at ? "stands" : "unchecked";
 }
 
 // what the customer has last been told about this order: that it is open (true), how it ended (false), or nothing yet
@@ -81,6 +85,7 @@ function agent(c) {
     const buys = open || outcome === "not_accepted";
     return { approval, outcome, next: !buys ? "nothing" : open && c.can_ask ? "ask_first" : "send_same_key" };
   }
+  if (approval === "unchecked") return { approval, outcome, next: outcome === "accepted" || outcome === "refused" ? "nothing" : "check_approval" };
   // The customer has said no: nothing is sent. What is left is to ask, and to say what the customer has not been told yet.
   const say = open !== said, ask = open && c.can_ask;
   return { approval, outcome, next: say ? (ask ? "tell_and_ask" : open ? "tell_customer" : "tell_result") : ask ? "ask" : "nothing" };
@@ -92,7 +97,7 @@ function store(c) {
   const held = c.record.filter((r) => isObject(r) && r.order_key === key);
   if (held.length > 1) throw new Error("the record holds the key twice");
   const approval = approvalAt(c, clock(at));
-  if (!held.length) return { approval, outcome: "not_accepted", next: approval === "stands" ? "take" : "refuse" };
+  if (!held.length) return { approval, outcome: "not_accepted", next: { stands: "take", unchecked: "check_approval" }[approval] ?? "refuse" };
   const outcome = new Map([["accepted", "accepted"], ["refused", "refused"], ["running", "unknown"]]).get(held[0].result);
   if (!outcome) throw new Error("no such result");
   if (held[0].items_digest !== items) return { approval, outcome, next: "refuse" };

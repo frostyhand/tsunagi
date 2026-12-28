@@ -21,6 +21,8 @@ FAILS = 0
 # a plausible mistake: what it does, and the line of reader.py it changes
 TELL = 'step = "tell_and_ask" if case["can_ask"] else "tell_customer"'
 ENDED = 'step = "nothing" if case["told"] == "settled" else "tell_result"'
+CHECK = 'step = "nothing" if outcome in ("accepted", "refused") else "check_approval"'
+TAKES = 'step = "take" if state == "stands" else "check_approval" if state == "unchecked" else "refuse"'
 WRONG = (
     ("the same key is always safe to send", TELL, 'step = "ask_first" if case["can_ask"] else "send_same_key"'),
     ("sending is a way to ask, also after a withdrawal", TELL, 'step = "tell_and_ask" if case["can_ask"] else "send_same_key"'),
@@ -45,10 +47,10 @@ WRONG = (
     ("a withdrawal counts only after its bound has passed", ">= bound:", "> bound:"),
     ("without a declared bound a withdrawal never counts", "    if n is None:\n        return 0", "    if n is None:\n        return LONGEST"),
     ("a withdrawal without a readable time does not exist", 'return "unclear" if unread else', 'return "stands" if unread and not known else'),
-    ("until the bound is over the agent may still buy, although it holds the customer's no", '"withdrawing" if known else "stands"', '"stands"'),
-    ("until the bound is over a withdrawal without a readable time is settled", '"unclear" if unread else "withdrawing" if known', '"withdrawing" if known else "unclear" if unread'),
+    ("until the bound is over the agent may still buy, although it holds the customer's no", '    if unread or known:', '    if unread:'),
+    ("until the bound is over a withdrawal without a readable time is settled", '"unclear" if unread else "withdrawing"', '"withdrawing" if known else "unclear"'),
     ("a withdrawal dated later than the reader's clock does not exist yet", "        else:\n            known = True", "        elif said <= at:\n            known = True"),
-    ("what is known but not yet in effect is called withdrawn", '"withdrawing" if known else', '"withdrawn" if known else'),
+    ("what is known but not yet in effect is called withdrawn", '"unclear" if unread else "withdrawing"', '"unclear" if unread else "withdrawn"'),
     ("one unreadable withdrawal hides the others", "            unread = True", '            return "unclear"'),
     ("only the first withdrawal in the list counts", "        else:\n            known = True", "        else:\n            return \"withdrawing\""),
     ("a withdrawal of any approval will do", 'not text(p.get("approval_id"), case["approval"]["approval_id"])', "False"),
@@ -61,9 +63,25 @@ WRONG = (
     ("an answer for any key will do", 'not text(p.get("order_key"), ap["order_key"])', "False"),
     ("a receipt for any items will do", 'not text(p.get("items_digest"), ap["items_digest"])', "False"),
     ("a request that never left is unknown", 'if a.get("transport") in ("sent", "timeout")', "if True"),
-    ("the store goes on selling until the bound is over", '"take" if state == "stands" else "refuse"', '"take" if state in ("stands", "withdrawing") else "refuse"'),
+    ("an empty list means that nobody has withdrawn", 'return "stands" if heard_until(case, at, bound) else "unchecked"', 'return "stands"'),
+    ("what counts is when the reader asked, not when the answer held", 'seen.get("as_of")', 'seen.get("asked_at")'),
+    ("nobody looked is as good as nothing found", "return as_of is not None and", "return as_of is None or"),
+    ("information exactly as old as the bound is too old", "(at - as_of).total_seconds() <= bound", "(at - as_of).total_seconds() < bound"),
+    ("without a declared bound any answer is new enough", "(at - as_of).total_seconds() <= bound", "(at - as_of).total_seconds() <= (bound or LONGEST)"),
+    ("a source whose clock is ahead cannot be used", "(at - as_of).total_seconds() <= bound", "0 <= (at - as_of).total_seconds() <= bound"),
+    ("a withdrawal in an old list does not count", "    if unread or known:", "    if (unread or known) and heard_until(case, at, bound):"),
+    ("an old list is not read at all", "    for item in case[\"withdrawals\"]:", "    if not heard_until(case, at, bound):\n        return \"unchecked\"\n    for item in case[\"withdrawals\"]:"),
+    ("a list with anything in it is a list that somebody has looked at", "if heard_until(case, at, bound) else", 'if heard_until(case, at, bound) or case["withdrawals"] else'),
+    ("the agent may ask the store, and then send, without a new check", CHECK, CHECK.replace('else "check', 'else "ask_first" if case["can_ask"] and outcome == "unknown" else "check')),
+    ("sending is the only question where there is no read, checked or not", CHECK, CHECK.replace('else "check', 'else "send_same_key" if not case["can_ask"] else "check')),
+    ("no order at the store means send it now, checked or not", CHECK, CHECK.replace('else "check', 'else "send_same_key" if outcome == "not_accepted" else "check')),
+    ("the approval is checked again although nothing is left to send", CHECK, 'step = "check_approval"'),
+    ("old information is as good as a withdrawal", '    elif state == "unchecked":', '    elif state == "never":'),
+    ("the store sells on old information", TAKES, 'step = "take" if state in ("stands", "unchecked") else "refuse"'),
+    ("the store refuses for good because its information is old", TAKES, 'step = "take" if state == "stands" else "refuse"'),
+    ("the store goes on selling until the bound is over", TAKES, TAKES.replace('state == "stands"', 'state in ("stands", "withdrawing")')),
     ("the store looks at the approval before the key", "    known = [r for r in", '    if state != "stands":\n        return {"approval": state, "outcome": "not_accepted", "next": "refuse"}\n    known = [r for r in'),
-    ("the store sells under a key it has never seen, whatever the customer said", '"take" if state == "stands" else "refuse"', '"take"'),
+    ("the store sells under a key it has never seen, whatever the customer said", TAKES, 'step = "take"'),
     ("the store refuses every repeat after a withdrawal", 'else "first_answer"', 'else "first_answer" if state == "stands" else "refuse"'),
     ("the store does not compare the items", 'if not text(known[0].get("items_digest"), req["items_digest"]):', "if False:"),
     ("a store that is still working has no order", '"running": "unknown"', '"running": "not_accepted"'),
@@ -115,7 +133,9 @@ def damaged(cases, rnd):
             "2026-12-27T09:09:59Z", "2026-12-27T09:12:00Z", "2026-02-30T00:00:00Z", "2026-12-27T24:00:00Z",
             "2026-12-27T09:00:00Z\n", "2026-12-27", build_corpus.ITEMS, build_corpus.ITEMS2)
     for _ in range(rnd.randint(1, 3)):
-        spots = [(c, "bound_seconds")] + [(c["approval"], k) for k in c["approval"]]
+        spots = [(c, "bound_seconds"), (c, "withdrawals_seen")] + [(c["approval"], k) for k in c["approval"]]
+        if isinstance(c["withdrawals_seen"], dict):
+            spots += [(c["withdrawals_seen"], k) for k in ("asked_at", "as_of", "as_of")]
         items = c["withdrawals"] + c.get("answers", [])
         spots += [(x["payload"], k) for x in items for k in list(x["payload"])] * 3
         if c["role"] == "agent":
@@ -142,17 +162,19 @@ def main():
     with open(CORPUS, encoding="utf-8") as f:
         C = json.load(f)
     want = {c["name"]: c["want"] for c in C["cases"]}
-    t("the corpus holds 55 cases", len(C["cases"]) == len(want) == 55)
+    t("the corpus holds 79 cases", len(C["cases"]) == len(want) == 79)
     t("python reader: every case", all(answer(reader.read, c["case"]) == c["want"] for c in C["cases"]))
     t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
     t("nothing goes out after a withdrawal: no case expects it", not any(
         w["approval"] != "stands" and w["next"] in ("ask_first", "send_same_key", "take") for w in want.values()))
+    t("a reader whose information is too old never tells the customer that they have withdrawn", not any(
+        w["approval"] == "unchecked" and w["next"].startswith("tell") for w in want.values()))
     t("an open question never stays with the agent: after a withdrawal the customer has been told, or is told now", all(
         c["case"]["told"] == "open" or c["want"]["next"] in ("tell_and_ask", "tell_customer")
-        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] == "unknown"))
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] not in ("stands", "unchecked") and c["want"]["outcome"] == "unknown"))
     t("the customer is not left to guess how it ended: after a withdrawal it has been told, or is told now", all(
         c["case"]["told"] == "settled" or c["want"]["next"] == "tell_result"
-        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] != "stands" and c["want"]["outcome"] != "unknown"))
+        for c in C["cases"] if c["case"]["role"] == "agent" and c["want"]["approval"] not in ("stands", "unchecked") and c["want"]["outcome"] != "unknown"))
     for what, old, new in WRONG:
         read = wrong(old, new)
         caught = [c["name"][:5] for c in C["cases"] if answer(read, c["case"]) != c["want"]]

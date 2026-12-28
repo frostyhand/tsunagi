@@ -71,7 +71,17 @@ def approval_at(case, at):
             return "withdrawn"
         else:
             known = True
-    return "unclear" if unread else "withdrawing" if known else "stands"
+    if unread or known:
+        return "unclear" if unread else "withdrawing"
+    return "stands" if heard_until(case, at, bound) else "unchecked"
+
+
+def heard_until(case, at, bound):
+    """True when a withdrawal this reader has not heard of cannot be in effect yet: its source spoke for a time that is not
+    longer ago than the bound. When the reader asked changes nothing; what counts is the time the answer held."""
+    seen = case.get("withdrawals_seen")
+    as_of = moment(seen.get("as_of")) if isinstance(seen, dict) else None
+    return as_of is not None and (at - as_of).total_seconds() <= bound
 
 
 def agent(case):
@@ -110,6 +120,8 @@ def agent(case):
             step = "send_same_key"
         else:
             step = "ask_first" if case["can_ask"] else "send_same_key"
+    elif state == "unchecked":
+        step = "nothing" if outcome in ("accepted", "refused") else "check_approval"
     elif outcome != "unknown":
         step = "nothing" if case["told"] == "settled" else "tell_result"
     elif case["told"] == "open":
@@ -128,7 +140,8 @@ def store(case):
     if len(known) > 1:
         raise ValueError("the record holds the key twice")
     if not known:
-        return {"approval": state, "outcome": "not_accepted", "next": "take" if state == "stands" else "refuse"}
+        step = "take" if state == "stands" else "check_approval" if state == "unchecked" else "refuse"
+        return {"approval": state, "outcome": "not_accepted", "next": step}
     outcome = {"accepted": "accepted", "refused": "refused", "running": "unknown"}[known[0]["result"]]
     if not text(known[0].get("items_digest"), req["items_digest"]):
         step = "refuse"
