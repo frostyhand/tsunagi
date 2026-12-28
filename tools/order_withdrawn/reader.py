@@ -59,7 +59,7 @@ def seconds(n):
 
 
 def approval_at(case, at):
-    bound, unread = seconds(case["bound_seconds"]), False
+    bound, unread, known = seconds(case["bound_seconds"]), False, False
     for item in case["withdrawals"]:
         p = signed(item, case["customer_key"], ("withdrawal",))
         if not p or not text(p.get("approval_id"), case["approval"]["approval_id"]):
@@ -69,7 +69,9 @@ def approval_at(case, at):
             unread = True
         elif (at - said).total_seconds() >= bound:
             return "withdrawn"
-    return "unclear" if unread else "stands"
+        else:
+            known = True
+    return "unclear" if unread else "withdrawing" if known else "stands"
 
 
 def agent(case):

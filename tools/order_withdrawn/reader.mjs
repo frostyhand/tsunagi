@@ -50,7 +50,7 @@ function approvalAt(c, at) {
   const about = [...from(c.withdrawals, c.customer_key, ["withdrawal"])]
     .filter((p) => isText(p.approval_id) && p.approval_id === c.approval.approval_id).map((p) => clock(p.withdrawn_at));
   if (about.some((t) => t !== null && t + (n ?? 0) <= at)) return "withdrawn";
-  return about.includes(null) ? "unclear" : "stands";
+  return about.includes(null) ? "unclear" : about.length ? "withdrawing" : "stands";
 }
 
 // what the customer has last been told about this order: that it is open (true), how it ended (false), or nothing yet

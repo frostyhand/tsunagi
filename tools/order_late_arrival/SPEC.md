@@ -65,8 +65,8 @@ beforehand that it takes no request after the `valid_until` written in it, by it
 
 The agent:
 
-- `approval`: `stands` or `withdrawn`. How that is found out is the subject of `tools/order_withdrawn/SPEC.md`; `unclear` there
-  is `withdrawn` here.
+- `approval`: `stands` or `withdrawn`. How that is found out is the subject of `tools/order_withdrawn/SPEC.md`; `unclear` and
+  `withdrawing` there are `withdrawn` here: an agent that holds a withdrawal acts on it at once.
 - `order`: `{order_key, items_digest}`.
 - `store_key`: `{kid, ed25519_public_hex}`, known to the agent beforehand.
 - `can_ask`, `can_cancel`: whether the store offers a read and a cancel.
