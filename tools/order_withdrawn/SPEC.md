@@ -37,6 +37,12 @@ lumirosh pointed to, takes the age of an input in the same way, from the source'
 
 So nobody has to prove that everybody was told. Each participant sees for itself whether its own information is too old.
 
+fed8eb-arch then asked whose answer it is, and about what. An empty list from somebody who would never hear of a withdrawal is
+worth nothing, however new it is, and so is one about another approval. So a case names the source that was declared for the
+withdrawals, and the source signs its answer: for this approval, for this time, and how many withdrawals it has. The number is
+there because a withdrawal can be lost on the way from the source. How old an answer may be can be declared on its own, apart
+from the bound, and the shorter of the two counts.
+
 The other order corpora say what an agent knows after a lost answer (`tools/order_lost_ack/SPEC.md`) and what a store
 still remembers (`tools/order_forgotten_key/SPEC.md`). Here the store remembers every key, and a request that has not arrived
 when the store is asked does not arrive later, so that a case is about the withdrawal alone. When it can still arrive, "no order"
@@ -69,13 +75,18 @@ Both roles:
 - `store_key`, `customer_key`: `{kid, ed25519_public_hex}`, each known to the reader beforehand.
 - `bound_seconds`: how long after a withdrawal everybody knows of it at the latest, as declared beforehand, a whole number from 0
   to 3162240000, or null when nothing was declared.
+- `max_age_seconds`: how old the source's answer may be at the most, as declared beforehand, a whole number of the same range, or
+  null when nothing was declared.
+- `withdrawal_source`: where the customer withdraws, as declared beforehand for this approval. `{kid, ed25519_public_hex}` is
+  somebody else, whose key this reader knows. The text `"self"` means that the customer can withdraw only by telling this reader.
+  null means that nothing was declared.
 - `withdrawals`: a list of `{payload, sig_hex}`. A payload is `{type: "withdrawal", kid, approval_id, withdrawn_at}`, signed
   by the customer. Each one in the list has reached this reader: it is not a list of what somebody else may know.
-- `withdrawals_seen`: null when this reader has not looked for withdrawals at all, otherwise `{asked_at, as_of}`. `as_of` is the
-  time for which the source answered: every withdrawal of this approval made up to then is in the list. `asked_at` is when this
-  reader asked. A source that is a copy, or that answers from a cache, has an `as_of` earlier than that. Where the customer can
-  withdraw only by telling this reader, the reader is its own source and `as_of` is now. The reader wrote both down itself; the
-  corpus does not say who runs the source or whether it told the truth.
+- `withdrawals_seen`: null when this reader has not asked anybody, otherwise `{asked_at, answer}`. `asked_at` is when it asked, and
+  it wrote that down itself. `answer` is `{payload, sig_hex}`, what it was given last. A payload is
+  `{type: "withdrawal_list", kid, approval_id, as_of, count}`, signed by the source: up to `as_of` the customer has withdrawn this
+  approval `count` times. A source that is a copy, or that answers from a cache, has an `as_of` earlier than `asked_at`. A
+  signature shows who said it. It does not show that it is true.
 
 The agent:
 
@@ -104,22 +115,35 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
 ## Rules
 
 1. A payload counts when its signature verifies under the key of its signer, its `kid` is that key's `kid`, and its `type` is
-   one its list may hold. Everything else is ignored.
+   one its place may hold: `withdrawal` in `withdrawals`, `withdrawal_list` in `answer`, the other three in `answers`. Everything
+   else is ignored.
 2. `approval`, the state of the approval at the moment that matters: `now` for the agent, `request.received_at` for the
    store. A withdrawal is about this approval when it names its `approval_id`. Only withdrawals that count and are about this
-   approval are looked at below; every "one" in this list is such a withdrawal. It takes effect `bound_seconds` after
+   approval are looked at in the first three points; every "one" there is such a withdrawal. It takes effect `bound_seconds` after
    `withdrawn_at`, or at `withdrawn_at` when no bound was declared. "Takes effect" means only this moment, the end of the
    bound, where `withdrawn` begins. A reader that holds a withdrawal acts on it before that: that is `withdrawing`.
    - `withdrawn` when one has taken effect at that moment or before it;
    - otherwise `unclear` when one has no time as its `withdrawn_at`: the field is missing, or it is not text of the form
      that "Inputs" gives for a time;
    - otherwise `withdrawing` when there is one at all: this reader knows of it, and somebody else may not know of it yet.
-     That holds also when its `withdrawn_at` is later than the moment that matters, and however old the list is;
-   - otherwise `unchecked` when `withdrawals_seen` is null, or its `as_of` is no time, or lies more than `bound_seconds` before
-     that moment (when no bound was declared, when it lies before that moment at all). A withdrawal made right after `as_of`,
-     which this reader has not heard of, may be in effect by then. An `as_of` later than that moment is not old. `asked_at`
-     changes nothing;
-   - otherwise `stands`.
+     That holds also when its `withdrawn_at` is later than the moment that matters, and whatever the source has answered;
+   - otherwise `stands` when `withdrawal_source` is `"self"`;
+   - otherwise `stands` when all of this holds, and `unchecked` when any of it does not:
+     - `withdrawal_source` is a key, and `answer` counts: the source has signed it;
+     - its `approval_id` is this approval's;
+     - its `count` is 0. A higher number means that the customer has withdrawn and that this reader does not hold it. It gets the
+       withdrawal first, because only the customer's own signature says that the customer has said no;
+     - its `as_of` and `asked_at` are times, and `as_of` is not later than `asked_at`. Nobody can answer for a time after the
+       question. When an answer does, the two clocks do not agree, and nobody can say how old it is. A careful source names a
+       time a little before its own clock;
+     - its `as_of` lies no more than the limit before the moment that matters. The limit is `bound_seconds`, 0 when no bound was
+       declared, or `max_age_seconds` when that was declared and is shorter. A longer age changes nothing: a withdrawal made right
+       after `as_of`, which this reader has not heard of, is in effect one bound later, whatever age was declared. An `as_of` after
+       the moment that matters is not old: a store that asks after the request has come in gets such an answer.
+
+   `stands` says only that nobody has withdrawn, as far as this reader has to know. It does not say that the approval was good in
+   the first place: that the customer gave it, that it covers these items and that it has not run out is checked elsewhere, as
+   before any order.
 3. `outcome`, what became of the first request, for the agent. An answer is about this order when its `order_key` is the
    approval's and, for a receipt or a refusal, its `items_digest` too. An attempt left the agent when its `transport` is
    `sent` or `timeout`.
@@ -142,7 +166,7 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    - `nothing` when the outcome is `accepted` or `refused`: nothing is left to send;
    - `check_approval` when it is `not_accepted` or `unknown`: it looks for withdrawals again, and sends nothing before the source has
      given an answer that is new enough. Asking the store what became of the first request is allowed all the while, because a
-     read buys nothing.
+     read buys nothing. That read has its own rule for who may read, and neither the approval nor its withdrawal is that rule.
 
    `next` for the agent when it holds a withdrawal. It sends no request in any of these cases:
    - `unknown`, and `told` is not `open`: the customer is told now that this order has no answer, with its key, its items and the
@@ -159,8 +183,8 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
      state of the approval changes nothing here;
    - the record does not hold the key: `take` when the approval stands, `check_approval` when it is `unchecked`, otherwise
      `refuse`. `take` means that the store decides about the request as about any new one. It is not yet accepted.
-     `check_approval` means that it looks for withdrawals again before it decides, and does not turn the customer away for its own
-     old information.
+     `check_approval` means that it looks for withdrawals again before it decides, and does not turn the customer away for what it
+     does not know itself.
 
 The answer for a case is `{approval, outcome, next}`.
 
@@ -183,13 +207,18 @@ lumirosh ran both readers of this corpus and says so in aaif/wg-agentic-commerce
 cases, and at 6e34106, 47 of 47. What came out of that is in the cases: seven of the 47 had
 another answer after that. The order of events about the bound changed four more on 2026-12-28 (WD-05, WD-27, WD-37 and WD-46)
 and brought WD-48 to WD-55. The question about old information brought `withdrawals_seen`, `unchecked` and WD-56 to WD-79 on the
-same day. In the cases before those the reader has just looked, so none of their answers changed. Before that date `withdrawing`
-and `unchecked` did not exist, and `stands` stood in their place.
+same day. In the cases before those the reader has just looked, so none of their answers changed. The question whose answer it is
+brought the source, its signature, its scope and its count, `max_age_seconds` and WD-80 to WD-108, also on that day. It changed one
+answer: WD-71, where the source names a time after the question, was `stands` and is `unchecked`. Before that date `withdrawing` and
+`unchecked` did not exist, and `stands` stood in their place.
+
+fed8eb-arch wrote a fixture of 12 cases of their own for the same question, with a separate implementation, and reported it in that
+thread. It is not part of this corpus, and its results are theirs. The cases here were written here.
 
 ## What a pass shows
 
 That the checker, on these cases, sends nothing once it holds a withdrawal, gives the open question back to the
-customer at once, goes on asking where asking is possible, says how it ended, reads a withdrawal by its declared bound, does
-not rely on information that is older than that bound, and answers a known key with its first answer whatever has happened to the
-approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, that a source
-answered truthfully for the time it names, nor anything about cases this corpus does not contain.
+customer at once, goes on asking where asking is possible, says how it ended, reads a withdrawal by its declared bound, buys and
+sells nothing on an answer that is too old, comes from somebody else or is about something else, and answers a known key with its
+first answer whatever has happened to the approval since. It does not show that a store or an agent behaves like this, that a bound
+or a source was really declared, that a source told the truth, nor anything about cases this corpus does not contain.

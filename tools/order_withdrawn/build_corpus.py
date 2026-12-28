@@ -18,18 +18,20 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "order-withdrawn-v0"
 OUT = os.path.join(HERE, "..", "tsunagi", "expected", NAME + ".json")
-STORE, CUSTOMER, OTHER = (Ed25519PrivateKey.from_private_bytes(hashlib.sha256((NAME + " test key " + w).encode()).digest())
-                          for w in ("store", "customer", "other"))
-KIDS = {"receipt": "store-1", "refusal": "store-1", "lookup": "store-1", "withdrawal": "customer-1"}
+STORE, CUSTOMER, OTHER, SOURCE = (Ed25519PrivateKey.from_private_bytes(hashlib.sha256((NAME + " test key " + w).encode()).digest())
+                                  for w in ("store", "customer", "other", "source of withdrawals"))
+KIDS = {"receipt": "store-1", "refusal": "store-1", "lookup": "store-1", "withdrawal": "customer-1", "withdrawal_list": "source-1"}
+SIGNERS = {"withdrawal": CUSTOMER, "withdrawal_list": SOURCE}
 ITEMS = "sha256:" + hashlib.sha256(b"1 margherita pizza, 1 cola, deliver to table 4").hexdigest()
 ITEMS2 = "sha256:" + hashlib.sha256(b"2 margherita pizza, 1 cola, deliver to table 4").hexdigest()
 KEY, AP, AP2 = "ok-7f3a91c2", "ap-2026-12-27-001", "ap-2026-12-27-002"
 FIVE_MINUTES = 300
-FRESH = object()   # the reader asked at this very moment, and the answer held at this very moment
+FRESH = object()   # the reader asked at this very moment, and the source answered for this very moment
+DECLARED = object()   # one source of withdrawals was declared for this approval, and the reader knows its key
 
 
 def signed(payload, key=None):
-    key = key or (CUSTOMER if payload["type"] == "withdrawal" else STORE)
+    key = key or SIGNERS.get(payload["type"], STORE)
     text = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return {"payload": payload, "sig_hex": key.sign(("%s %s\n%s" % (NAME, payload["type"], text)).encode("utf-8")).hex()}
 
@@ -54,24 +56,36 @@ def lookup(found, as_of, order_key=KEY):
     return pay("lookup", order_key=order_key, found=found, as_of=as_of)
 
 
+def listed(as_of, count=0, approval=AP, key=None, **more):
+    """What a source of withdrawals signs: up to as_of the customer has withdrawn this approval count times."""
+    return pay("withdrawal_list", key, **dict({"approval_id": approval, "as_of": as_of, "count": count}, **more))
+
+
+def heard(asked, as_of, withdrawals):
+    """The source's answer that goes with a list: it counts the customer's withdrawals of this approval made up to as_of."""
+    own = [w for w in withdrawals if w == withdrawal(w["payload"]["withdrawn_at"])]
+    return {"asked_at": asked, "answer": listed(as_of, sum(not (as_of and as_of < w["payload"]["withdrawn_at"] < "3") for w in own))}
+
+
 def public(kid, key):
     return {"kid": kid, "ed25519_public_hex": key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()}
 
 
-def common(role, withdrawals, bound, seen):
+def common(role, withdrawals, bound, seen, source, max_age):
     return {"role": role, "approval": {"approval_id": AP, "order_key": KEY, "items_digest": ITEMS},
             "store_key": public("store-1", STORE), "customer_key": public("customer-1", CUSTOMER),
-            "bound_seconds": bound, "withdrawals": list(withdrawals),
-            "withdrawals_seen": None if seen is None else {"asked_at": seen[0], "as_of": seen[1]}}
+            "bound_seconds": bound, "max_age_seconds": max_age, "withdrawals": list(withdrawals),
+            "withdrawal_source": public("source-1", SOURCE) if source is DECLARED else source,
+            "withdrawals_seen": heard(*seen, withdrawals) if isinstance(seen, tuple) else seen}
 
 
-def agent(now, attempts, withdrawals=(), answers=(), can_ask=True, bound=FIVE_MINUTES, told="nothing", seen=FRESH):
-    return dict(common("agent", withdrawals, bound, (now, now) if seen is FRESH else seen), now=now, can_ask=can_ask, told=told, answers=list(answers),
-                attempts=[{"sent_at": at, "transport": how} for at, how in attempts])
+def agent(now, attempts, withdrawals=(), answers=(), can_ask=True, bound=FIVE_MINUTES, told="nothing", seen=FRESH, source=DECLARED, max_age=None):
+    return dict(common("agent", withdrawals, bound, (now, now) if seen is FRESH else seen, source, max_age),
+                now=now, can_ask=can_ask, told=told, answers=list(answers), attempts=[{"sent_at": at, "transport": how} for at, how in attempts])
 
 
-def store(received, record=(), withdrawals=(), items=ITEMS, bound=FIVE_MINUTES, seen=FRESH):
-    return dict(common("store", withdrawals, bound, (received, received) if seen is FRESH else seen),
+def store(received, record=(), withdrawals=(), items=ITEMS, bound=FIVE_MINUTES, seen=FRESH, source=DECLARED, max_age=None):
+    return dict(common("store", withdrawals, bound, (received, received) if seen is FRESH else seen, source, max_age),
                 request={"order_key": KEY, "items_digest": items, "received_at": received},
                 record=[{"order_key": k, "items_digest": i, "result": r} for k, i, r in record])
 
@@ -88,6 +102,10 @@ def cases():
     no = withdrawal(T1)                        # takes effect at 09:06
     yes, had, run = (KEY, ITEMS, "accepted"), (KEY, ITEMS, "refused"), (KEY, ITEMS, "running")
     old = (T0, T0)                             # looked at 09:00, and an answer from 09:00
+
+    def says(asked, answer):
+        return {"asked_at": asked, "answer": answer}
+
     return [
         ("WD-01-lost", "No answer came back, and the approval stands. Ask first, then the same request.",
          agent(NOW, lost), want("stands", "unknown", "ask_first")),
@@ -217,7 +235,7 @@ def cases():
          agent(T7, lost, (), [refusal(T0)], seen=old), want("unchecked", "refused", "nothing")),
         ("WD-64-no-read-and-unchecked", "The store offers no read, and sending is the only question. It is a purchase if the first request never arrived, so the approval is checked first.",
          agent(T7, lost, can_ask=False, seen=old), want("unchecked", "unknown", "check_approval")),
-        ("WD-65-old-list-holds-a-no", "The information is old, and there is a withdrawal in it whose bound is not over yet. A no that is held counts, however old the list is.",
+        ("WD-65-old-list-holds-a-no", "The source's answer is from 09:00, and a withdrawal from 09:03 has reached this agent another way. Its bound is not over yet. A no that is held counts, however old the answer is.",
          agent(T7, lost, [withdrawal(T3)], seen=(T3, T0)), want("withdrawing", "unknown", "tell_and_ask")),
         ("WD-66-old-list-holds-an-old-no", "The information is old, and there is a withdrawal in it that has taken effect.",
          agent(NOW, lost, [no], seen=(T2, T2)), want("withdrawn", "unknown", "tell_and_ask")),
@@ -229,8 +247,8 @@ def cases():
          agent(NOW, lost, seen=(NOW, None)), want("unchecked", "unknown", "check_approval")),
         ("WD-70-another-approval-is-no-news", "The only withdrawal in the list is about another approval, and the information is older than the bound.",
          agent(T7, lost, [withdrawal(T1, AP2)], seen=old), want("unchecked", "unknown", "check_approval")),
-        ("WD-71-source-clock-ahead", "The source's clock is a minute ahead of the agent's. That is not old.",
-         agent(NOW, lost, seen=(NOW, "2026-12-27T09:11:00Z")), want("stands", "unknown", "ask_first")),
+        ("WD-71-source-clock-ahead", "The answer names a time one minute after the question. No source knows what will be withdrawn in the next minute, so the two clocks do not agree, and nobody can say how old this answer is.",
+         agent(NOW, lost, seen=(NOW, "2026-12-27T09:11:00Z")), want("unchecked", "unknown", "check_approval")),
         ("WD-72-told-and-unchecked", "The customer has been told that this is open, and has not withdrawn as far as this agent knows. It checks before it sends.",
          agent(T7, lost, told="open", seen=old), want("unchecked", "unknown", "check_approval")),
         ("WD-73-store-looked-too-long-ago", "The store has never seen this key, and its information about the approval is older than the bound.",
@@ -245,8 +263,66 @@ def cases():
          store(T7, [run], seen=None), want("unchecked", "unknown", "still_running")),
         ("WD-78-store-other-items-unchecked", "The key is known for other items. That is refused whatever the approval says.",
          store(T7, [yes], items=ITEMS2, seen=old), want("unchecked", "accepted", "refuse")),
-        ("WD-79-store-holds-a-no", "The store's information is old, and the customer's no is in it.",
+        ("WD-79-store-holds-a-no", "The store's answer from the source is old, and the customer's no has reached the store another way.",
          store(T7, (), [withdrawal(T3)], seen=(T3, T0)), want("withdrawing", "not_accepted", "refuse")),
+        ("WD-80-not-the-source", "An answer names the declared source and says that nobody has withdrawn, but another key signed it.",
+         agent(NOW, lost, seen=says(NOW, listed(NOW, key=OTHER))), want("unchecked", "unknown", "check_approval")),
+        ("WD-81-the-store-says-so", "The store has signed that nobody has withdrawn. The source that was declared for this approval is somebody else.",
+         agent(NOW, lost, seen=says(NOW, listed(NOW, kid="store-1", key=STORE))), want("unchecked", "unknown", "check_approval")),
+        ("WD-82-asked-about-another", "The source has signed that nobody has withdrawn, but it speaks of another approval.",
+         agent(NOW, lost, seen=says(NOW, listed(NOW, approval=AP2))), want("unchecked", "unknown", "check_approval")),
+        ("WD-83-no-source-declared", "Somebody has signed that nobody has withdrawn, and no source was declared for this approval. Nobody knows whether the customer withdraws there.",
+         agent(NOW, lost, source=None), want("unchecked", "unknown", "check_approval")),
+        ("WD-84-own-source", "The customer can withdraw only by telling this agent, and has not done so. There is nobody else to ask.",
+         agent(NOW, lost, seen=None, source="self"), want("stands", "unknown", "ask_first")),
+        ("WD-85-own-source-holds-a-no", "The customer can withdraw only by telling this agent, and has done so.",
+         agent(NOW, lost, [withdrawal(T7)], seen=None, source="self"), want("withdrawing", "unknown", "tell_and_ask")),
+        ("WD-86-one-is-missing", "The source has signed that the customer has withdrawn once. The withdrawal itself has not reached this agent.",
+         agent(NOW, lost, seen=says(NOW, listed(NOW, 1))), want("unchecked", "unknown", "check_approval")),
+        ("WD-87-one-does-not-verify", "The source has signed that the customer has withdrawn once. The only withdrawal this agent holds is not signed by the customer.",
+         agent(NOW, lost, [withdrawal(T1, key=OTHER)], seen=says(NOW, listed(NOW, 1))), want("unchecked", "unknown", "check_approval")),
+        ("WD-88-newer-than-the-answer", "At 09:06 the source had none. At 09:07 the customer withdrew, and this agent holds it.",
+         agent(T7, lost, [withdrawal(T7)], seen=(T6, T6)), want("withdrawing", "unknown", "tell_and_ask")),
+        ("WD-89-no-count", "The source's answer does not say how many withdrawals it has.",
+         agent(NOW, lost, seen=says(NOW, pay("withdrawal_list", approval_id=AP, as_of=NOW))), want("unchecked", "unknown", "check_approval")),
+        ("WD-90-older-than-declared", "The answer is two minutes old. That is within the bound, but it was declared that an answer may be one minute old at the most.",
+         agent(NOW, lost, seen=(T8, T8), max_age=60), want("unchecked", "unknown", "check_approval")),
+        ("WD-91-exactly-as-old-as-declared", "The answer is two minutes old, and it was declared that it may be two minutes old.",
+         agent(NOW, lost, seen=(T8, T8), max_age=120), want("stands", "unknown", "ask_first")),
+        ("WD-92-declared-longer-than-the-bound", "It was declared that an answer may be an hour old, and this one is seven minutes old. The bound is five minutes, so a withdrawal that nobody has told this agent of may be in effect.",
+         agent(NOW, lost, seen=(T3, T3), max_age=3600), want("unchecked", "unknown", "check_approval")),
+        ("WD-93-an-age-and-no-bound", "It was declared that an answer may be an hour old, and no bound was declared. A withdrawal made a minute ago is in effect already.",
+         agent(NOW, lost, bound=None, seen=(T9, T9), max_age=3600), want("unchecked", "unknown", "check_approval")),
+        ("WD-94-none-and-not-the-source", "The store says that it has no order, and the answer about the approval is not signed by the source.",
+         agent(NOW, lost, (), [lookup(False, T9)], seen=says(NOW, listed(NOW, key=OTHER))), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-95-receipt-and-no-source", "The receipt is there, and no source was declared. Nothing is left to send. Reading what has happened needs no approval.",
+         agent(NOW, lost, (), [receipt(T0)], source=None), want("unchecked", "accepted", "nothing")),
+        ("WD-96-a-no-and-no-source", "No source was declared, and this agent holds the customer's withdrawal. The customer signed it, and that is enough.",
+         agent(NOW, lost, [no], seen=None, source=None), want("withdrawn", "unknown", "tell_and_ask")),
+        ("WD-97-signed-as-something-else", "The source has signed the same members, but as a lookup and not as a list of withdrawals.",
+         agent(NOW, lost, seen=says(NOW, pay("lookup", SOURCE, kid="source-1", approval_id=AP, as_of=NOW, count=0))), want("unchecked", "unknown", "check_approval")),
+        ("WD-98-no-time-of-asking", "The answer names a time, and the agent has not written down when it asked. It cannot tell whether that time had come.",
+         agent(NOW, lost, seen=(None, NOW)), want("unchecked", "unknown", "check_approval")),
+        ("WD-99-store-asks-afterwards", "The request came in at 09:07, the store asked the source at 09:08, and the answer is for 09:08.",
+         store(T7, seen=(T8, T8)), want("stands", "not_accepted", "take")),
+        ("WD-100-store-answer-from-ahead", "The store asked the source at 09:08, and the answer names 09:09.",
+         store(T7, seen=(T8, T9)), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-101-store-not-the-source", "The store has never seen this key, and the answer about the approval is not signed by the source.",
+         store(T7, seen=says(T7, listed(T7, key=OTHER))), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-102-store-asked-about-another", "The store has never seen this key, and the source speaks of another approval.",
+         store(T7, seen=says(T7, listed(T7, approval=AP2))), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-103-store-own-source", "The customer can withdraw only by telling this store, and has not done so.",
+         store(T7, seen=None, source="self"), want("stands", "not_accepted", "take")),
+        ("WD-104-store-own-source-holds-a-no", "The customer can withdraw only by telling this store, and has done so.",
+         store(T7, (), [withdrawal(T6)], seen=None, source="self"), want("withdrawing", "not_accepted", "refuse")),
+        ("WD-105-store-one-is-missing", "The source has signed that the customer has withdrawn once, and the withdrawal has not reached this store.",
+         store(T7, seen=says(T7, listed(T7, 1))), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-106-store-older-than-declared", "The answer is 61 seconds old, and it was declared that it may be one minute old.",
+         store(T7, seen=("2026-12-27T09:05:59Z", "2026-12-27T09:05:59Z"), max_age=60), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-107-store-knows-it-no-source", "No source was declared, and the store knows this key. Its first answer sells nothing.",
+         store(T7, [yes], source=None), want("unchecked", "accepted", "first_answer")),
+        ("WD-108-store-no-bound-asks-afterwards", "No bound was declared, so a withdrawal counts at once. The store asked after the request had come in, and there was none.",
+         store(T7, bound=None, seen=(T8, T8)), want("stands", "not_accepted", "take")),
     ]
 
 

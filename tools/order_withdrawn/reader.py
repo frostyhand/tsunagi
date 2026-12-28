@@ -49,17 +49,18 @@ def signed(item, by, kinds):
         return None
 
 
-def seconds(n):
-    """The declared bound in seconds, 0 when none was declared."""
+def seconds(case, name):
+    """A declared number of seconds, or None when nothing was declared."""
+    n = case[name]
     if n is None:
-        return 0
+        return None
     if isinstance(n, bool) or not isinstance(n, (int, float)) or n != n or not 0 <= n <= LONGEST or n != int(n):
-        raise ValueError("bound_seconds is not a whole number of seconds")
+        raise ValueError("%s is not a whole number of seconds" % name)
     return int(n)
 
 
 def approval_at(case, at):
-    bound, unread, known = seconds(case["bound_seconds"]), False, False
+    bound, age, unread, known = seconds(case, "bound_seconds") or 0, seconds(case, "max_age_seconds"), False, False
     for item in case["withdrawals"]:
         p = signed(item, case["customer_key"], ("withdrawal",))
         if not p or not text(p.get("approval_id"), case["approval"]["approval_id"]):
@@ -73,15 +74,26 @@ def approval_at(case, at):
             known = True
     if unread or known:
         return "unclear" if unread else "withdrawing"
-    return "stands" if heard_until(case, at, bound) else "unchecked"
+    return "stands" if nothing_unheard(case, at, bound, age) else "unchecked"
 
 
-def heard_until(case, at, bound):
-    """True when a withdrawal this reader has not heard of cannot be in effect yet: its source spoke for a time that is not
-    longer ago than the bound. When the reader asked changes nothing; what counts is the time the answer held."""
-    seen = case.get("withdrawals_seen")
-    as_of = moment(seen.get("as_of")) if isinstance(seen, dict) else None
-    return as_of is not None and (at - as_of).total_seconds() <= bound
+def nothing_unheard(case, at, bound, age):
+    """True when no withdrawal that this reader has not heard of can be in effect at `at`: it is the source itself, or the
+    source that was declared has signed that there is none, for this approval and for a time that is not too long ago."""
+    source, seen = case["withdrawal_source"], case["withdrawals_seen"]
+    if text(source, "self"):
+        return True
+    if not isinstance(source, dict) or not isinstance(seen, dict):
+        return False
+    p = signed(seen.get("answer"), source, ("withdrawal_list",))
+    if not p or not text(p.get("approval_id"), case["approval"]["approval_id"]):
+        return False
+    if isinstance(p.get("count"), bool) or p.get("count") != 0:   # the source holds one that has not reached this reader
+        return False
+    as_of, asked = moment(p.get("as_of")), moment(seen.get("asked_at"))
+    if as_of is None or asked is None or as_of > asked:   # nobody can answer for a time after the question
+        return False
+    return (at - as_of).total_seconds() <= (bound if age is None else min(bound, age))
 
 
 def agent(case):
