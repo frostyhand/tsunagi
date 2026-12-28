@@ -144,8 +144,8 @@ be read is written as not counted. Its summary and its artifact hold counts and 
 name, an address or a card. `census_test.py` tries it offline on a small registry made for the purpose.
 
 The same counts are made each week on the fixed lists of addresses in `fixed_lists.json`, beside the registry's: for now
-the list of 812 addresses that kuangmi-bit published for their census of 2026-12-21
-([a2aproject/A2A#2122](https://github.com/a2aproject/A2A/issues/2122)). A list is not copied here. It is fetched at a
+the lists that kuangmi-bit published for their censuses of 2026-12-21 (812 addresses) and 2026-12-28 (690, of which 687 are
+on the first list too) ([a2aproject/A2A#2122](https://github.com/a2aproject/A2A/issues/2122)). A list is not copied here. It is fetched at a
 fixed revision and counted only when its sha256 is the one named; every address is fetched once, whichever part lists
 it, and each part is counted on its own. The addresses of a fixed list do not move, so its line on the previous week
 shows what the cards did. Under it the summary sets the counts the list's makers published for that day beside the
