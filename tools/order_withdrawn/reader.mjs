@@ -45,16 +45,28 @@ function* from(list, signer, types) {
 }
 
 function approvalAt(c, at) {
-  const n = c.bound_seconds;
-  if (n !== null && !(typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= LONGEST)) throw new Error("no such bound");
+  const n = c.bound_seconds, age = c.max_age_seconds;
+  for (const v of [n, age]) if (v !== null && !(typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= LONGEST)) throw new Error("no such number of seconds");
   const about = [...from(c.withdrawals, c.customer_key, ["withdrawal"])]
     .filter((p) => isText(p.approval_id) && p.approval_id === c.approval.approval_id).map((p) => clock(p.withdrawn_at));
   if (about.some((t) => t !== null && t + (n ?? 0) <= at)) return "withdrawn";
   if (about.length) return about.includes(null) ? "unclear" : "withdrawing";
-  // An empty list speaks only for the time its source answered for. A withdrawal made right after that time, which nobody
-  // has told this reader of, is in effect one bound later.
-  const until = isObject(c.withdrawals_seen) ? clock(c.withdrawals_seen.as_of) : null;
-  return until !== null && until + (n ?? 0) >= at ? "stands" : "unchecked";
+  // An empty list is worth what its source said, and only for the time the source said it for. A withdrawal made right after
+  // that time, which nobody has told this reader of, is in effect one bound later.
+  const until = clearUntil(c);
+  return until !== null && until + Math.min(n ?? 0, age ?? LONGEST) >= at ? "stands" : "unchecked";
+}
+
+// the time up to which it is established that there is no withdrawal this reader does not hold, null when nothing is
+function clearUntil(c) {
+  const source = c.withdrawal_source, seen = c.withdrawals_seen;
+  if (source === undefined || seen === undefined) throw new Error("not a case");
+  if (source === "self") return Infinity;
+  if (!isObject(source) || !isObject(seen)) return null;
+  const [p] = from([seen.answer], source, ["withdrawal_list"]);
+  if (!p || p.approval_id !== c.approval.approval_id || !isText(p.approval_id) || p.count !== 0) return null;
+  const asOf = clock(p.as_of), asked = clock(seen.asked_at);
+  return asOf !== null && asked !== null && asOf <= asked ? asOf : null;
 }
 
 // what the customer has last been told about this order: that it is open (true), how it ended (false), or nothing yet

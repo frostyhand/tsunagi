@@ -21,7 +21,7 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
   kinds of store and finds that the reader does no damage and says "never" exactly where an agent can know it. At a store
   with neither a cancel nor a kept end with a read, no reader can. `order-lost-ack-v0` and `order-withdrawn-v0` rested on
   the opposite without saying so; their specifications say it now.
-- New corpus `order-withdrawn-v0` (79 cases, refereed by the board with the order corpora): the customer withdraws the approval
+- New corpus `order-withdrawn-v0` (108 cases, refereed by the board with the order corpora): the customer withdraws the approval
   while the answer to an order is missing. After that nothing goes out, the customer is told at once that the order is open and
   later how it ended, and a store looks for the key before it looks at the approval. lumirosh raised the question in
   aaif/wg-agentic-commerce#17 and found two mistakes in earlier versions of it: the agent asked first and told the customer
@@ -30,7 +30,9 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
   a reader that holds a withdrawal now stops at once and calls that time `withdrawing`, a word fed8eb-arch's question led to.
   And lumirosh asked what an empty list of withdrawals is worth: a case now names the time for which the reader's source answered
   (`withdrawals_seen`), and a reader whose information is older than the bound answers `unchecked` and looks again before it buys
-  or sells.
+  or sells. fed8eb-arch asked whose answer that is and for what: the source is declared beforehand and signs its answer, for this
+  approval, for this time and with the number of withdrawals it has, and how old an answer may be can be declared apart from the
+  bound. WD-80 to WD-108 are new, and WD-71 (a source that names a time after the question) is `unchecked` now, not `stands`.
   An implementation written here from the two specifications alone gave every expected answer of `order-withdrawn-v0` (the 55 cases
   before `unchecked`) and `order-late-arrival-v0` (41). It had to guess in ten places where another reading would have given
   another answer; both specifications now say what is meant there. No answer changed.

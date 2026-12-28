@@ -21,6 +21,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -28,9 +29,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -62,6 +76,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -69,6 +84,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -81,7 +100,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -113,6 +141,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -120,6 +149,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -132,7 +165,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -164,6 +206,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -171,9 +214,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -205,6 +261,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -212,6 +269,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -224,7 +285,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -256,6 +326,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:06:00Z",
     "role": "agent",
     "store_key": {
@@ -263,6 +334,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -275,7 +350,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:06:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:06:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "42e741193068c27d317e719d092e8b742557871f1e5791275a322811b82cc8f226a5e4319b1075b4129b40cc5c97c02337b12dfeb8e2968bbd3f140ce5436407"
+     },
      "asked_at": "2026-12-27T09:06:00Z"
     }
    },
@@ -319,6 +403,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -326,6 +411,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -338,7 +427,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -381,6 +479,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -388,6 +487,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -400,7 +503,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -443,6 +555,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -450,6 +563,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -462,7 +579,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -505,6 +631,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -512,9 +639,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -561,6 +701,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -568,6 +709,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -580,7 +725,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -623,6 +777,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -630,6 +785,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -642,7 +801,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -689,6 +857,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -696,6 +865,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -708,7 +881,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -740,6 +922,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -747,6 +930,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -759,7 +946,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -791,6 +987,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -798,9 +995,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -832,6 +1042,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -839,6 +1050,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -851,7 +1066,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -883,6 +1107,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -890,6 +1115,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -902,7 +1131,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -934,6 +1172,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:02:00Z",
     "role": "agent",
     "store_key": {
@@ -941,6 +1180,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -953,7 +1196,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:02:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:02:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "a8ce9d4ac8877f6e1eb3fdf23e4aa33b61858c0e11bf6967d53677be64d843ec83b64983be492c51e7e173a51f6b55fca2a608399e500bf4b54c5450906e8e01"
+     },
      "asked_at": "2026-12-27T09:02:00Z"
     }
    },
@@ -985,6 +1237,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -992,6 +1245,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1004,7 +1261,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1036,6 +1302,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -1043,6 +1310,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1064,7 +1335,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:07:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:07:00Z",
+       "count": 2,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "e2a384a7598d457abf4327cd454c4bb3d90ad5967e26862c9a3b453079a3f20eda26c164dfc11058351cdab9022bd48080fee97d6e6c3e5a19dc1c5228ba6b08"
+     },
      "asked_at": "2026-12-27T09:07:00Z"
     }
    },
@@ -1108,6 +1388,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1115,6 +1396,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1127,7 +1412,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1171,6 +1465,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1178,6 +1473,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1190,7 +1489,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1248,6 +1556,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1255,6 +1564,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1267,7 +1580,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1299,6 +1621,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1306,6 +1629,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1327,7 +1654,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 2,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "d872a714ac1ce5cd7278e608bb789144ab51a81b9c4dcc6babdf351c383a904aa0021f782aa648b1e5625be9bb9a6c8351861efa4d56ee0ab47131b721bc6f0d"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1370,6 +1706,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1377,6 +1714,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1389,7 +1730,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1421,6 +1771,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1428,6 +1779,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1440,7 +1795,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1472,6 +1836,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -1479,6 +1844,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1491,7 +1860,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -1535,6 +1913,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1542,6 +1921,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1554,7 +1937,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1586,6 +1978,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1593,6 +1986,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1605,7 +2002,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1637,6 +2043,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -1644,6 +2051,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1656,7 +2067,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -1680,6 +2100,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1697,6 +2118,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1709,7 +2134,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1733,6 +2167,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1743,6 +2178,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [
      {
@@ -1756,7 +2195,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1780,6 +2228,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1791,9 +2240,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1817,6 +2279,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1834,6 +2297,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1846,7 +2313,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1870,6 +2346,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1887,6 +2364,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1899,7 +2380,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1923,6 +2413,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1940,6 +2431,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -1952,7 +2447,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -1976,6 +2480,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -1986,6 +2491,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [
      {
@@ -1999,7 +2508,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2023,6 +2541,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2033,6 +2552,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [
      {
@@ -2046,7 +2569,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -2070,6 +2602,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2080,6 +2613,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [
      {
@@ -2093,7 +2630,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -2117,6 +2663,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2134,9 +2681,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -2160,6 +2720,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2177,6 +2738,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2189,7 +2754,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:08:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "67994fcad62ba20dcc29515e4c9460555f1f35b565cda284f1a1f7ed740e084091a27671517b62bb97aaef08120e6a1e703316803a7856e599bcfd089bba3100"
+     },
      "asked_at": "2026-12-27T09:08:00Z"
     }
    },
@@ -2232,6 +2806,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2239,6 +2814,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2251,7 +2830,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -2294,6 +2882,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2301,6 +2890,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2313,7 +2906,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -2356,6 +2958,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2363,6 +2966,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2375,7 +2982,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -2418,6 +3034,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2425,6 +3042,10 @@
      "kid": "store-1"
     },
     "told": "settled",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2437,7 +3058,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -2469,6 +3099,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2476,6 +3107,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2488,7 +3123,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2520,6 +3164,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2527,6 +3172,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2539,7 +3188,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -2582,6 +3240,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2589,6 +3248,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2601,7 +3264,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2645,6 +3317,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2652,6 +3325,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2664,7 +3341,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2696,6 +3382,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2703,6 +3390,10 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2715,7 +3406,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2747,6 +3447,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2754,6 +3455,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2766,7 +3471,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "cc24dbd7a8a7e3734122c809f0f149ab2bc281311c2d5a9c64fa1c2bc0f3fd66d13a6d67fbb9ce713b57e0d7c93f52d7096232d9a79f4139785453dcb700330f"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2798,6 +3512,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:03:00Z",
     "role": "agent",
     "store_key": {
@@ -2805,6 +3520,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2826,7 +3545,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 2,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "483b16808fc52e8664a08618059507f007180adc18cec79c3155a8e6b2d08e05a1621458705f75ced741a8cf678c3fd63554856acc802595f9583b188ba4fc01"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2850,6 +3578,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2867,6 +3596,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2879,7 +3612,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2903,6 +3645,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -2920,6 +3663,10 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -2932,7 +3679,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:03:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c082bc262408e30fe039f36c882cc1b2fc9bfb727f4df43461baf2c9ccaf6253ef08de88a2573ae2fdbc6d238e0253cd17c29163628d628b78fc94e6d3fd6908"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -2964,6 +3720,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -2971,9 +3728,22 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -3005,6 +3775,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3012,9 +3783,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3046,6 +3830,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3053,9 +3838,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:07:00Z"
     }
    },
@@ -3087,6 +3885,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3094,9 +3893,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:02:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:02:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "fe4a05c119077c02e0ff1bd607ef5f0f923ec8162640483754fa4c601d2647a2c0097b77495daefebe570ff5cbc79bc44d4c58b42ece7bf5917a3905d73b2c09"
+     },
      "asked_at": "2026-12-27T09:02:00Z"
     }
    },
@@ -3128,6 +3940,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:01Z",
     "role": "agent",
     "store_key": {
@@ -3135,9 +3948,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:02:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:02:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "fe4a05c119077c02e0ff1bd607ef5f0f923ec8162640483754fa4c601d2647a2c0097b77495daefebe570ff5cbc79bc44d4c58b42ece7bf5917a3905d73b2c09"
+     },
      "asked_at": "2026-12-27T09:02:00Z"
     }
    },
@@ -3169,6 +3995,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3176,6 +4003,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": null
    },
@@ -3218,6 +4049,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3225,9 +4057,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3271,6 +4116,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3278,9 +4124,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3323,6 +4182,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3330,9 +4190,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3364,6 +4237,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3371,9 +4245,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3385,7 +4272,7 @@
    }
   },
   {
-   "about": "The information is old, and there is a withdrawal in it whose bound is not over yet. A no that is held counts, however old the list is.",
+   "about": "The source's answer is from 09:00, and a withdrawal from 09:03 has reached this agent another way. Its bound is not over yet. A no that is held counts, however old the answer is.",
    "case": {
     "answers": [],
     "approval": {
@@ -3405,6 +4292,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3412,6 +4300,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -3424,7 +4316,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -3456,6 +4357,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3463,6 +4365,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -3475,7 +4381,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:02:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:02:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "a8ce9d4ac8877f6e1eb3fdf23e4aa33b61858c0e11bf6967d53677be64d843ec83b64983be492c51e7e173a51f6b55fca2a608399e500bf4b54c5450906e8e01"
+     },
      "asked_at": "2026-12-27T09:02:00Z"
     }
    },
@@ -3507,6 +4422,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3514,9 +4430,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:10:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -3548,6 +4477,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3555,9 +4485,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:09:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:09:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "818f7ff02b80d3ae7d9b718386c2257977595e6edf7eb607d9ca4bea494959c4e4f80b91bfabc506500fa5bd82ee6206bf8d8d36261b9e880ffbe107aa49740e"
+     },
      "asked_at": "2026-12-27T09:09:00Z"
     }
    },
@@ -3589,6 +4532,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3596,9 +4540,22 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": null,
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": null,
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "e325ff5857f06d6570a86d7cfb5cfa2ed1e62c11eb05273afc2cc4c749d57cb7a29cd0988394e85ec9f3a90f5cffde4cf4b265f5ce7ea4d89db5219c245cdb05"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
@@ -3630,6 +4587,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3637,6 +4595,10 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [
      {
       "payload": {
@@ -3649,7 +4611,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3661,7 +4632,7 @@
    }
   },
   {
-   "about": "The source's clock is a minute ahead of the agent's. That is not old.",
+   "about": "The answer names a time one minute after the question. No source knows what will be withdrawn in the next minute, so the two clocks do not agree, and nobody can say how old this answer is.",
    "case": {
     "answers": [],
     "approval": {
@@ -3681,6 +4652,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:10:00Z",
     "role": "agent",
     "store_key": {
@@ -3688,16 +4660,29 @@
      "kid": "store-1"
     },
     "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:11:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:11:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "9fc8dbcc6dae710b66317a29765e16530612eec25e25b98f46f0555c71dbe128a4f29e8dc52ee9e11b6c35bedddbbcc8a4caec94a82090d8a97029d861e0ba00"
+     },
      "asked_at": "2026-12-27T09:10:00Z"
     }
    },
    "name": "WD-71-source-clock-ahead",
    "want": {
-    "approval": "stands",
-    "next": "ask_first",
+    "approval": "unchecked",
+    "next": "check_approval",
     "outcome": "unknown"
    }
   },
@@ -3722,6 +4707,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "now": "2026-12-27T09:07:00Z",
     "role": "agent",
     "store_key": {
@@ -3729,9 +4715,22 @@
      "kid": "store-1"
     },
     "told": "open",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3755,6 +4754,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3766,9 +4766,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3792,6 +4805,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3803,9 +4817,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:02:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:02:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "fe4a05c119077c02e0ff1bd607ef5f0f923ec8162640483754fa4c601d2647a2c0097b77495daefebe570ff5cbc79bc44d4c58b42ece7bf5917a3905d73b2c09"
+     },
      "asked_at": "2026-12-27T09:02:00Z"
     }
    },
@@ -3829,6 +4856,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3840,9 +4868,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:07:00Z"
     }
    },
@@ -3866,6 +4907,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3883,9 +4925,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3909,6 +4964,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3925,6 +4981,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [],
     "withdrawals_seen": null
@@ -3949,6 +5009,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [
      {
       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -3966,9 +5027,22 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
     "withdrawals": [],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:00:00Z"
     }
    },
@@ -3980,7 +5054,7 @@
    }
   },
   {
-   "about": "The store's information is old, and the customer's no is in it.",
+   "about": "The store's answer from the source is old, and the customer's no has reached the store another way.",
    "case": {
     "approval": {
      "approval_id": "ap-2026-12-27-001",
@@ -3992,6 +5066,7 @@
      "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
      "kid": "customer-1"
     },
+    "max_age_seconds": null,
     "record": [],
     "request": {
      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
@@ -4002,6 +5077,10 @@
     "store_key": {
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
     },
     "withdrawals": [
      {
@@ -4015,7 +5094,16 @@
      }
     ],
     "withdrawals_seen": {
-     "as_of": "2026-12-27T09:00:00Z",
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:00:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "3d546e12f317653b8f61b9d91cec514b3c5a6f591530aa75f9997ebf78b8de598676440ccf63f3b2876a14493c92928944c338e0148374545f5462f001c81704"
+     },
      "asked_at": "2026-12-27T09:03:00Z"
     }
    },
@@ -4023,6 +5111,1555 @@
    "want": {
     "approval": "withdrawing",
     "next": "refuse",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "An answer names the declared source and says that nobody has withdrawn, but another key signed it.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "309a2351519d78e2632a6b1ea54dfb778e9891ffeee0aacdad482fe81949d669d8228fedaa5e5b976c6e2115dd0e842eac04d36c51429ee6559cea4931466c00"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-80-not-the-source",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store has signed that nobody has withdrawn. The source that was declared for this approval is somebody else.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "store-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "0c42bef24da4c28200f586c0e86cdf9eb3c1376f71b325cb717e3970f58cea2515f42af7770305bfd19168a000c1f021aeea16d10fb50a66e1fbe49862f1e305"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-81-the-store-says-so",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source has signed that nobody has withdrawn, but it speaks of another approval.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-002",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dbcd6404b2ec381ee50e92c8f4b9f783fb1f5c0b61c4f0d8cfa2403425d70966594ae3809436a12a0e934347230ee8b529af1d61b841d3d8541bf3266e17e404"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-82-asked-about-another",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "Somebody has signed that nobody has withdrawn, and no source was declared for this approval. Nobody knows whether the customer withdraws there.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": null,
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-83-no-source-declared",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The customer can withdraw only by telling this agent, and has not done so. There is nobody else to ask.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": "self",
+    "withdrawals": [],
+    "withdrawals_seen": null
+   },
+   "name": "WD-84-own-source",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The customer can withdraw only by telling this agent, and has done so.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": "self",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:07:00Z"
+      },
+      "sig_hex": "aa40d21d700a620fddb75f2cb048a767895ea3f304869aea1d76f9f1efdde1c70ab3a797d544cc11ec4489a61f121ea1e77c4765738680499e407301ef364708"
+     }
+    ],
+    "withdrawals_seen": null
+   },
+   "name": "WD-85-own-source-holds-a-no",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source has signed that the customer has withdrawn once. The withdrawal itself has not reached this agent.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-86-one-is-missing",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source has signed that the customer has withdrawn once. The only withdrawal this agent holds is not signed by the customer.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "99a6e0a498f7d763c7b3d9ff1fdede6343e404c6462ca19eca35b6412a810e185bf9eaa2d72a62a85b82190577d66848c4f402de4e2dd6c5ebe8ef94b6c20c07"
+     }
+    ],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "dc99026dce5a140e9d94df9762effef1fa63893c76fcd9e8920f3e216517db61e46e0365ee1c5801d6032edfdd692ebf691841b2a5037cd6865f6593d60b0d01"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-87-one-does-not-verify",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "At 09:06 the source had none. At 09:07 the customer withdrew, and this agent holds it.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:07:00Z"
+      },
+      "sig_hex": "aa40d21d700a620fddb75f2cb048a767895ea3f304869aea1d76f9f1efdde1c70ab3a797d544cc11ec4489a61f121ea1e77c4765738680499e407301ef364708"
+     }
+    ],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:06:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "c2c0f1d10f3d7550bfdb3194e9b9cfb58377e9f773bdf9cf7abddc46086de40ef453d88b7353c2bf7da48c9af1f0b6d34780d15907769b7fce05321238bc0605"
+     },
+     "asked_at": "2026-12-27T09:06:00Z"
+    }
+   },
+   "name": "WD-88-newer-than-the-answer",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source's answer does not say how many withdrawals it has.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "f33a590ad1dda36b53d00856e01d2fd8f062e7284c2b7bd7dc7d32375f6700631e97d591b5c46369255b781d5a7b0c26f1c80016cebc35bd5068413c8e0d6d05"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-89-no-count",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The answer is two minutes old. That is within the bound, but it was declared that an answer may be one minute old at the most.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": 60,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
+   },
+   "name": "WD-90-older-than-declared",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The answer is two minutes old, and it was declared that it may be two minutes old.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": 120,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
+   },
+   "name": "WD-91-exactly-as-old-as-declared",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "It was declared that an answer may be an hour old, and this one is seven minutes old. The bound is five minutes, so a withdrawal that nobody has told this agent of may be in effect.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": 3600,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:03:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "cc24dbd7a8a7e3734122c809f0f149ab2bc281311c2d5a9c64fa1c2bc0f3fd66d13a6d67fbb9ce713b57e0d7c93f52d7096232d9a79f4139785453dcb700330f"
+     },
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
+   },
+   "name": "WD-92-declared-longer-than-the-bound",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "It was declared that an answer may be an hour old, and no bound was declared. A withdrawal made a minute ago is in effect already.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": null,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": 3600,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:09:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "818f7ff02b80d3ae7d9b718386c2257977595e6edf7eb607d9ca4bea494959c4e4f80b91bfabc506500fa5bd82ee6206bf8d8d36261b9e880ffbe107aa49740e"
+     },
+     "asked_at": "2026-12-27T09:09:00Z"
+    }
+   },
+   "name": "WD-93-an-age-and-no-bound",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store says that it has no order, and the answer about the approval is not signed by the source.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-27T09:09:00Z",
+       "found": false,
+       "kid": "store-1",
+       "order_key": "ok-7f3a91c2",
+       "type": "lookup"
+      },
+      "sig_hex": "bf616ffdae0e42b13351c052bd76047f375ed56a088b54ae3087d877a239cb78bec58d184be768518e6d1604ccac8391d35b32dfbdb2d0deb431b431d5aef307"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "309a2351519d78e2632a6b1ea54dfb778e9891ffeee0aacdad482fe81949d669d8228fedaa5e5b976c6e2115dd0e842eac04d36c51429ee6559cea4931466c00"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-94-none-and-not-the-source",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The receipt is there, and no source was declared. Nothing is left to send. Reading what has happened needs no approval.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-27T09:00:00Z",
+       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+       "kid": "store-1",
+       "order_id": "o-1001",
+       "order_key": "ok-7f3a91c2",
+       "type": "receipt"
+      },
+      "sig_hex": "4640a61fa5e34f99d573e952d513561ec74d2f586a4a507438bee2eada1b1a551e27476811798edc90395968fdf0c0bc0c870c9f73113f7231c178790a109401"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": null,
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-95-receipt-and-no-source",
+   "want": {
+    "approval": "unchecked",
+    "next": "nothing",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "No source was declared, and this agent holds the customer's withdrawal. The customer signed it, and that is enough.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": null,
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ],
+    "withdrawals_seen": null
+   },
+   "name": "WD-96-a-no-and-no-source",
+   "want": {
+    "approval": "withdrawn",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source has signed the same members, but as a lookup and not as a list of withdrawals.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "lookup"
+      },
+      "sig_hex": "2730405e3ef16d6122c9c6327d9f297de83ea9c408a8c1202a2d6b62b2f20140ed368937d1123695682b35661f9a94c47356946724d9ef10ef94b98578785e04"
+     },
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-97-signed-as-something-else",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The answer names a time, and the agent has not written down when it asked. It cannot tell whether that time had come.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:10:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "5e2a0cc02982f8d7898a24649af2518bb1d3bb731f5ea42abee62f3a38903f3cc54ede0b5909e76fe719bdbdeae8edb386ed810635f29bfae110f1c0edfeb106"
+     },
+     "asked_at": null
+    }
+   },
+   "name": "WD-98-no-time-of-asking",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The request came in at 09:07, the store asked the source at 09:08, and the answer is for 09:08.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
+   },
+   "name": "WD-99-store-asks-afterwards",
+   "want": {
+    "approval": "stands",
+    "next": "take",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store asked the source at 09:08, and the answer names 09:09.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:09:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "818f7ff02b80d3ae7d9b718386c2257977595e6edf7eb607d9ca4bea494959c4e4f80b91bfabc506500fa5bd82ee6206bf8d8d36261b9e880ffbe107aa49740e"
+     },
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
+   },
+   "name": "WD-100-store-answer-from-ahead",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store has never seen this key, and the answer about the approval is not signed by the source.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:07:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "82a3353850e8bb672c555e93cee8c1ccc715d43739c94891402dfac3d22721fff275e280192049b0f85743612a1fec43d05b5b4076464c035e1041ae07533705"
+     },
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-101-store-not-the-source",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store has never seen this key, and the source speaks of another approval.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-002",
+       "as_of": "2026-12-27T09:07:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "95154e09d7f0ad08c05d9bd1f73b955ec31cd66c63a9e91a54ea11ab82cdc98fc393142ba2e393b66b81d75293a9f9744e8e049dea53759bd4ad47fe0d75b80c"
+     },
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-102-store-asked-about-another",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The customer can withdraw only by telling this store, and has not done so.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": "self",
+    "withdrawals": [],
+    "withdrawals_seen": null
+   },
+   "name": "WD-103-store-own-source",
+   "want": {
+    "approval": "stands",
+    "next": "take",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The customer can withdraw only by telling this store, and has done so.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": "self",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:06:00Z"
+      },
+      "sig_hex": "2ad80ad4137de5a346b69915f36d3415833598e067cddf6c385bd104f5dbd83b37fde684823993682197747bfa8cc1264d22dc90075e2b43b04b8138f5ea9503"
+     }
+    ],
+    "withdrawals_seen": null
+   },
+   "name": "WD-104-store-own-source-holds-a-no",
+   "want": {
+    "approval": "withdrawing",
+    "next": "refuse",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The source has signed that the customer has withdrawn once, and the withdrawal has not reached this store.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:07:00Z",
+       "count": 1,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "f84296f1a068c627edc8eb51aab0634668a6b89fcd8d38f88d053b73aa56e78c30efcc244693ab801c3d91957f8e3da487734b4685958284e45e4060c0d6bc08"
+     },
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-105-store-one-is-missing",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The answer is 61 seconds old, and it was declared that it may be one minute old.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": 60,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:05:59Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "8772527a9cdfc6e680d616a6b2562f87bfe27a9918432556d4c16cc2d8be495d35543b6cf2adc3af4aa530d295ce8366c025d7ddda510a576d861f841f486b0a"
+     },
+     "asked_at": "2026-12-27T09:05:59Z"
+    }
+   },
+   "name": "WD-106-store-older-than-declared",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "No source was declared, and the store knows this key. Its first answer sells nothing.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "accepted"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": null,
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:07:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "19cefb4ee5dd06e0d85bbc46cdc9d98148f7fb709e6cc5f4a27bdfee50bc4a815cbb3a0d7b12a455d6283610db179c651d69fd6b2e77cf64674327c86f7a830e"
+     },
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-107-store-knows-it-no-source",
+   "want": {
+    "approval": "unchecked",
+    "next": "first_answer",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "No bound was declared, so a withdrawal counts at once. The store asked after the request had come in, and there was none.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": null,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "max_age_seconds": null,
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawal_source": {
+     "ed25519_public_hex": "368c02b609810299e232921de485c42966b0d7adec1f75a11d14aa1c5b6df059",
+     "kid": "source-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "answer": {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "as_of": "2026-12-27T09:08:00Z",
+       "count": 0,
+       "kid": "source-1",
+       "type": "withdrawal_list"
+      },
+      "sig_hex": "6dd62f59ed4651c2fd8b3d25d17a51c2ba913408b9e093b92513aab8db6766a0109b8b0e24defdd77784f7c404addfb60cbf8a4b2e30138bffe0b0b642ab950a"
+     },
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
+   },
+   "name": "WD-108-store-no-bound-asks-afterwards",
+   "want": {
+    "approval": "stands",
+    "next": "take",
     "outcome": "not_accepted"
    }
   }
