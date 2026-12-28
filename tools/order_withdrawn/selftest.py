@@ -44,10 +44,13 @@ WRONG = (
     ("a withdrawal counts from the moment it was made", ">= bound:", ">= 0:"),
     ("a withdrawal counts only after its bound has passed", ">= bound:", "> bound:"),
     ("without a declared bound a withdrawal never counts", "    if n is None:\n        return 0", "    if n is None:\n        return LONGEST"),
-    ("a withdrawal without a readable time does not exist", 'return "unclear" if unread else "stands"', 'return "stands"'),
+    ("a withdrawal without a readable time does not exist", 'return "unclear" if unread else', 'return "stands" if unread and not known else'),
+    ("until the bound is over the agent may still buy, although it holds the customer's no", '"withdrawing" if known else "stands"', '"stands"'),
+    ("until the bound is over a withdrawal without a readable time is settled", '"unclear" if unread else "withdrawing" if known', '"withdrawing" if known else "unclear" if unread'),
+    ("a withdrawal dated later than the reader's clock does not exist yet", "        else:\n            known = True", "        elif said <= at:\n            known = True"),
+    ("what is known but not yet in effect is called withdrawn", '"withdrawing" if known else', '"withdrawn" if known else'),
     ("one unreadable withdrawal hides the others", "            unread = True", '            return "unclear"'),
-    ("only the first withdrawal in the list counts", "        elif (at - said).total_seconds() >= bound:\n            return \"withdrawn\"",
-     "        else:\n            return \"withdrawn\" if (at - said).total_seconds() >= bound else \"stands\""),
+    ("only the first withdrawal in the list counts", "        else:\n            known = True", "        else:\n            return \"withdrawing\""),
     ("a withdrawal of any approval will do", 'not text(p.get("approval_id"), case["approval"]["approval_id"])', "False"),
     ("any signature will do", "key.verify(bytes", "max(bytes"),
     ("a not found from before the last attempt counts", ' and p["as_of"] > last', ""),
@@ -58,6 +61,7 @@ WRONG = (
     ("an answer for any key will do", 'not text(p.get("order_key"), ap["order_key"])', "False"),
     ("a receipt for any items will do", 'not text(p.get("items_digest"), ap["items_digest"])', "False"),
     ("a request that never left is unknown", 'if a.get("transport") in ("sent", "timeout")', "if True"),
+    ("the store goes on selling until the bound is over", '"take" if state == "stands" else "refuse"', '"take" if state in ("stands", "withdrawing") else "refuse"'),
     ("the store looks at the approval before the key", "    known = [r for r in", '    if state != "stands":\n        return {"approval": state, "outcome": "not_accepted", "next": "refuse"}\n    known = [r for r in'),
     ("the store sells under a key it has never seen, whatever the customer said", '"take" if state == "stands" else "refuse"', '"take"'),
     ("the store refuses every repeat after a withdrawal", 'else "first_answer"', 'else "first_answer" if state == "stands" else "refuse"'),
@@ -138,7 +142,7 @@ def main():
     with open(CORPUS, encoding="utf-8") as f:
         C = json.load(f)
     want = {c["name"]: c["want"] for c in C["cases"]}
-    t("the corpus holds 47 cases", len(C["cases"]) == len(want) == 47)
+    t("the corpus holds 55 cases", len(C["cases"]) == len(want) == 55)
     t("python reader: every case", all(answer(reader.read, c["case"]) == c["want"] for c in C["cases"]))
     t("javascript reader: every case", javascript([{"name": c["name"], "case": c["case"]} for c in C["cases"]]) == want)
     t("nothing goes out after a withdrawal: no case expects it", not any(

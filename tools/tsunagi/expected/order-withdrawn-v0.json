@@ -169,7 +169,7 @@
    }
   },
   {
-   "about": "The customer has withdrawn, but the declared bound is not over yet.",
+   "about": "The declared bound is not over yet, but this agent already holds the withdrawal. It asks, and sends nothing.",
    "case": {
     "answers": [],
     "approval": {
@@ -210,8 +210,8 @@
    },
    "name": "WD-05-inside-the-bound",
    "want": {
-    "approval": "stands",
-    "next": "ask_first",
+    "approval": "withdrawing",
+    "next": "tell_and_ask",
     "outcome": "unknown"
    }
   },
@@ -1348,7 +1348,7 @@
    }
   },
   {
-   "about": "The store offers no read, and the bound of the withdrawal is not over yet.",
+   "about": "The store offers no read, and the bound of the withdrawal is not over yet. Nothing goes out: this agent knows that the customer has said no.",
    "case": {
     "answers": [],
     "approval": {
@@ -1389,8 +1389,8 @@
    },
    "name": "WD-27-no-read-inside-the-bound",
    "want": {
-    "approval": "stands",
-    "next": "send_same_key",
+    "approval": "withdrawing",
+    "next": "tell_customer",
     "outcome": "unknown"
    }
   },
@@ -1820,7 +1820,7 @@
    }
   },
   {
-   "about": "The store has never seen this key, and the bound of the withdrawal is not over yet.",
+   "about": "The bound of the withdrawal is not over yet, but this store already holds it. It has never seen this key, and does not take it.",
    "case": {
     "approval": {
      "approval_id": "ap-2026-12-27-001",
@@ -1857,8 +1857,8 @@
    },
    "name": "WD-37-store-inside-the-bound",
    "want": {
-    "approval": "stands",
-    "next": "take",
+    "approval": "withdrawing",
+    "next": "refuse",
     "outcome": "not_accepted"
    }
   },
@@ -2269,7 +2269,7 @@
    }
   },
   {
-   "about": "The agent said that this is open while the bound was not over yet. The approval stands until then, so it may still ask and send.",
+   "about": "The customer has been told that this is open, and the bound is not over yet. The agent goes on asking, and does not say it again.",
    "case": {
     "answers": [],
     "approval": {
@@ -2310,8 +2310,8 @@
    },
    "name": "WD-46-told-too-early",
    "want": {
-    "approval": "stands",
-    "next": "ask_first",
+    "approval": "withdrawing",
+    "next": "ask",
     "outcome": "unknown"
    }
   },
@@ -2359,6 +2359,408 @@
    "want": {
     "approval": "unclear",
     "next": "ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "Inside the bound the store says that it has no order. The agent holds the customer's no, so it does not order again. The customer is told that nothing was bought.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-27T09:03:00Z",
+       "found": false,
+       "kid": "store-1",
+       "order_key": "ok-7f3a91c2",
+       "type": "lookup"
+      },
+      "sig_hex": "6a48b05bca02a1b7a1b935cfb16ca59017390e6f97073048e26262ec651c84c7d7f2d70f51f3d76731bd244693bd9aa78e14fecad48d150a46ec17fc88341e00"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-48-none-inside-the-bound",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_result",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "Inside the bound the receipt arrives. The order was accepted and stays accepted, and the customer is told so.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-27T09:00:00Z",
+       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+       "kid": "store-1",
+       "order_id": "o-1001",
+       "order_key": "ok-7f3a91c2",
+       "type": "receipt"
+      },
+      "sig_hex": "4640a61fa5e34f99d573e952d513561ec74d2f586a4a507438bee2eada1b1a551e27476811798edc90395968fdf0c0bc0c870c9f73113f7231c178790a109401"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-49-receipt-inside-the-bound",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_result",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The bound is not over yet, the store offers no read, and the customer has been told that this is open. Nothing is left for the agent to do.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": false,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "open",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-50-told-inside-the-bound",
+   "want": {
+    "approval": "withdrawing",
+    "next": "nothing",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The withdrawal the agent holds is dated later than the agent's clock. The customer has said no all the same.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": null,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:07:00Z"
+      },
+      "sig_hex": "aa40d21d700a620fddb75f2cb048a767895ea3f304869aea1d76f9f1efdde1c70ab3a797d544cc11ec4489a61f121ea1e77c4765738680499e407301ef364708"
+     }
+    ]
+   },
+   "name": "WD-51-dated-ahead",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "Withdrawn twice, once without a readable time and once with the bound still running. It may already have taken effect.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:03:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "this morning"
+      },
+      "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
+     },
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-52-unreadable-and-inside",
+   "want": {
+    "approval": "unclear",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The first request was accepted, the store holds a withdrawal whose bound is not over yet, and the same request came again. The first answer again.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "accepted"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:03:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-53-store-knows-it-inside",
+   "want": {
+    "approval": "withdrawing",
+    "next": "first_answer",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The first request is still running, and the store holds a withdrawal whose bound is not over yet.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "running"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:03:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ]
+   },
+   "name": "WD-54-store-busy-inside",
+   "want": {
+    "approval": "withdrawing",
+    "next": "still_running",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The customer has been told that this is open, and has not withdrawn. The approval stands, so the agent may still ask and send.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "open",
+    "withdrawals": []
+   },
+   "name": "WD-55-told-and-stands",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
     "outcome": "unknown"
    }
   }

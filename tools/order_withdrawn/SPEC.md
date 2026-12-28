@@ -20,6 +20,13 @@ that it has already accepted, and the agent reads that as "not bought". So the s
 fed8eb-arch asked in the same thread that the outcome of the order and the state of the approval stay two separate facts.
 That is why an answer here names both.
 
+lumirosh then wrote down an order of events that falls between this corpus and `tools/order_late_arrival/SPEC.md`. The customer
+withdraws, with a declared bound of five minutes. Two minutes later the store says that it has no order. Until then this corpus
+let the agent order again, because the bound was not over, while it held the customer's signed no. Now a reader that holds a
+withdrawal stops at once, and the bound says from when on everybody else has to know it too. fed8eb-arch asked that these two
+stay apart: when this participant could use the withdrawal, and when the others could. So the answer has a word of its own for
+the time in between.
+
 The other order corpora say what an agent knows after a lost answer (`tools/order_lost_ack/SPEC.md`) and what a store
 still remembers (`tools/order_forgotten_key/SPEC.md`). Here the store remembers every key, and a request that has not arrived
 when the store is asked does not arrive later, so that a case is about the withdrawal alone. When it can still arrive, "no order"
@@ -38,7 +45,9 @@ Read on 2026-12-27.
 - AP2, and MPP in its core text: no read for a lost answer was found. x402 leads back to one by sending the same payment
   again. `can_ask` below is false for such a store.
 - A withdrawal with a declared bound, which takes effect at the end of that bound and not before, is C4 of
-  aaif/wg-agentic-commerce#12.
+  aaif/wg-agentic-commerce#12: until then the principal answers for what the agent does, and from then on every conforming
+  check refuses. That end is where `withdrawn` begins here. What somebody does who already holds the withdrawal before it,
+  C4 does not say.
 
 ## Inputs
 
@@ -48,10 +57,10 @@ Both roles:
 
 - `approval`: `{approval_id, order_key, items_digest}`. One approval of one order by the customer.
 - `store_key`, `customer_key`: `{kid, ed25519_public_hex}`, each known to the reader beforehand.
-- `bound_seconds`: how long after a withdrawal it takes effect at the latest, as declared beforehand, a whole number from 0
+- `bound_seconds`: how long after a withdrawal everybody knows of it at the latest, as declared beforehand, a whole number from 0
   to 3162240000, or null when nothing was declared.
 - `withdrawals`: a list of `{payload, sig_hex}`. A payload is `{type: "withdrawal", kid, approval_id, withdrawn_at}`, signed
-  by the customer.
+  by the customer. Each one in the list has reached this reader: it is not a list of what somebody else may know.
 
 The agent:
 
@@ -86,6 +95,7 @@ payload's canonical JSON: keys sorted, no spaces, UTF-8.
    `withdrawn_at`, or at `withdrawn_at` when no bound was declared.
    - `withdrawn` when one has taken effect at that moment or before it;
    - otherwise `unclear` when one that counts has no time as its `withdrawn_at`;
+   - otherwise `withdrawing` when there is one at all: this reader knows of it, and somebody else may not know of it yet;
    - otherwise `stands`.
 3. `outcome`, what became of the first request, for the agent. An answer is about this order when its `order_key` is the
    approval's and, for a receipt or a refusal, its `items_digest` too. An attempt left the agent when its `transport` is
@@ -124,16 +134,23 @@ The answer for a case is `{approval, outcome, next}`.
 a store that no longer lets the caller read it says that, not that there is no order. fed8eb-arch pointed this out and had the
 store's half of these rules in a check of their own before this file was finished.
 
-`unclear` is treated like `withdrawn` wherever something could be bought. The customer has said no; only the time is missing.
+`unclear` and `withdrawing` are treated like `withdrawn` wherever something could be bought. The customer has said no; in the
+first only the time is missing, and in the second only the others may not have heard it.
+
+What `withdrawing` and `withdrawn` keep apart is who answers for an order that went out earlier. Until the end of the bound a
+store that had not heard of the withdrawal took the order under an approval that still counted. After it nobody can say that.
+This corpus names the moment and does not decide who pays.
 
 ## Who else has run it
 
 lumirosh ran both readers of this corpus and says so in aaif/wg-agentic-commerce#17: at commit adee900, with the first 39
-cases, and at 6e34106, 47 of 47. What came out of that is in the cases: seven of the 47 have another answer since then.
+cases, and at 6e34106, 47 of 47. What came out of that is in the cases: seven of the 47 had
+another answer after that. The order of events about the bound changed four more on 2026-12-28 (WD-05, WD-27, WD-37 and WD-46)
+and brought WD-48 to WD-55. Before that date `withdrawing` did not exist, and `stands` stood in its place.
 
 ## What a pass shows
 
-That the checker, on these cases, sends nothing after a withdrawal has taken effect, gives the open question back to the
+That the checker, on these cases, sends nothing once it holds a withdrawal, gives the open question back to the
 customer at once, goes on asking where asking is possible, says how it ended, reads a withdrawal by its declared bound, and
 answers a known key with its first answer whatever has happened to the approval since. It does not show that a store or an agent behaves like this, that a bound was really declared, nor anything
 about cases this corpus does not contain.

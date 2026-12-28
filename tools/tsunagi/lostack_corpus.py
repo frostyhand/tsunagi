@@ -39,7 +39,7 @@ it.
 
 order-withdrawn-v0 (since 2026-12-28, tools/order_withdrawn/SPEC.md) is about a customer who withdraws the approval while the
 answer is missing, for the agent and for the store. The same batch, the same comparison, and an answer of {"approval",
-"outcome", "next"}. A pass shows that the checker, on these cases, sends nothing after a withdrawal has taken effect, tells
+"outcome", "next"}. A pass shows that the checker, on these cases, sends nothing once it holds a withdrawal, tells
 the customer at once that an order is still open and once more how it ended, goes on asking where it can, reads a withdrawal
 by its declared bound, and gives a key the store knows its first answer.
 
@@ -60,7 +60,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORPORA = {"order-lost-ack-v0": 10, "order-second-approval-v0": 8, "order-same-key-v0": 56,
            "order-forgotten-key-v0": 26, "order-second-answer-v0": 105,
-           "order-withdrawn-v0": 47, "order-record-holder-v0": 22, "order-late-arrival-v0": 41}
+           "order-withdrawn-v0": 55, "order-record-holder-v0": 22, "order-late-arrival-v0": 41}
 FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
                                "613ea6c350eb62599369b12c92025fc09029a4e268be1c3872d7ee7243c19835"),
          "order-second-approval-v0": ("order-second-approval-v0.json",
@@ -72,7 +72,7 @@ FILES = {"order-lost-ack-v0": ("order-lost-ack-v0.json",
          "order-second-answer-v0": ("order-second-answer-v0.json",
                                     "24d75b7e5a21a7b307a1596514c373dec9585160c7e914d85a72b87e17305a79"),
          "order-withdrawn-v0": ("order-withdrawn-v0.json",
-                                "a7ef691a85640838aa9b363a5326d31a7e65fa933edf1fde8d0d21005f5b3d52"),
+                                "c251cb428b4d34cdc6a4a09332de934c68fd855db5da5dc63d1135836fa62548"),
          "order-record-holder-v0": ("order-record-holder-v0.json",
                                     "4eec05b2da04b3ec497b164696186bd0f346b31a9c81040984eb2fabeca35822"),
          "order-late-arrival-v0": ("order-late-arrival-v0.json",
@@ -95,7 +95,7 @@ VERDICT_WORDS = ("same_answer", "refused_named", "refused_unnamed", "refused_lea
                  "wrong_answer", "not_expressible")
 MEANS_WORDS = ("answered", "first_answer", "still_running", "key_used_elsewhere", "key_missing", "already_taken",
                "attempt_failed", "rejected", "not_taken", "unconfirmed", "spent_or_unknown", "no_answer", "unclear")
-APPROVAL_WORDS = ("stands", "withdrawn", "unclear")
+APPROVAL_WORDS = ("stands", "withdrawing", "withdrawn", "unclear")
 HOLDER_WORDS = ("returned", "not_found", "no_answer")
 OUTCOME_WORDS = ("accepted", "never", "open")
 FIRST = {"order-lost-ack-v0": STATE_WORDS, "order-second-approval-v0": STATE_WORDS, "order-same-key-v0": VERDICT_WORDS,
