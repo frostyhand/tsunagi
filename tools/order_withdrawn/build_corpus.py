@@ -25,6 +25,7 @@ ITEMS = "sha256:" + hashlib.sha256(b"1 margherita pizza, 1 cola, deliver to tabl
 ITEMS2 = "sha256:" + hashlib.sha256(b"2 margherita pizza, 1 cola, deliver to table 4").hexdigest()
 KEY, AP, AP2 = "ok-7f3a91c2", "ap-2026-12-27-001", "ap-2026-12-27-002"
 FIVE_MINUTES = 300
+FRESH = object()   # the reader asked at this very moment, and the answer held at this very moment
 
 
 def signed(payload, key=None):
@@ -57,19 +58,21 @@ def public(kid, key):
     return {"kid": kid, "ed25519_public_hex": key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()}
 
 
-def common(role, withdrawals, bound):
+def common(role, withdrawals, bound, seen):
     return {"role": role, "approval": {"approval_id": AP, "order_key": KEY, "items_digest": ITEMS},
             "store_key": public("store-1", STORE), "customer_key": public("customer-1", CUSTOMER),
-            "bound_seconds": bound, "withdrawals": list(withdrawals)}
+            "bound_seconds": bound, "withdrawals": list(withdrawals),
+            "withdrawals_seen": None if seen is None else {"asked_at": seen[0], "as_of": seen[1]}}
 
 
-def agent(now, attempts, withdrawals=(), answers=(), can_ask=True, bound=FIVE_MINUTES, told="nothing"):
-    return dict(common("agent", withdrawals, bound), now=now, can_ask=can_ask, told=told, answers=list(answers),
+def agent(now, attempts, withdrawals=(), answers=(), can_ask=True, bound=FIVE_MINUTES, told="nothing", seen=FRESH):
+    return dict(common("agent", withdrawals, bound, (now, now) if seen is FRESH else seen), now=now, can_ask=can_ask, told=told, answers=list(answers),
                 attempts=[{"sent_at": at, "transport": how} for at, how in attempts])
 
 
-def store(received, record=(), withdrawals=(), items=ITEMS, bound=FIVE_MINUTES):
-    return dict(common("store", withdrawals, bound), request={"order_key": KEY, "items_digest": items, "received_at": received},
+def store(received, record=(), withdrawals=(), items=ITEMS, bound=FIVE_MINUTES, seen=FRESH):
+    return dict(common("store", withdrawals, bound, (received, received) if seen is FRESH else seen),
+                request={"order_key": KEY, "items_digest": items, "received_at": received},
                 record=[{"order_key": k, "items_digest": i, "result": r} for k, i, r in record])
 
 
@@ -84,6 +87,7 @@ def cases():
     lost, twice = [(T0, "timeout")], [(T0, "timeout"), (T3, "timeout")]
     no = withdrawal(T1)                        # takes effect at 09:06
     yes, had, run = (KEY, ITEMS, "accepted"), (KEY, ITEMS, "refused"), (KEY, ITEMS, "running")
+    old = (T0, T0)                             # looked at 09:00, and an answer from 09:00
     return [
         ("WD-01-lost", "No answer came back, and the approval stands. Ask first, then the same request.",
          agent(NOW, lost), want("stands", "unknown", "ask_first")),
@@ -195,6 +199,54 @@ def cases():
          store(T3, [run], [no]), want("withdrawing", "unknown", "still_running")),
         ("WD-55-told-and-stands", "The customer has been told that this is open, and has not withdrawn. The approval stands, so the agent may still ask and send.",
          agent(NOW, lost, told="open"), want("stands", "unknown", "ask_first")),
+        ("WD-56-looked-too-long-ago", "The customer withdrew at 09:01, with a bound of five minutes, and at 09:07 this agent has not heard of it. Its list is empty, but it speaks for 09:00 only. The agent checks again before it sends.",
+         agent(T7, lost, seen=old), want("unchecked", "unknown", "check_approval")),
+        ("WD-57-new-check-old-answer", "The agent asked for withdrawals at 09:07 and was given an answer from 09:00. The check is new and the information is old.",
+         agent(T7, lost, seen=(T7, T0)), want("unchecked", "unknown", "check_approval")),
+        ("WD-58-old-check-within-the-bound", "The agent asked at 09:02, and the answer held at 09:02. A withdrawal made after that is not in effect before 09:07.",
+         agent(T7, lost, seen=(T2, T2)), want("stands", "unknown", "ask_first")),
+        ("WD-59-one-second-too-old", "The answer held one second more than the bound ago.",
+         agent("2026-12-27T09:07:01Z", lost, seen=(T2, T2)), want("unchecked", "unknown", "check_approval")),
+        ("WD-60-nobody-looked", "The list of withdrawals is empty because nobody has looked.",
+         agent(NOW, lost, seen=None), want("unchecked", "unknown", "check_approval")),
+        ("WD-61-none-and-unchecked", "The store says that it has no order, and the agent's information about the approval is older than the bound. A repeat would be the first purchase, so it checks first.",
+         agent(T7, lost, (), [lookup(False, T6)], seen=old), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-62-accepted-and-unchecked", "The receipt is there. Nothing is left to send, so nothing is left to check.",
+         agent(T7, lost, (), [receipt(T0)], seen=old), want("unchecked", "accepted", "nothing")),
+        ("WD-63-refused-and-unchecked", "The store refused. Nothing is left to send, so nothing is left to check.",
+         agent(T7, lost, (), [refusal(T0)], seen=old), want("unchecked", "refused", "nothing")),
+        ("WD-64-no-read-and-unchecked", "The store offers no read, and sending is the only question. It is a purchase if the first request never arrived, so the approval is checked first.",
+         agent(T7, lost, can_ask=False, seen=old), want("unchecked", "unknown", "check_approval")),
+        ("WD-65-old-list-holds-a-no", "The information is old, and there is a withdrawal in it whose bound is not over yet. A no that is held counts, however old the list is.",
+         agent(T7, lost, [withdrawal(T3)], seen=(T3, T0)), want("withdrawing", "unknown", "tell_and_ask")),
+        ("WD-66-old-list-holds-an-old-no", "The information is old, and there is a withdrawal in it that has taken effect.",
+         agent(NOW, lost, [no], seen=(T2, T2)), want("withdrawn", "unknown", "tell_and_ask")),
+        ("WD-67-no-bound-new-answer", "No bound was declared, so a withdrawal counts at once. The answer held at this very moment.",
+         agent(NOW, lost, bound=None), want("stands", "unknown", "ask_first")),
+        ("WD-68-no-bound-old-answer", "No bound was declared, and the answer held a minute ago. A withdrawal made since then is in effect already.",
+         agent(NOW, lost, bound=None, seen=(T9, T9)), want("unchecked", "unknown", "check_approval")),
+        ("WD-69-answer-without-a-time", "The agent asked just now, and the answer does not say when it held.",
+         agent(NOW, lost, seen=(NOW, None)), want("unchecked", "unknown", "check_approval")),
+        ("WD-70-another-approval-is-no-news", "The only withdrawal in the list is about another approval, and the information is older than the bound.",
+         agent(T7, lost, [withdrawal(T1, AP2)], seen=old), want("unchecked", "unknown", "check_approval")),
+        ("WD-71-source-clock-ahead", "The source's clock is a minute ahead of the agent's. That is not old.",
+         agent(NOW, lost, seen=(NOW, "2026-12-27T09:11:00Z")), want("stands", "unknown", "ask_first")),
+        ("WD-72-told-and-unchecked", "The customer has been told that this is open, and has not withdrawn as far as this agent knows. It checks before it sends.",
+         agent(T7, lost, told="open", seen=old), want("unchecked", "unknown", "check_approval")),
+        ("WD-73-store-looked-too-long-ago", "The store has never seen this key, and its information about the approval is older than the bound.",
+         store(T7, seen=old), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-74-store-within-the-bound", "The store has never seen this key. Its information is exactly as old as the bound.",
+         store(T7, seen=(T2, T2)), want("stands", "not_accepted", "take")),
+        ("WD-75-store-old-answer", "The store asked for withdrawals as the request came in, and was given an answer from 09:00.",
+         store(T7, seen=(T7, T0)), want("unchecked", "not_accepted", "check_approval")),
+        ("WD-76-store-knows-it-unchecked", "The store knows this key. Its first answer does not depend on the approval, so nothing has to be checked.",
+         store(T7, [yes], seen=old), want("unchecked", "accepted", "first_answer")),
+        ("WD-77-store-busy-unchecked", "The first request is still running, and the store's information about the approval is older than the bound.",
+         store(T7, [run], seen=None), want("unchecked", "unknown", "still_running")),
+        ("WD-78-store-other-items-unchecked", "The key is known for other items. That is refused whatever the approval says.",
+         store(T7, [yes], items=ITEMS2, seen=old), want("unchecked", "accepted", "refuse")),
+        ("WD-79-store-holds-a-no", "The store's information is old, and the customer's no is in it.",
+         store(T7, (), [withdrawal(T3)], seen=(T3, T0)), want("withdrawing", "not_accepted", "refuse")),
     ]
 
 

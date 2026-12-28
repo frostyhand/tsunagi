@@ -28,7 +28,11 @@
      "kid": "store-1"
     },
     "told": "nothing",
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-01-lost",
    "want": {
@@ -75,7 +79,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-02-lost-then-no",
    "want": {
@@ -122,7 +130,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-03-no-way-to-ask",
    "want": {
@@ -159,7 +171,11 @@
      "kid": "store-1"
     },
     "told": "nothing",
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-04-send-to-find-out",
    "want": {
@@ -206,7 +222,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-05-inside-the-bound",
    "want": {
@@ -253,7 +273,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:06:00Z",
+     "asked_at": "2026-12-27T09:06:00Z"
+    }
    },
    "name": "WD-06-last-second",
    "want": {
@@ -312,7 +336,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-07-receipt-after-no",
    "want": {
@@ -370,7 +398,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-08-found-after-no",
    "want": {
@@ -428,7 +460,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-09-none-after-no",
    "want": {
@@ -476,7 +512,11 @@
      "kid": "store-1"
     },
     "told": "nothing",
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-10-none-and-stands",
    "want": {
@@ -538,7 +578,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-11-asked-too-early",
    "want": {
@@ -596,7 +640,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-12-refused-then-no",
    "want": {
@@ -658,7 +706,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-13-refusal-too-early",
    "want": {
@@ -705,7 +757,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-14-never-left",
    "want": {
@@ -742,7 +798,11 @@
      "kid": "store-1"
     },
     "told": "nothing",
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-15-never-left-stands",
    "want": {
@@ -789,7 +849,11 @@
       },
       "sig_hex": "99a6e0a498f7d763c7b3d9ff1fdede6343e404c6462ca19eca35b6412a810e185bf9eaa2d72a62a85b82190577d66848c4f402de4e2dd6c5ebe8ef94b6c20c07"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-16-not-the-customer",
    "want": {
@@ -836,7 +900,11 @@
       },
       "sig_hex": "046f18ffb55f3cd0b090bd773e34d4b047dfaa45033f700ac1812cdf62c7ffa2725bd838290c0c44fa1c9cb6640ee34156655531d0e969dcf2bb8b3951912b02"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-17-another-approval",
    "want": {
@@ -883,7 +951,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:02:00Z",
+     "asked_at": "2026-12-27T09:02:00Z"
+    }
    },
    "name": "WD-18-no-bound",
    "want": {
@@ -930,7 +1002,11 @@
       },
       "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-19-no-time",
    "want": {
@@ -986,7 +1062,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:07:00Z",
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
    },
    "name": "WD-20-two-withdrawals",
    "want": {
@@ -1045,7 +1125,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-21-not-the-store",
    "want": {
@@ -1104,7 +1188,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-22-other-items",
    "want": {
@@ -1177,7 +1265,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-23-refused-and-accepted",
    "want": {
@@ -1233,7 +1325,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-24-one-unreadable",
    "want": {
@@ -1291,7 +1387,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-25-other-key",
    "want": {
@@ -1338,7 +1438,11 @@
       },
       "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-26-no-read-no-time",
    "want": {
@@ -1385,7 +1489,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-27-no-read-inside-the-bound",
    "want": {
@@ -1444,7 +1552,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-28-no-read-late-receipt",
    "want": {
@@ -1491,7 +1603,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-29-told-and-still-asking",
    "want": {
@@ -1538,7 +1654,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-30-told-and-no-read",
    "want": {
@@ -1587,7 +1707,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-31-store-knows-it",
    "want": {
@@ -1630,7 +1754,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-32-store-never-saw-it",
    "want": {
@@ -1663,7 +1791,11 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-33-store-takes-it",
    "want": {
@@ -1712,7 +1844,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-34-store-refused-it",
    "want": {
@@ -1761,7 +1897,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-35-store-still-busy",
    "want": {
@@ -1810,7 +1950,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-36-store-other-items",
    "want": {
@@ -1853,7 +1997,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-37-store-inside-the-bound",
    "want": {
@@ -1896,7 +2044,11 @@
       },
       "sig_hex": "99a6e0a498f7d763c7b3d9ff1fdede6343e404c6462ca19eca35b6412a810e185bf9eaa2d72a62a85b82190577d66848c4f402de4e2dd6c5ebe8ef94b6c20c07"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-38-store-not-the-customer",
    "want": {
@@ -1939,7 +2091,11 @@
       },
       "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-39-store-no-time",
    "want": {
@@ -1978,7 +2134,11 @@
      "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
      "kid": "store-1"
     },
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-40-store-repeat",
    "want": {
@@ -2027,7 +2187,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:08:00Z",
+     "asked_at": "2026-12-27T09:08:00Z"
+    }
    },
    "name": "WD-41-store-unknown-key",
    "want": {
@@ -2085,7 +2249,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-42-told-then-found",
    "want": {
@@ -2143,7 +2311,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-43-told-then-none",
    "want": {
@@ -2201,7 +2373,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-44-told-then-refused",
    "want": {
@@ -2259,7 +2435,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-45-told-both",
    "want": {
@@ -2306,7 +2486,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-46-told-too-early",
    "want": {
@@ -2353,7 +2537,11 @@
       },
       "sig_hex": "78c27bbf3034956f21619281d6fa220de22f73c439697ec13adeccf5e7639199370d985d3d1c8ce89763775631c7601a925ab36f59b61d300341dec224fcfc0b"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-47-told-no-time",
    "want": {
@@ -2411,7 +2599,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-48-none-inside-the-bound",
    "want": {
@@ -2470,7 +2662,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-49-receipt-inside-the-bound",
    "want": {
@@ -2517,7 +2713,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-50-told-inside-the-bound",
    "want": {
@@ -2564,7 +2764,11 @@
       },
       "sig_hex": "aa40d21d700a620fddb75f2cb048a767895ea3f304869aea1d76f9f1efdde1c70ab3a797d544cc11ec4489a61f121ea1e77c4765738680499e407301ef364708"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-51-dated-ahead",
    "want": {
@@ -2620,7 +2824,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-52-unreadable-and-inside",
    "want": {
@@ -2669,7 +2877,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-53-store-knows-it-inside",
    "want": {
@@ -2718,7 +2930,11 @@
       },
       "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
      }
-    ]
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:03:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
    },
    "name": "WD-54-store-busy-inside",
    "want": {
@@ -2755,13 +2971,1059 @@
      "kid": "store-1"
     },
     "told": "open",
-    "withdrawals": []
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
    },
    "name": "WD-55-told-and-stands",
    "want": {
     "approval": "stands",
     "next": "ask_first",
     "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The customer withdrew at 09:01, with a bound of five minutes, and at 09:07 this agent has not heard of it. Its list is empty, but it speaks for 09:00 only. The agent checks again before it sends.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-56-looked-too-long-ago",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The agent asked for withdrawals at 09:07 and was given an answer from 09:00. The check is new and the information is old.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-57-new-check-old-answer",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The agent asked at 09:02, and the answer held at 09:02. A withdrawal made after that is not in effect before 09:07.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:02:00Z",
+     "asked_at": "2026-12-27T09:02:00Z"
+    }
+   },
+   "name": "WD-58-old-check-within-the-bound",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The answer held one second more than the bound ago.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:01Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:02:00Z",
+     "asked_at": "2026-12-27T09:02:00Z"
+    }
+   },
+   "name": "WD-59-one-second-too-old",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The list of withdrawals is empty because nobody has looked.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": null
+   },
+   "name": "WD-60-nobody-looked",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store says that it has no order, and the agent's information about the approval is older than the bound. A repeat would be the first purchase, so it checks first.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "as_of": "2026-12-27T09:06:00Z",
+       "found": false,
+       "kid": "store-1",
+       "order_key": "ok-7f3a91c2",
+       "type": "lookup"
+      },
+      "sig_hex": "f60efd44e033e8639aeda37e2b908a15fa8e3ceebeadfc5f4f8850ff769630041335448827426c76cbaddf31ff3eb0e60a665edda3755d5cf5b29f0b70d8ed07"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-61-none-and-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The receipt is there. Nothing is left to send, so nothing is left to check.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "accepted_at": "2026-12-27T09:00:00Z",
+       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+       "kid": "store-1",
+       "order_id": "o-1001",
+       "order_key": "ok-7f3a91c2",
+       "type": "receipt"
+      },
+      "sig_hex": "4640a61fa5e34f99d573e952d513561ec74d2f586a4a507438bee2eada1b1a551e27476811798edc90395968fdf0c0bc0c870c9f73113f7231c178790a109401"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-62-accepted-and-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "nothing",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store refused. Nothing is left to send, so nothing is left to check.",
+   "case": {
+    "answers": [
+     {
+      "payload": {
+       "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+       "kid": "store-1",
+       "order_key": "ok-7f3a91c2",
+       "refused_at": "2026-12-27T09:00:00Z",
+       "type": "refusal"
+      },
+      "sig_hex": "47d7008419e8686aef880e7ae3a1aa14204f05dfae3d431725a8d356aab9a7bd9f36ab369d799790fb5d95f28e697b8ca01342dd1593961a7635a036edddf20a"
+     }
+    ],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-63-refused-and-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "nothing",
+    "outcome": "refused"
+   }
+  },
+  {
+   "about": "The store offers no read, and sending is the only question. It is a purchase if the first request never arrived, so the approval is checked first.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": false,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-64-no-read-and-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The information is old, and there is a withdrawal in it whose bound is not over yet. A no that is held counts, however old the list is.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:03:00Z"
+      },
+      "sig_hex": "2039999ac19c62be9f9f53196776445bf87009d01d6833e85589fa0c700a65a393dfc0628b31d19a2d28b389f62f7e32bd3c5a4af6ba1b2e591104467529f102"
+     }
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
+   },
+   "name": "WD-65-old-list-holds-a-no",
+   "want": {
+    "approval": "withdrawing",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The information is old, and there is a withdrawal in it that has taken effect.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "c8ef97ef1d180ebbf8c33a9882e67408e77e217aa4cbae0063f146108c80455aff25d443ee8595ab017e751af63561e51a6e4c72e49e23e86c8318cea5d9d80f"
+     }
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:02:00Z",
+     "asked_at": "2026-12-27T09:02:00Z"
+    }
+   },
+   "name": "WD-66-old-list-holds-an-old-no",
+   "want": {
+    "approval": "withdrawn",
+    "next": "tell_and_ask",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "No bound was declared, so a withdrawal counts at once. The answer held at this very moment.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": null,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:10:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-67-no-bound-new-answer",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "No bound was declared, and the answer held a minute ago. A withdrawal made since then is in effect already.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": null,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:09:00Z",
+     "asked_at": "2026-12-27T09:09:00Z"
+    }
+   },
+   "name": "WD-68-no-bound-old-answer",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The agent asked just now, and the answer does not say when it held.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": null,
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-69-answer-without-a-time",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The only withdrawal in the list is about another approval, and the information is older than the bound.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-002",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:01:00Z"
+      },
+      "sig_hex": "046f18ffb55f3cd0b090bd773e34d4b047dfaa45033f700ac1812cdf62c7ffa2725bd838290c0c44fa1c9cb6640ee34156655531d0e969dcf2bb8b3951912b02"
+     }
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-70-another-approval-is-no-news",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The source's clock is a minute ahead of the agent's. That is not old.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:10:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "nothing",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:11:00Z",
+     "asked_at": "2026-12-27T09:10:00Z"
+    }
+   },
+   "name": "WD-71-source-clock-ahead",
+   "want": {
+    "approval": "stands",
+    "next": "ask_first",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The customer has been told that this is open, and has not withdrawn as far as this agent knows. It checks before it sends.",
+   "case": {
+    "answers": [],
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "attempts": [
+     {
+      "sent_at": "2026-12-27T09:00:00Z",
+      "transport": "timeout"
+     }
+    ],
+    "bound_seconds": 300,
+    "can_ask": true,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "now": "2026-12-27T09:07:00Z",
+    "role": "agent",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "told": "open",
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-72-told-and-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The store has never seen this key, and its information about the approval is older than the bound.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-73-store-looked-too-long-ago",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store has never seen this key. Its information is exactly as old as the bound.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:02:00Z",
+     "asked_at": "2026-12-27T09:02:00Z"
+    }
+   },
+   "name": "WD-74-store-within-the-bound",
+   "want": {
+    "approval": "stands",
+    "next": "take",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store asked for withdrawals as the request came in, and was given an answer from 09:00.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:07:00Z"
+    }
+   },
+   "name": "WD-75-store-old-answer",
+   "want": {
+    "approval": "unchecked",
+    "next": "check_approval",
+    "outcome": "not_accepted"
+   }
+  },
+  {
+   "about": "The store knows this key. Its first answer does not depend on the approval, so nothing has to be checked.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "accepted"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-76-store-knows-it-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "first_answer",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The first request is still running, and the store's information about the approval is older than the bound.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "running"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": null
+   },
+   "name": "WD-77-store-busy-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "still_running",
+    "outcome": "unknown"
+   }
+  },
+  {
+   "about": "The key is known for other items. That is refused whatever the approval says.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [
+     {
+      "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+      "order_key": "ok-7f3a91c2",
+      "result": "accepted"
+     }
+    ],
+    "request": {
+     "items_digest": "sha256:116c0c1daebb8267b2899595bfe6e24ea7a992d18195dc24b63f21094d7860c0",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:00:00Z"
+    }
+   },
+   "name": "WD-78-store-other-items-unchecked",
+   "want": {
+    "approval": "unchecked",
+    "next": "refuse",
+    "outcome": "accepted"
+   }
+  },
+  {
+   "about": "The store's information is old, and the customer's no is in it.",
+   "case": {
+    "approval": {
+     "approval_id": "ap-2026-12-27-001",
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2"
+    },
+    "bound_seconds": 300,
+    "customer_key": {
+     "ed25519_public_hex": "79c36dc93a669c39afa910a9c7a04212270ec5f54e3171b3d8d5ac9a8d466c61",
+     "kid": "customer-1"
+    },
+    "record": [],
+    "request": {
+     "items_digest": "sha256:f84ffb353a9b70d9533c6b784e82207eaf4be8ad52731ebcee9cfb841ebac136",
+     "order_key": "ok-7f3a91c2",
+     "received_at": "2026-12-27T09:07:00Z"
+    },
+    "role": "store",
+    "store_key": {
+     "ed25519_public_hex": "6f76096f25b843fbdd8d8e5998d42c0cd324c11ee26cc81cbd52d9c441abaf9f",
+     "kid": "store-1"
+    },
+    "withdrawals": [
+     {
+      "payload": {
+       "approval_id": "ap-2026-12-27-001",
+       "kid": "customer-1",
+       "type": "withdrawal",
+       "withdrawn_at": "2026-12-27T09:03:00Z"
+      },
+      "sig_hex": "2039999ac19c62be9f9f53196776445bf87009d01d6833e85589fa0c700a65a393dfc0628b31d19a2d28b389f62f7e32bd3c5a4af6ba1b2e591104467529f102"
+     }
+    ],
+    "withdrawals_seen": {
+     "as_of": "2026-12-27T09:00:00Z",
+     "asked_at": "2026-12-27T09:03:00Z"
+    }
+   },
+   "name": "WD-79-store-holds-a-no",
+   "want": {
+    "approval": "withdrawing",
+    "next": "refuse",
+    "outcome": "not_accepted"
    }
   }
  ],

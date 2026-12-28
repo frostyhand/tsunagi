@@ -72,7 +72,7 @@ answer (`result`) beside the expected value (`want`).
   `order-second-answer-v0`, 105 answers to an order that an agent had sent before, where one status means different things in
   ACP, UCP, AP2, x402, MPP and the IETF idempotency key draft (`tools/order_second_answer/SPEC.md`; the answer is
   `{"means", "may_send"}`). The meanings are data there, `rules.json`, each with the lines of the text it rests on. Since
-  2026-12-28 also `order-withdrawn-v0`, 55 cases of a customer who withdraws the approval while the answer is missing: what
+  2026-12-28 also `order-withdrawn-v0`, 79 cases of a customer who withdraws the approval while the answer is missing: what
   the agent may still do, and what the store answers when the same request comes again (`tools/order_withdrawn/SPEC.md`; the
   answer is `{"approval", "outcome", "next"}`); lumirosh raised it. `order-late-arrival-v0`, 41 cases of a store that has no
   order yet and gets one later: when a "no" is final, and what may be said and sent before that

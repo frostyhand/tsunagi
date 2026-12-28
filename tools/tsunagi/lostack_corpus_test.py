@@ -237,9 +237,9 @@ def second_answer(lc):
 
 def withdrawn(lc):
     """order-withdrawn-v0, a customer who withdraws the approval while the answer is missing (tools/order_withdrawn)."""
-    name, total, where = "order-withdrawn-v0", 55, os.path.join(ROOT, "tools", "order_withdrawn")
+    name, total, where = "order-withdrawn-v0", 79, os.path.join(ROOT, "tools", "order_withdrawn")
     cases, batch = lc.load(name)
-    check("withdrawn: the corpus loads with 55 cases and a batch without answers",
+    check("withdrawn: the corpus loads with 79 cases and a batch without answers",
           len(cases) == total and all(set(b) == {"name", "case"} for b in batch))
     r = subprocess.run([sys.executable, "-I", os.path.join(where, "selftest.py")], capture_output=True, text=True)
     check("withdrawn: the corpus's own self-test passes (tools/order_withdrawn/selftest.py)", r.returncode == 0,
@@ -250,11 +250,11 @@ def withdrawn(lc):
         for label, cmd in (("python", [sys.executable, "-I", "reader.py"]), ("javascript", ["node", "reader.mjs"])):
             p = subprocess.run(cmd + ["--batch", src, out], cwd=where, capture_output=True, text=True)
             s = lc.score(name, cases, json.load(open(out)) if p.returncode == 0 else None, total)
-            check("withdrawn: the %s reader reproduces 55 of 55" % label, s["reproduced"] == total, s)
+            check("withdrawn: the %s reader reproduces 79 of 79" % label, s["reproduced"] == total, s)
             os.path.exists(out) and os.remove(out)
     lost, known = "WD-02-lost-then-no", "WD-31-store-knows-it"
     s = lc.score(name, cases, dict(cases), total)
-    check("withdrawn: right answers score 55 of 55, and a cell reads approval/outcome/next",
+    check("withdrawn: right answers score 79 of 79, and a cell reads approval/outcome/next",
           s["reproduced"] == total and s["per_vector"][lost]["result"] == "withdrawn/unknown/tell_and_ask")
     for what, change, why in (
             ("sending the same key again after the customer said no is a miss", {lost: dict(cases[lost], next="send_same_key")}, None),
