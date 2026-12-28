@@ -5,6 +5,8 @@ Each release is a tag on the commit that adds its manifest in [`releases/`](rele
 
 ## Unreleased
 
+- The weekly count of published Agent Cards has a second fixed list: the 690 addresses kuangmi-bit published for 2026-12-28
+  (a2aproject/A2A#2122), beside the 812 of 2026-12-21. An address on both lists is fetched once.
 - The reusable workflow `tsunagi-conformance.yml` takes `report-only` (boolean, default `false`, which changes nothing).
   When it is `true`, a cell that is not a pass does not fail the job: the summary and the outputs say what ran, and one
   artifact keeps it cell by cell. A run that could not be made still fails. `tsunagi-conformance-outside.yml` at

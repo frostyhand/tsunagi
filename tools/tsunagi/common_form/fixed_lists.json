@@ -13,6 +13,19 @@
     "row": "2026-12-21",
     "counts": {"a2a_cards": 812, "a2a_schema_1_0": 395, "a2a_schema_0_3": 417, "a2a_signed": 61}
    }
+  },
+  {
+   "name": "a2a-addresses-2026-12-28",
+   "by": "kuangmi-bit, Agent Surface Index (CC BY 4.0)",
+   "url": "https://huggingface.co/datasets/kuangmi-bit/agent-surface-index/resolve/e681aa3c1921d0f1d11d527b3a38e84e88d0c57c/frames/a2a-addresses-2026-12-28.txt",
+   "sha256": "291fd61a608ccf5938fe1437ca74e8fb868848c3fdbe72ae7a34835553ff25b1",
+   "addresses": 690,
+   "date": "2026-12-28",
+   "their_counts": {
+    "from": "https://huggingface.co/datasets/kuangmi-bit/agent-surface-index/resolve/e681aa3c1921d0f1d11d527b3a38e84e88d0c57c/aggregates.csv",
+    "row": "2026-12-28",
+    "counts": {"a2a_cards": 690, "a2a_schema_1_0": 332, "a2a_schema_0_3": 358, "a2a_signed": 44}
+   }
   }
  ]
 }
